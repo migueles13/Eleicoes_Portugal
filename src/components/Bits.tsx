@@ -1,11 +1,22 @@
 import { partyColor, partyLabel } from "../lib/parties";
-import { fmtInt, fmtPct, validVotes, type Rec } from "../lib/data";
+import { fmtInt, fmtPct, validVotes, photoKey, photoUrl, type Photo, type Rec } from "../lib/data";
+
+/** Foto redonda com anel na cor do partido; iniciais quando não há foto */
+export function Avatar({ label, photo, size = 34 }: { label: string; photo?: Photo; size?: number }) {
+  const col = partyColor(label);
+  const initials = photoKey(label).split(" ").filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join("");
+  return (
+    <span className="avatar" style={{ width: size, height: size, boxShadow: `0 0 0 2px ${col}` }} title={photo ? `Foto: ${photo.author || "Wikimedia Commons"} · ${photo.license}` : undefined}>
+      {photo ? <img src={photoUrl(photo)} alt="" loading="lazy" /> : <span style={{ fontSize: size * 0.36 }}>{initials}</span>}
+    </span>
+  );
+}
 
 export function PartyDot({ label, size = 10 }: { label: string; size?: number }) {
   return <span className="dot" style={{ background: partyColor(label), width: size, height: size }} />;
 }
 
-export function Bars({ rec, parties, max = 8, onParty }: { rec: Rec; parties: string[]; max?: number; onParty?: (p: string) => void }) {
+export function Bars({ rec, parties, max = 8, onParty, photos }: { rec: Rec; parties: string[]; max?: number; onParty?: (p: string) => void; photos?: Record<string, Photo> }) {
   const tot = validVotes(rec) + (rec.b || 0) + (rec.u || 0) || 1;
   const seats = new Map(rec.m || []);
   const pres = new Map(rec.p || []);
@@ -18,7 +29,9 @@ export function Bars({ rec, parties, max = 8, onParty }: { rec: Rec; parties: st
         const lab = parties[p];
         const share = v / tot;
         return (
-          <div className={"bar-row" + (i === 0 ? " lead" : "")} key={p} onClick={() => onParty?.(lab)} title={lab}>
+          <div className={"bar-row" + (i === 0 ? " lead" : "") + (photos ? " with-avatar" : "")} key={p} onClick={() => onParty?.(lab)} title={lab}>
+            {photos && <Avatar label={lab} photo={photos[photoKey(lab)]} />}
+            <div className="bar-main">
             <div className="bar-head">
               <span className="bar-name"><PartyDot label={lab} />{partyLabel(lab)}</span>
               <span className="bar-val">
@@ -31,6 +44,7 @@ export function Bars({ rec, parties, max = 8, onParty }: { rec: Rec; parties: st
               <div className="bar-fill" style={{ width: `${(share / top) * 100}%`, background: partyColor(lab) }} />
             </div>
             <div className="bar-sub">{fmtInt(v)} votos</div>
+            </div>
           </div>
         );
       })}

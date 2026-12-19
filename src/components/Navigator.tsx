@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DISTRICTS, LEVEL_NAMES, fmtPct, loadFregGeo, fregGeoFor, norm, winner, type Election, type Geo, type Level, type Rec } from "../lib/data";
 import { partyColor, partyLabel } from "../lib/parties";
 import { countryIso } from "../lib/countries";
@@ -7,6 +7,7 @@ import type { Sel } from "../App";
 type Props = {
   open: boolean;
   onToggle: () => void;
+  mobile?: boolean;
   el: Election;
   level: Level;
   setLevel: (l: Level) => void;
@@ -28,6 +29,15 @@ export default function Navigator(p: Props) {
   const { el, level, recs, nameOf, sel, onSelect, concMeta } = p;
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<"name" | "share" | "votes">("votes");
+  const rowsRef = useRef<HTMLDivElement>(null);
+  // ao selecionar (ex.: clique no mapa), a lista salta para o território
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const a = rowsRef.current?.querySelector(".row.active") as HTMLElement | null;
+      if (a && rowsRef.current) rowsRef.current.scrollTo({ top: a.offsetTop - rowsRef.current.clientHeight / 2 + a.clientHeight / 2, behavior: "smooth" });
+    }, 50);
+    return () => clearTimeout(t);
+  }, [sel?.code, level]);
   const [searchFreg, setSearchFreg] = useState<Geo | null>(null);
   const [onlyParent, setOnlyParent] = useState(true);
 
@@ -92,8 +102,8 @@ export default function Navigator(p: Props) {
   const parentName = sel && parentFilter ? nameOf(sel.level === "freguesia" ? "concelho" : sel.level, sel.level === "freguesia" ? sel.code.slice(0, 4) + "00" : sel.code) : null;
 
   return (
-    <aside className={"panel nav glass" + (p.open ? "" : " collapsed")}>
-      <button className="panel-toggle" onClick={p.onToggle} title={p.open ? "Recolher" : "Expandir"}>{p.open ? "‹" : "›"}</button>
+    <aside className={"panel nav glass" + (p.mobile ? " sheet" : p.open ? "" : " collapsed")}>
+      <button className="panel-toggle" onClick={p.onToggle} title={p.mobile ? "Fechar" : p.open ? "Recolher" : "Expandir"}>{p.mobile ? "×" : p.open ? "‹" : "›"}</button>
       {p.open && (
         <>
           <div className="search">
@@ -132,7 +142,7 @@ export default function Navigator(p: Props) {
                 </select>
               </div>
               {p.loadingFreg && <div className="muted pad">A carregar freguesias…</div>}
-              <div className="rows">
+              <div className="rows" ref={rowsRef}>
                 {rows.slice(0, 600).map((r) => {
                   const lab = r.w ? el.parties[r.w.p] : "";
                   const active = sel && sel.level === level && sel.code === r.code;

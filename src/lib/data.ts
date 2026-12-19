@@ -60,6 +60,14 @@ export const DISTRICTS: Record<string, string> = {
 
 const base = (p: string) => `${import.meta.env.BASE_URL}data/${p}`;
 const jsonCache = new Map<string, Promise<any>>();
+export type Photo = { img: string; author: string; license: string; source: string; wiki: string };
+/** chave usada nos ficheiros de fotos: maiúsculas, sem acentos, espaços simples */
+export const photoKey = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, " ").trim();
+export const photoUrl = (ph: Photo) => `${import.meta.env.BASE_URL}${ph.img}`;
+export function loadPhotosPR(): Promise<Record<string, Photo>> {
+  return loadJSON<Record<string, Photo>>("photos_pr.json").catch(() => ({}));
+}
+
 export function loadJSON<T = any>(p: string): Promise<T> {
   let pr = jsonCache.get(p);
   if (!pr) {

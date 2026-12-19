@@ -24,8 +24,6 @@ export default function Timeline({ list, current, onPick, tab }: Props) {
   const body = current?.body;
   let items = list;
   if (tab === "AL") items = list.filter((m) => m.body === (body || "CM"));
-  if (tab === "REG") items = list.filter((m) => m.type === current?.type);
-  const regGroups = tab === "REG" ? [["ALRAM", "Madeira"], ["ALRAA", "Açores"]] : null;
 
   useEffect(() => {
     const el = ref.current?.querySelector(".tl-item.on") as HTMLElement | null;
@@ -53,13 +51,6 @@ export default function Timeline({ list, current, onPick, tab }: Props) {
             >
               {b.label}
             </button>
-          ))}
-        </div>
-      )}
-      {regGroups && (
-        <div className="seg small">
-          {regGroups.map(([t, l]) => (
-            <button key={t} className={current?.type === t ? "on" : ""} onClick={() => { const last = [...list].reverse().find((m) => m.type === t); if (last) onPick(last.id); }}>{l}</button>
           ))}
         </div>
       )}

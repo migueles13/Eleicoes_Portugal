@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
-import MapView from "./components/MapView";
+import MapView, { type Insets } from "./components/MapView";
 import Navigator from "./components/Navigator";
 import ResultsPanel from "./components/ResultsPanel";
 import Timeline from "./components/Timeline";
@@ -13,7 +13,7 @@ import {
 import { partyColor, partyLabel, shade } from "./lib/parties";
 import { countryIso } from "./lib/countries";
 
-export type Tab = "AR" | "PR" | "AL" | "PE" | "REG" | "HIST" | "NEXT";
+export type Tab = "AR" | "PR" | "AL" | "PE" | "HIST" | "NEXT";
 export type Mode = "winner" | "party" | "turnout";
 export type Sel = { level: Level; code: string } | null;
 
@@ -22,18 +22,31 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "PR", label: "Presidenciais" },
   { id: "AL", label: "Autárquicas" },
   { id: "PE", label: "Europeias" },
-  { id: "REG", label: "Regionais" },
   { id: "HIST", label: "Antes de 1974" },
   { id: "NEXT", label: "Próximas eleições" },
 ];
 
-const tabOf = (m: ElectionMeta): Tab => (m.type === "ALRAM" || m.type === "ALRAA" ? "REG" : (m.type as Tab));
+const tabOf = (m: ElectionMeta): Tab => m.type as Tab;
+// as regionais (Madeira/Açores) não são mostradas
+const SHOWN = new Set(["AR", "PR", "AL", "PE"]);
 
 export function parentOf(level: Level, code: string): { level: Level; code: string } | null {
   if (level === "freguesia") return { level: "concelho", code: code.slice(0, 4) + "00" };
   if (level === "concelho") return { level: "distrito", code: code[0] === "3" ? "300000" : code[0] === "4" ? "400000" : code.slice(0, 2) + "0000" };
   return null;
 }
+
+/** largura/altura da janela (para o modo telemóvel) */
+function useViewport() {
+  const [v, setV] = useState({ w: window.innerWidth, h: window.innerHeight });
+  useEffect(() => {
+    const h = () => setV({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener("resize", h);
+    return () => window.removeEventListener("resize", h);
+  }, []);
+  return v;
+}
+export const MOBILE_MAX = 1100;
 
 function readHash() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
@@ -58,10 +71,15 @@ export default function App() {
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [panelsOpen, setPanelsOpen] = useState({ nav: true, res: true });
+  const vp = useViewport();
+  const mobile = vp.w <= MOBILE_MAX;
+  // telemóvel: painéis como folhas inferiores, uma de cada vez
+  const [sheet, setSheet] = useState<"nav" | "res" | null>(null);
 
   // arranque
   useEffect(() => {
-    Promise.all([loadIndex(), loadBaseGeo()]).then(([idx, g]) => {
+    Promise.all([loadIndex(), loadBaseGeo()]).then(([all, g]) => {
+      const idx = all.filter((x) => SHOWN.has(x.type));
       setIndex(idx);
       setBaseGeo(g);
       const apply = () => {
@@ -221,11 +239,11 @@ export default function App() {
     // mantém o mesmo órgão autárquico, senão a mais recente
     const pick = [...list].reverse().find((m) => (t === "AL" ? m.body === "CM" : true));
     if (pick) setEid(pick.id);
-    if (t === "REG") { setLevel("concelho"); }
   };
 
   const selectTerritory = (s: Sel, zoom = true) => {
     setSel(s);
+    if (mobile) setSheet(s ? "res" : null);
     if (s && s.level !== level && s.level !== "mundo") setLevel(s.level);
     if (s && s.level === "mundo") setLevel("mundo");
     if (!s) setFocus(null);
@@ -272,8 +290,15 @@ export default function App() {
 
   const isMap = tab !== "HIST" && tab !== "NEXT";
 
+  // áreas ocupadas por painéis, para o mapa se enquadrar no espaço livre
+  const insets: Insets = mobile
+    ? { t: 168, r: 8, b: tab === "AL" ? 190 : 150, l: 8 }
+    : vp.w > 1100 ? { t: 90, r: 420, b: 110, l: 380 } : { t: 90, r: 20, b: 110, l: 20 };
+  const viewInsets: Insets | undefined = mobile && sheet ? { ...insets, t: 112, b: Math.round(vp.h * 0.56) } : undefined;
+  const selName = sel ? nameOf(sel.level, sel.code) : "Portugal";
+
   return (
-    <div className="app">
+    <div className={"app" + (mobile && sheet ? " sheet-open" : "")}>
       <div className="bg-grad" />
       {isMap && (
         <MapView
@@ -284,16 +309,20 @@ export default function App() {
           selected={sel ? sel.code : null}
           focus={focus}
           onHover={(id, x, y) => setHover(id ? { id, x, y } : null)}
-          onClick={(id) => selectTerritory({ level, code: id }, false)}
+          onClick={(id) => selectTerritory({ level, code: id })}
+          insets={insets}
+          viewInsets={viewInsets}
+          showZoom={!mobile}
+          compact={mobile && vp.w < vp.h}
         />
       )}
 
       <header className="topbar glass">
         <div className="brand" onClick={() => changeTab("AR")}>
-          <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="url(#lg)" /><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#F68A21" /><stop offset=".5" stopColor="#F0619A" /><stop offset="1" stopColor="#3949AB" /></linearGradient></defs><path d="M8 22 L13 9 L16.5 16 L19.5 12 L24 22Z" fill="#0b0f17" opacity=".85" /></svg>
+          <img className="brand-flag" src={import.meta.env.BASE_URL + "flag-pt.svg"} alt="Bandeira de Portugal" width="36" height="24" />
           <div>
             <div className="brand-title">Atlas Eleitoral</div>
-            <div className="brand-sub">Portugal · 1975 → hoje</div>
+            <div className="brand-sub">Portugal</div>
           </div>
         </div>
         <nav className="tabs">
@@ -307,9 +336,10 @@ export default function App() {
 
       {isMap && el && (
         <>
-          <Navigator
-            open={panelsOpen.nav}
-            onToggle={() => setPanelsOpen((p) => ({ ...p, nav: !p.nav }))}
+          {(!mobile || sheet === "nav") && <Navigator
+            mobile={mobile}
+            open={mobile || panelsOpen.nav}
+            onToggle={() => (mobile ? setSheet(null) : setPanelsOpen((p) => ({ ...p, nav: !p.nav })))}
             el={el}
             level={level}
             setLevel={(l) => { setLevel(l); setFocus(null); }}
@@ -321,10 +351,11 @@ export default function App() {
             fregGeo={fregGeo}
             freg={freg}
             loadingFreg={level === "freguesia" && (!fregGeo || (el.hasFreg && !freg))}
-          />
-          <ResultsPanel
-            open={panelsOpen.res}
-            onToggle={() => setPanelsOpen((p) => ({ ...p, res: !p.res }))}
+          />}
+          {(!mobile || sheet === "res") && <ResultsPanel
+            mobile={mobile}
+            open={mobile || panelsOpen.res}
+            onToggle={() => (mobile ? setSheet(null) : setPanelsOpen((p) => ({ ...p, res: !p.res })))}
             el={el}
             sel={sel}
             rec={selRec}
@@ -336,7 +367,20 @@ export default function App() {
             onElection={setEid}
             level={level}
             setLevel={setLevel}
-          />
+          />}
+          {mobile && (
+            <div className="dock glass">
+              <button className={sheet === "nav" ? "on" : ""} onClick={() => setSheet(sheet === "nav" ? null : "nav")}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+                Explorar
+              </button>
+              <button className={sheet === "res" ? "on" : ""} onClick={() => setSheet(sheet === "res" ? null : "res")}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>
+                <span className="dock-sel">{selName}</span>
+              </button>
+              {sel && <button className="dock-x" title="Limpar seleção" onClick={() => selectTerritory(null)}>×</button>}
+            </div>
+          )}
           <div className="mode-ctl glass">
             <div className="seg">
               <button className={mode === "winner" ? "on" : ""} onClick={() => setMode("winner")}>Vencedor</button>
@@ -367,7 +411,7 @@ export default function App() {
       {tab === "NEXT" && <Upcoming index={index} />}
       {tab === "HIST" && <HistoryPage />}
 
-      {isMap && hover && el && (
+      {isMap && hover && el && !mobile && (
         <div className="tooltip glass" style={{ left: hover.x + 16, top: hover.y + 16 }}>
           <div className="tt-name">{nameOf(level, hover.id)}</div>
           {level === "freguesia" && <div className="tt-sub">{concMeta.get(hover.id.slice(0, 4) + "00")?.name}</div>}

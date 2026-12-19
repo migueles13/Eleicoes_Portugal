@@ -1,7 +1,7 @@
 # Atlas Eleitoral · Portugal
 
 Aplicação web para explorar os resultados de **todas as eleições portuguesas desde 1975**: legislativas,
-presidenciais, autárquicas (câmara, assembleia municipal e assembleia de freguesia), europeias e regionais.
+presidenciais, autárquicas (câmara, assembleia municipal e assembleia de freguesia) e europeias.
 Também tem uma secção com as eleições anteriores a 1974 (Monarquia Constitucional, Primeira República e Estado Novo)
 e outra com o calendário das **próximas eleições**.
 
@@ -12,6 +12,8 @@ e outra com o calendário das **próximas eleições**.
 - Painel de resultados: participação, votos, hemiciclo de mandatos e evolução histórica do território.
 - Linha do tempo por tipo de eleição (setas ← → do teclado também funcionam).
 - O endereço (`#/AR-2025/concelho/concelho:131200`) guarda o estado, para partilhar links.
+- Funciona no telemóvel: o mapa ocupa o ecrã e a pesquisa e os resultados abrem em folhas que sobem de baixo.
+- Nas presidenciais, cada candidato aparece com fotografia (Wikimedia Commons, com créditos no painel).
 
 ## Correr localmente
 
@@ -38,14 +40,15 @@ Os dados já processados estão em `public/data/` e vão no repositório; a past
 | Eleições anteriores a 1974 | Wikipédia (nível nacional; 1958 também por distrito) |
 | Calendário das próximas eleições | [CNE — Calendário](https://www.cne.pt/content/calendario) |
 | Mapa-mundo | [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth) |
+| Fotos dos candidatos presidenciais e bandeira | [Wikimedia Commons](https://commons.wikimedia.org/) (licenças livres; `scripts/fetch_photos_pr.py`) |
 
 Notas:
 - As freguesias são desenhadas com o mapa da época: CAOP 2012 (antes da reorganização de 2013), CAOP 2024
   (2013 até maio de 2025) e CAOP 2025 (desagregação de 2025). Freguesias criadas ou extintas antes de 2001 podem
   não aparecer no mapa, embora os resultados existam na lista.
 - Resultados por país só existem nas folhas oficiais a partir de 2009.
-- Faltam as Europeias de 1999 (formato antigo não suportado) e as regionais anteriores a 2007 (Madeira) e a
-  2024 (Açores), que a SGMAI não publica em folha de cálculo.
+- Faltam as Europeias de 1999 (formato antigo não suportado).
+- As regionais (Madeira e Açores) continuam convertidas em `public/data/`, mas não são mostradas na aplicação.
 
 ### Atualizar depois de uma eleição
 

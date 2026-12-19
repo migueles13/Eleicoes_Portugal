@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DISTRICTS, fmtDate, fmtInt, fmtPct, loadJSON, turnout, validVotes, type Election, type ElectionMeta, type Level, type Rec } from "../lib/data";
+import { DISTRICTS, fmtDate, fmtInt, fmtPct, loadJSON, loadPhotosPR, photoKey, type Photo, turnout, validVotes, type Election, type ElectionMeta, type Level, type Rec } from "../lib/data";
 import { partyColor, partyLabel, partyGroup, groupLabel, family, FAMILY_NAMES, COLORS } from "../lib/parties";
 import { Bars, Hemicycle } from "./Bits";
 import { parentOf, type Sel } from "../App";
@@ -7,6 +7,7 @@ import { parentOf, type Sel } from "../App";
 type Props = {
   open: boolean;
   onToggle: () => void;
+  mobile?: boolean;
   el: Election;
   sel: Sel;
   rec?: Rec;
@@ -28,6 +29,11 @@ export default function ResultsPanel(p: Props) {
   const { el, sel, nameOf } = p;
   const [hist, setHist] = useState<Hist | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [photos, setPhotos] = useState<Record<string, Photo> | null>(null);
+  useEffect(() => {
+    if (el.type === "PR" && !photos) loadPhotosPR().then(setPhotos);
+  }, [el.type, photos]);
+  const prPhotos = el.type === "PR" ? photos || {} : undefined;
   useEffect(() => { loadJSON<Hist>("history.json").then(setHist); }, []);
   useEffect(() => setShowAll(false), [sel, el.id]);
 
@@ -81,8 +87,8 @@ export default function ResultsPanel(p: Props) {
     : [];
 
   return (
-    <aside className={"panel res glass" + (p.open ? "" : " collapsed")}>
-      <button className="panel-toggle" onClick={p.onToggle} title={p.open ? "Recolher" : "Expandir"}>{p.open ? "›" : "‹"}</button>
+    <aside className={"panel res glass" + (p.mobile ? " sheet" : p.open ? "" : " collapsed")}>
+      <button className="panel-toggle" onClick={p.onToggle} title={p.mobile ? "Fechar" : p.open ? "Recolher" : "Expandir"}>{p.mobile ? "×" : p.open ? "›" : "‹"}</button>
       {p.open && (
         <div className="res-inner">
           <div className="crumbs">
@@ -132,7 +138,7 @@ export default function ResultsPanel(p: Props) {
                   {el.type === "PR" ? "Candidatos" : "Votação"}
                   <span className="muted small">% dos votos expressos</span>
                 </div>
-                <Bars rec={rec} parties={el.parties} max={showAll ? 999 : 8} onParty={p.onParty} />
+                <Bars rec={rec} parties={el.parties} max={showAll ? 999 : 8} onParty={p.onParty} photos={prPhotos} />
                 {rec.r.length > 8 && (
                   <button className="link more" onClick={() => setShowAll(!showAll)}>{showAll ? "Mostrar menos" : `Mostrar todas as ${rec.r.length} listas`}</button>
                 )}
@@ -182,6 +188,16 @@ export default function ResultsPanel(p: Props) {
 
           <div className="source muted small">
             Fonte: SGMAI — Administração Eleitoral (resultados oficiais). Geometrias: DGT — CAOP.
+            {prPhotos && (
+              <details className="credits">
+                <summary>Fotos: Wikimedia Commons (créditos)</summary>
+                {el.parties.map((c) => prPhotos[photoKey(c)] && (
+                  <div key={c}>
+                    {partyLabel(c)}: <a href={prPhotos[photoKey(c)].source} target="_blank" rel="noreferrer">{prPhotos[photoKey(c)].author || "autor na Commons"}</a> · {prPhotos[photoKey(c)].license}
+                  </div>
+                ))}
+              </details>
+            )}
           </div>
         </div>
       )}

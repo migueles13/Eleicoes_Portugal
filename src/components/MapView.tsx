@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { geoPath, geoNaturalEarth1, type GeoProjection } from "d3-geo";
+import { geoPath, geoNaturalEarth1, geoCentroid, type GeoProjection } from "d3-geo";
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { select } from "d3-selection";
 import "d3-transition";
@@ -16,9 +16,17 @@ type Props = {
   focus?: string | null; // código a enquadrar
   onHover: (id: string | null, x: number, y: number) => void;
   onClick: (id: string) => void;
+  /** margens ocupadas por painéis (para enquadrar o mapa) */
+  insets: Insets;
+  /** margens extra ao centrar um território (ex.: folha aberta no telemóvel) */
+  viewInsets?: Insets;
+  showZoom?: boolean;
+  /** ecrã estreito: enquadra o continente e a Madeira (os Açores ficam a um arrasto) */
+  compact?: boolean;
 };
+export type Insets = { t: number; r: number; b: number; l: number };
 
-export default function MapView({ features, overlay, fills, world, selected, focus, onHover, onClick }: Props) {
+export default function MapView({ features, overlay, fills, world, selected, focus, onHover, onClick, insets, viewInsets, showZoom = true, compact = false }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const gRef = useRef<SVGGElement>(null);
@@ -38,15 +46,16 @@ export default function MapView({ features, overlay, fills, world, selected, foc
     if (!features) return null;
     const { w, h } = size;
     // deixa espaço para os painéis flutuantes
-    const padL = w > 1100 ? 380 : 20, padR = w > 1100 ? 420 : 20, padT = 90, padB = 110;
+    const { l: padL, r: padR, t: padT, b: padB } = insets;
     const box: [[number, number], [number, number]] = [[padL, padT], [Math.max(padL + 200, w - padR), Math.max(padT + 200, h - padB)]];
     if (world) {
       return geoNaturalEarth1().fitExtent(box, { type: "Sphere" } as any);
     }
     const p = geoConicConformalPortugal();
-    p.fitExtent(box, features as any);
+    const fit = compact ? { type: "FeatureCollection", features: features.features.filter((f) => geoCentroid(f as any)[0] > -20) } : features;
+    p.fitExtent(box, fit as any);
     return p;
-  }, [features, size, world]);
+  }, [features, size, world, compact, insets.t, insets.r, insets.b, insets.l]);
 
   const pathGen = useMemo(() => (projection ? geoPath(projection) : null), [projection]);
 
@@ -97,11 +106,14 @@ export default function MapView({ features, overlay, fills, world, selected, foc
     if (!f) return;
     const [[x0, y0], [x1, y1]] = pathGen.bounds(f as any);
     const { w, h } = size;
-    const cx = w > 1100 ? (380 + (w - 420)) / 2 : w / 2;
-    const s = Math.min(world ? 8 : 9, 0.45 / Math.max((x1 - x0) / w, (y1 - y0) / h));
-    const t = zoomIdentity.translate(cx, h / 2).scale(Math.max(1, s)).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+    const v = viewInsets || insets;
+    const vw = Math.max(120, w - v.l - v.r), vh = Math.max(120, h - v.t - v.b);
+    const cx = v.l + vw / 2, cy = v.t + vh / 2;
+    // mesmo enquadramento de antes no desktop, mas sem sair da área visível (telemóvel)
+    const s = Math.min(world ? 8 : 9, 0.45 / Math.max((x1 - x0) / w, (y1 - y0) / h), 0.7 / Math.max((x1 - x0) / vw, (y1 - y0) / vh));
+    const t = zoomIdentity.translate(cx, cy).scale(Math.max(1, s)).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     svg.transition().duration(900).call(zoomRef.current.transform as any, t);
-  }, [focus, features, overlay, pathGen, size, world]);
+  }, [focus, features, overlay, pathGen, size, world, viewInsets?.t, viewInsets?.b]);
 
   const sw = k > 6 ? 0.9 : 0.6;
 
@@ -154,11 +166,11 @@ export default function MapView({ features, overlay, fills, world, selected, foc
           {insetBorders && <path d={insetBorders} className="inset-border" strokeWidth={sw * 1.5} />}
         </g>
       </svg>
-      <div className="zoom-ctl glass">
+      {showZoom && <div className="zoom-ctl glass">
         <button onClick={() => zoomRef.current && select(svgRef.current!).transition().call(zoomRef.current.scaleBy as any, 1.6)}>+</button>
         <button onClick={() => zoomRef.current && select(svgRef.current!).transition().call(zoomRef.current.scaleBy as any, 1 / 1.6)}>−</button>
         <button title="Repor" onClick={() => zoomRef.current && select(svgRef.current!).transition().duration(700).call(zoomRef.current.transform as any, zoomIdentity)}>⤢</button>
-      </div>
+      </div>}
     </div>
   );
 }
