@@ -1,0 +1,62 @@
+# Atlas Eleitoral · Portugal
+
+Aplicação web para explorar os resultados de **todas as eleições portuguesas desde 1975**: legislativas,
+presidenciais, autárquicas (câmara, assembleia municipal e assembleia de freguesia), europeias e regionais.
+Também tem uma secção com as eleições anteriores a 1974 (Monarquia Constitucional, Primeira República e Estado Novo)
+e outra com o calendário das **próximas eleições**.
+
+- Mapa colorido pelo partido vencedor (a intensidade da cor mostra a percentagem do vencedor), por **distrito,
+  concelho (por defeito), freguesia, NUTS II, NUTS III** e **mundo** (votos da emigração, por país).
+- Modos de mapa: vencedor, força de um partido escolhido e participação.
+- Navegador com pesquisa (concelhos, freguesias, países), listas ordenáveis e breadcrumb.
+- Painel de resultados: participação, votos, hemiciclo de mandatos e evolução histórica do território.
+- Linha do tempo por tipo de eleição (setas ← → do teclado também funcionam).
+- O endereço (`#/AR-2025/concelho/concelho:131200`) guarda o estado, para partilhar links.
+
+## Correr localmente
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+```
+
+## Publicar no GitHub Pages
+
+1. Crie um repositório no GitHub e faça push deste projeto para o ramo `main`.
+2. Em **Settings → Pages**, escolha **Source: GitHub Actions**.
+3. O workflow `.github/workflows/deploy.yml` compila e publica em `https://<utilizador>.github.io/<repositório>/`.
+
+Os dados já processados estão em `public/data/` e vão no repositório; a pasta `data-raw/` (ficheiros originais,
+~300 MB) fica fora do Git.
+
+## Dados
+
+| O quê | Fonte |
+|---|---|
+| Resultados 1975–2026 (por distrito, concelho, freguesia e país) | [SGMAI — Administração Eleitoral](https://www.sg.mai.gov.pt/pt/AdministracaoEleitoral/Resultadoseleitorais/Pages/default.aspx) |
+| Limites administrativos (CAOP 2012, 2024 e 2025) | [DGT — Carta Administrativa Oficial de Portugal](https://www.dgterritorio.gov.pt/cartografia/cartografia-tematica/caop) |
+| Eleições anteriores a 1974 | Wikipédia (nível nacional; 1958 também por distrito) |
+| Calendário das próximas eleições | [CNE — Calendário](https://www.cne.pt/content/calendario) |
+| Mapa-mundo | [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth) |
+
+Notas:
+- As freguesias são desenhadas com o mapa da época: CAOP 2012 (antes da reorganização de 2013), CAOP 2024
+  (2013 até maio de 2025) e CAOP 2025 (desagregação de 2025). Freguesias criadas ou extintas antes de 2001 podem
+  não aparecer no mapa, embora os resultados existam na lista.
+- Resultados por país só existem nas folhas oficiais a partir de 2009.
+- Faltam as Europeias de 1999 (formato antigo não suportado) e as regionais anteriores a 2007 (Madeira) e a
+  2024 (Açores), que a SGMAI não publica em folha de cálculo.
+
+### Atualizar depois de uma eleição
+
+```bash
+npm run data:download     # descarrega as folhas listadas em scripts/mai_urls.txt
+npm run data              # converte para public/data/ (+ histórico)
+npm run geo               # (só se mudar a CAOP) gera os TopoJSON
+```
+
+Para uma eleição nova: acrescente o URL da folha da SGMAI a `scripts/mai_urls.txt`, uma linha em `REG` em
+`scripts/parse_mai.py` e corra os comandos acima. O parser deteta automaticamente os vários formatos usados pela
+SGMAI desde 1975. Resultados em tempo real na noite eleitoral ainda não estão ligados.
+
+Requisitos dos scripts: Python 3 com `pandas openpyxl xlrd shapely pyproj` e Node (mapshaper via `npx`).

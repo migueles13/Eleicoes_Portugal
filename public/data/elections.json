@@ -1,0 +1,2763 @@
+[
+ {
+  "id": "AR-1975",
+  "type": "AR",
+  "date": "1975-04-25",
+  "year": 1975,
+  "name": "Assembleia Constituinte 1975",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 3990
+  },
+  "top": [
+   [
+    "PS",
+    2145618
+   ],
+   [
+    "PPD",
+    1495017
+   ],
+   [
+    "PCP",
+    709659
+   ]
+  ],
+  "votantes": 5666696,
+  "inscritos": 6177698
+ },
+ {
+  "id": "AR-1976",
+  "type": "AR",
+  "date": "1976-04-25",
+  "year": 1976,
+  "name": "Legislativas 1976",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 4006
+  },
+  "top": [
+   [
+    "PS",
+    1886932
+   ],
+   [
+    "PPD",
+    1296246
+   ],
+   [
+    "CDS",
+    857179
+   ]
+  ],
+  "votantes": 5393853,
+  "inscritos": 6477602
+ },
+ {
+  "id": "PR-1976",
+  "type": "PR",
+  "date": "1976-06-27",
+  "year": 1976,
+  "name": "Presidenciais 1976",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4007
+  },
+  "top": [
+   [
+    "RAMALHO EANES",
+    2967414
+   ],
+   [
+    "OTELO SARAIVA DE CARVALHO",
+    796392
+   ],
+   [
+    "PINHEIRO DE AZEVEDO",
+    692382
+   ]
+  ],
+  "votantes": 4885624,
+  "inscritos": 6477484
+ },
+ {
+  "id": "AL-1976-AF",
+  "type": "AL",
+  "date": "1976-12-12",
+  "year": 1976,
+  "name": "Autárquicas 1976",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 3238
+  },
+  "top": [
+   [
+    "PS",
+    1349191
+   ],
+   [
+    "PPD/PSD",
+    996834
+   ],
+   [
+    "FEPU",
+    637442
+   ]
+  ],
+  "votantes": 4062631,
+  "inscritos": 6289042
+ },
+ {
+  "id": "AL-1976-AM",
+  "type": "AL",
+  "date": "1976-12-12",
+  "year": 1976,
+  "name": "Autárquicas 1976",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 4034
+  },
+  "top": [
+   [
+    "PS",
+    1389980
+   ],
+   [
+    "PPD/PSD",
+    1021192
+   ],
+   [
+    "FEPU",
+    756337
+   ]
+  ],
+  "votantes": 4170017,
+  "inscritos": 6457440
+ },
+ {
+  "id": "AL-1976-CM",
+  "type": "AL",
+  "date": "1976-12-12",
+  "year": 1976,
+  "name": "Autárquicas 1976",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 4034
+  },
+  "top": [
+   [
+    "PS",
+    1386362
+   ],
+   [
+    "PPD/PSD",
+    1012351
+   ],
+   [
+    "FEPU",
+    737586
+   ]
+  ],
+  "votantes": 4170494,
+  "inscritos": 6457440
+ },
+ {
+  "id": "AR-1979",
+  "type": "AR",
+  "date": "1979-12-02",
+  "year": 1979,
+  "name": "Legislativas 1979",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4042
+  },
+  "top": [
+   [
+    "AD",
+    2498327
+   ],
+   [
+    "PS",
+    1622515
+   ],
+   [
+    "APU",
+    1121374
+   ]
+  ],
+  "votantes": 5915168,
+  "inscritos": 6757152
+ },
+ {
+  "id": "AL-1979-AF",
+  "type": "AL",
+  "date": "1979-12-16",
+  "year": 1979,
+  "name": "Autárquicas 1979",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 3699
+  },
+  "top": [
+   [
+    "PS",
+    1345048
+   ],
+   [
+    "AD",
+    1237506
+   ],
+   [
+    "APU",
+    1033733
+   ]
+  ],
+  "votantes": 4947058,
+  "inscritos": 6706791
+ },
+ {
+  "id": "AL-1979-AM",
+  "type": "AL",
+  "date": "1979-12-16",
+  "year": 1979,
+  "name": "Autárquicas 1979",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4042
+  },
+  "top": [
+   [
+    "PS",
+    1358977
+   ],
+   [
+    "AD",
+    1284634
+   ],
+   [
+    "APU",
+    1041985
+   ]
+  ],
+  "votantes": 4988243,
+  "inscritos": 6761751
+ },
+ {
+  "id": "AL-1979-CM",
+  "type": "AL",
+  "date": "1979-12-16",
+  "year": 1979,
+  "name": "Autárquicas 1979",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4042
+  },
+  "top": [
+   [
+    "PS",
+    1380134
+   ],
+   [
+    "AD",
+    1272058
+   ],
+   [
+    "APU",
+    1021486
+   ]
+  ],
+  "votantes": 4987734,
+  "inscritos": 6761751
+ },
+ {
+  "id": "AR-1980",
+  "type": "AR",
+  "date": "1980-10-05",
+  "year": 1980,
+  "name": "Legislativas 1980",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4042
+  },
+  "top": [
+   [
+    "AD",
+    2627413
+   ],
+   [
+    "FRS",
+    1605138
+   ],
+   [
+    "APU",
+    1000975
+   ]
+  ],
+  "votantes": 5917355,
+  "inscritos": 6925243
+ },
+ {
+  "id": "PR-1980",
+  "type": "PR",
+  "date": "1980-12-07",
+  "year": 1980,
+  "name": "Presidenciais 1980",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4042
+  },
+  "top": [
+   [
+    "RAMALHO EANES",
+    3258272
+   ],
+   [
+    "SOARES CARNEIRO",
+    2319847
+   ],
+   [
+    "OTELO SARAIVA DE CARVALHO",
+    85508
+   ]
+  ],
+  "votantes": 5831369,
+  "inscritos": 6921917
+ },
+ {
+  "id": "AL-1982-AF",
+  "type": "AL",
+  "date": "1982-12-12",
+  "year": 1982,
+  "name": "Autárquicas 1982",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 3751
+  },
+  "top": [
+   [
+    "PS",
+    1551888
+   ],
+   [
+    "APU",
+    1085127
+   ],
+   [
+    "AD",
+    925065
+   ]
+  ],
+  "votantes": 5099110,
+  "inscritos": 7139401
+ },
+ {
+  "id": "AL-1982-AM",
+  "type": "AL",
+  "date": "1982-12-12",
+  "year": 1982,
+  "name": "Autárquicas 1982",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4047
+  },
+  "top": [
+   [
+    "PS",
+    1593544
+   ],
+   [
+    "APU",
+    1076742
+   ],
+   [
+    "AD",
+    995108
+   ]
+  ],
+  "votantes": 5131227,
+  "inscritos": 7185284
+ },
+ {
+  "id": "AL-1982-CM",
+  "type": "AL",
+  "date": "1982-12-12",
+  "year": 1982,
+  "name": "Autárquicas 1982",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4047
+  },
+  "top": [
+   [
+    "PS",
+    1595723
+   ],
+   [
+    "APU",
+    1061492
+   ],
+   [
+    "AD",
+    1004065
+   ]
+  ],
+  "votantes": 5131483,
+  "inscritos": 7185284
+ },
+ {
+  "id": "AR-1983",
+  "type": "AR",
+  "date": "1983-04-25",
+  "year": 1983,
+  "name": "Legislativas 1983",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4050
+  },
+  "top": [
+   [
+    "PS",
+    2046733
+   ],
+   [
+    "PPD/PSD",
+    1522152
+   ],
+   [
+    "APU",
+    1024475
+   ]
+  ],
+  "votantes": 5629996,
+  "inscritos": 7159349
+ },
+ {
+  "id": "AR-1985",
+  "type": "AR",
+  "date": "1985-10-06",
+  "year": 1985,
+  "name": "Legislativas 1985",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4095
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    1711001
+   ],
+   [
+    "PS",
+    1195722
+   ],
+   [
+    "PRD",
+    1036323
+   ]
+  ],
+  "votantes": 5744321,
+  "inscritos": 7621504
+ },
+ {
+  "id": "AL-1985-AF",
+  "type": "AL",
+  "date": "1985-12-15",
+  "year": 1985,
+  "name": "Autárquicas 1985",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 3874
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    1584664
+   ],
+   [
+    "PS",
+    1303759
+   ],
+   [
+    "APU",
+    993813
+   ]
+  ],
+  "votantes": 4824715,
+  "inscritos": 7554276
+ },
+ {
+  "id": "AL-1985-AM",
+  "type": "AL",
+  "date": "1985-12-15",
+  "year": 1985,
+  "name": "Autárquicas 1985",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4135
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    1438790
+   ],
+   [
+    "PS",
+    1170840
+   ],
+   [
+    "APU",
+    968148
+   ]
+  ],
+  "votantes": 4853523,
+  "inscritos": 7595146
+ },
+ {
+  "id": "AL-1985-CM",
+  "type": "AL",
+  "date": "1985-12-15",
+  "year": 1985,
+  "name": "Autárquicas 1985",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4135
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    1649560
+   ],
+   [
+    "PS",
+    1330388
+   ],
+   [
+    "APU",
+    942197
+   ]
+  ],
+  "votantes": 4853529,
+  "inscritos": 7595146
+ },
+ {
+  "id": "PR-1986-1",
+  "type": "PR",
+  "date": "1986-01-26",
+  "year": 1986,
+  "name": "Presidenciais 1986 · 1.ª volta",
+  "round": 1,
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4137
+  },
+  "top": [
+   [
+    "FREITAS DO AMARAL",
+    2628178
+   ],
+   [
+    "MÁRIO SOARES",
+    1443027
+   ],
+   [
+    "SALGADO ZENHA",
+    1185338
+   ]
+  ],
+  "votantes": 5739798,
+  "inscritos": 7590367
+ },
+ {
+  "id": "PR-1986-2",
+  "type": "PR",
+  "date": "1986-02-16",
+  "year": 1986,
+  "name": "Presidenciais 1986 · 2.ª volta",
+  "round": 2,
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4135
+  },
+  "top": [
+   [
+    "MÁRIO SOARES",
+    3015350
+   ],
+   [
+    "FREITAS DO AMARAL",
+    2864728
+   ]
+  ],
+  "votantes": 5935294,
+  "inscritos": 7586961
+ },
+ {
+  "id": "AR-1987",
+  "type": "AR",
+  "date": "1987-07-19",
+  "year": 1987,
+  "name": "Legislativas 1987",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4161
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    2819984
+   ],
+   [
+    "PS",
+    1254205
+   ],
+   [
+    "CDU",
+    685109
+   ]
+  ],
+  "votantes": 5623128,
+  "inscritos": 7741149
+ },
+ {
+  "id": "PE-1987",
+  "type": "PE",
+  "date": "1987-07-19",
+  "year": 1987,
+  "name": "Europeias 1987",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4224
+  },
+  "top": [
+   [
+    "PSD",
+    2103816
+   ],
+   [
+    "PS",
+    1263467
+   ],
+   [
+    "CDS",
+    866497
+   ]
+  ],
+  "votantes": 5622984,
+  "inscritos": 7741223
+ },
+ {
+  "id": "PE-1989",
+  "type": "PE",
+  "date": "1989-06-18",
+  "year": 1989,
+  "name": "Europeias 1989",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4224
+  },
+  "top": [
+   [
+    "PSD",
+    1350332
+   ],
+   [
+    "PS",
+    1175930
+   ],
+   [
+    "CDU",
+    594961
+   ]
+  ],
+  "votantes": 4129707,
+  "inscritos": 8053168
+ },
+ {
+  "id": "AL-1989-AF",
+  "type": "AL",
+  "date": "1989-12-17",
+  "year": 1989,
+  "name": "Autárquicas 1989",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 3978
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    1560061
+   ],
+   [
+    "PS",
+    1525363
+   ],
+   [
+    "PCP/PEV",
+    669170
+   ]
+  ],
+  "votantes": 4922103,
+  "inscritos": 8086572
+ },
+ {
+  "id": "AL-1989-AM",
+  "type": "AL",
+  "date": "1989-12-17",
+  "year": 1989,
+  "name": "Autárquicas 1989",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4208
+  },
+  "top": [
+   [
+    "PS",
+    1586289
+   ],
+   [
+    "PPD/PSD",
+    1547663
+   ],
+   [
+    "PCP/PEV",
+    656056
+   ]
+  ],
+  "votantes": 4944697,
+  "inscritos": 8121045
+ },
+ {
+  "id": "AL-1989-CM",
+  "type": "AL",
+  "date": "1989-12-17",
+  "year": 1989,
+  "name": "Autárquicas 1989",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4208
+  },
+  "top": [
+   [
+    "PS",
+    1598571
+   ],
+   [
+    "PPD/PSD",
+    1552846
+   ],
+   [
+    "PCP/PEV",
+    633682
+   ]
+  ],
+  "votantes": 4946196,
+  "inscritos": 8121045
+ },
+ {
+  "id": "PR-1991",
+  "type": "PR",
+  "date": "1991-01-13",
+  "year": 1991,
+  "name": "Presidenciais 1991",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4206
+  },
+  "top": [
+   [
+    "MÁRIO SOARES",
+    3460365
+   ],
+   [
+    "BASÍLIO HORTA",
+    692633
+   ],
+   [
+    "CARLOS  CARVALHAS",
+    635867
+   ]
+  ],
+  "votantes": 5097099,
+  "inscritos": 8222654
+ },
+ {
+  "id": "AR-1991",
+  "type": "AR",
+  "date": "1991-10-06",
+  "year": 1991,
+  "name": "Legislativas 1991",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4208
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    2861430
+   ],
+   [
+    "PS",
+    1659881
+   ],
+   [
+    "PCP-PEV",
+    501840
+   ]
+  ],
+  "votantes": 5674332,
+  "inscritos": 8322481
+ },
+ {
+  "id": "AL-1993-AF",
+  "type": "AL",
+  "date": "1993-12-12",
+  "year": 1993,
+  "name": "Autárquicas 1993",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 3998
+  },
+  "top": [
+   [
+    "PS",
+    1860164
+   ],
+   [
+    "PPD/PSD",
+    1810841
+   ],
+   [
+    "PCP/PEV",
+    714011
+   ]
+  ],
+  "votantes": 5386650,
+  "inscritos": 8497388
+ },
+ {
+  "id": "AL-1993-AM",
+  "type": "AL",
+  "date": "1993-12-12",
+  "year": 1993,
+  "name": "Autárquicas 1993",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4220
+  },
+  "top": [
+   [
+    "PS",
+    1930816
+   ],
+   [
+    "PPD/PSD",
+    1829087
+   ],
+   [
+    "PCP/PEV",
+    704980
+   ]
+  ],
+  "votantes": 5408312,
+  "inscritos": 8530297
+ },
+ {
+  "id": "AL-1993-CM",
+  "type": "AL",
+  "date": "1993-12-12",
+  "year": 1993,
+  "name": "Autárquicas 1993",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4220
+  },
+  "top": [
+   [
+    "PS",
+    1950133
+   ],
+   [
+    "PPD/PSD",
+    1822925
+   ],
+   [
+    "PCP/PEV",
+    689928
+   ]
+  ],
+  "votantes": 5408119,
+  "inscritos": 8530297
+ },
+ {
+  "id": "PE-1994",
+  "type": "PE",
+  "date": "1994-06-12",
+  "year": 1994,
+  "name": "Europeias 1994",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4224
+  },
+  "top": [
+   [
+    "PS",
+    1052183
+   ],
+   [
+    "PPD/PSD",
+    1039492
+   ],
+   [
+    "CDS-PP",
+    377628
+   ]
+  ],
+  "votantes": 3024634,
+  "inscritos": 8490435
+ },
+ {
+  "id": "AR-1995",
+  "type": "AR",
+  "date": "1995-10-01",
+  "year": 1995,
+  "name": "Legislativas 1995",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4221
+  },
+  "top": [
+   [
+    "PS",
+    2567152
+   ],
+   [
+    "PPD/PSD",
+    1990508
+   ],
+   [
+    "CDS-PP",
+    532007
+   ]
+  ],
+  "votantes": 5854425,
+  "inscritos": 8719404
+ },
+ {
+  "id": "PR-1996",
+  "type": "PR",
+  "date": "1996-01-14",
+  "year": 1996,
+  "name": "Presidenciais 1996",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4220
+  },
+  "top": [
+   [
+    "JORGE SAMPAIO",
+    3038651
+   ],
+   [
+    "CAVACO SILVA",
+    2606236
+   ]
+  ],
+  "votantes": 5779227,
+  "inscritos": 8707886
+ },
+ {
+  "id": "AL-1997-AF",
+  "type": "AL",
+  "date": "1997-12-14",
+  "year": 1997,
+  "name": "Autárquicas 1997",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 304,
+   "pais": 0,
+   "freguesia": 4028
+  },
+  "top": [
+   [
+    "PS",
+    1952468
+   ],
+   [
+    "PPD/PSD",
+    1615100
+   ],
+   [
+    "PCP/PEV",
+    661254
+   ]
+  ],
+  "votantes": 5340741,
+  "inscritos": 8890336
+ },
+ {
+  "id": "AL-1997-AM",
+  "type": "AL",
+  "date": "1997-12-14",
+  "year": 1997,
+  "name": "Autárquicas 1997",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4239
+  },
+  "top": [
+   [
+    "PS",
+    2030025
+   ],
+   [
+    "PPD/PSD",
+    1633778
+   ],
+   [
+    "PCP/PEV",
+    668896
+   ]
+  ],
+  "votantes": 5363957,
+  "inscritos": 8921343
+ },
+ {
+  "id": "AL-1997-CM",
+  "type": "AL",
+  "date": "1997-12-14",
+  "year": 1997,
+  "name": "Autárquicas 1997",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 305,
+   "pais": 0,
+   "freguesia": 4239
+  },
+  "top": [
+   [
+    "PS",
+    2041307
+   ],
+   [
+    "PPD/PSD",
+    1761383
+   ],
+   [
+    "PCP/PEV",
+    643956
+   ]
+  ],
+  "votantes": 5362609,
+  "inscritos": 8922182
+ },
+ {
+  "id": "AR-1999",
+  "type": "AR",
+  "date": "1999-10-10",
+  "year": 1999,
+  "name": "Legislativas 1999",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4241
+  },
+  "top": [
+   [
+    "PS",
+    2359939
+   ],
+   [
+    "PPD/PSD",
+    1733814
+   ],
+   [
+    "PCP-PEV",
+    483716
+   ]
+  ],
+  "votantes": 5363906,
+  "inscritos": 8673822
+ },
+ {
+  "id": "PR-2001",
+  "type": "PR",
+  "date": "2001-01-14",
+  "year": 2001,
+  "name": "Presidenciais 2001",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4239
+  },
+  "top": [
+   [
+    "JORGE SAMPAIO",
+    2411453
+   ],
+   [
+    "FERREIRA DO AMARAL",
+    1493858
+   ],
+   [
+    "ANTÓNIO ABREU",
+    221971
+   ]
+  ],
+  "votantes": 4453011,
+  "inscritos": 8746746
+ },
+ {
+  "id": "AL-2001-AF",
+  "type": "AL",
+  "date": "2001-12-16",
+  "year": 2001,
+  "name": "Autárquicas 2001",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4136
+  },
+  "top": [
+   [
+    "PS",
+    1775531
+   ],
+   [
+    "PPD/PSD",
+    1392019
+   ],
+   [
+    "PCP-PEV",
+    586844
+   ]
+  ],
+  "votantes": 5245795,
+  "inscritos": 8725764
+ },
+ {
+  "id": "AL-2001-AM",
+  "type": "AL",
+  "date": "2001-12-16",
+  "year": 2001,
+  "name": "Autárquicas 2001",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4252
+  },
+  "top": [
+   [
+    "PS",
+    1788089
+   ],
+   [
+    "PPD/PSD",
+    1430532
+   ],
+   [
+    "PCP-PEV",
+    585426
+   ]
+  ],
+  "votantes": 5254443,
+  "inscritos": 8738906
+ },
+ {
+  "id": "AL-2001-CM",
+  "type": "AL",
+  "date": "2001-12-16",
+  "year": 2001,
+  "name": "Autárquicas 2001",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4252
+  },
+  "top": [
+   [
+    "PS",
+    1792690
+   ],
+   [
+    "PPD/PSD",
+    1488897
+   ],
+   [
+    "PCP-PEV",
+    557481
+   ]
+  ],
+  "votantes": 5254180,
+  "inscritos": 8738906
+ },
+ {
+  "id": "AR-2002",
+  "type": "AR",
+  "date": "2002-03-17",
+  "year": 2002,
+  "name": "Legislativas 2002",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4252
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    2181672
+   ],
+   [
+    "PS",
+    2055986
+   ],
+   [
+    "CDS-PP",
+    475515
+   ]
+  ],
+  "votantes": 5433924,
+  "inscritos": 8716949
+ },
+ {
+  "id": "PE-2004",
+  "type": "PE",
+  "date": "2004-06-13",
+  "year": 2004,
+  "name": "Europeias 2004",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4252
+  },
+  "top": [
+   [
+    "PS",
+    1511214
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    1129072
+   ],
+   [
+    "PCP-PEV",
+    308873
+   ]
+  ],
+  "votantes": 3394356,
+  "inscritos": 8748600
+ },
+ {
+  "id": "AR-2005",
+  "type": "AR",
+  "date": "2005-02-20",
+  "year": 2005,
+  "name": "Legislativas 2005",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4252
+  },
+  "top": [
+   [
+    "PS",
+    2573869
+   ],
+   [
+    "PPD/PSD",
+    1639802
+   ],
+   [
+    "PCP-PEV",
+    432009
+   ]
+  ],
+  "votantes": 5713640,
+  "inscritos": 8785762
+ },
+ {
+  "id": "AL-2005-AF",
+  "type": "AL",
+  "date": "2005-10-09",
+  "year": 2005,
+  "name": "Autárquicas 2005",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4135
+  },
+  "top": [
+   [
+    "PS",
+    1907721
+   ],
+   [
+    "PPD/PSD",
+    1434321
+   ],
+   [
+    "PCP-PEV",
+    644535
+   ]
+  ],
+  "votantes": 5381759,
+  "inscritos": 8826043
+ },
+ {
+  "id": "AL-2005-AM",
+  "type": "AL",
+  "date": "2005-10-09",
+  "year": 2005,
+  "name": "Autárquicas 2005",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "PS",
+    1923845
+   ],
+   [
+    "PPD/PSD",
+    1454654
+   ],
+   [
+    "PCP-PEV",
+    628987
+   ]
+  ],
+  "votantes": 5391162,
+  "inscritos": 8840223
+ },
+ {
+  "id": "AL-2005-CM",
+  "type": "AL",
+  "date": "2005-10-09",
+  "year": 2005,
+  "name": "Autárquicas 2005",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "PS",
+    1931774
+   ],
+   [
+    "PPD/PSD",
+    1523760
+   ],
+   [
+    "PCP-PEV",
+    590598
+   ]
+  ],
+  "votantes": 5390571,
+  "inscritos": 8840223
+ },
+ {
+  "id": "PR-2006",
+  "type": "PR",
+  "date": "2006-01-22",
+  "year": 2006,
+  "name": "Presidenciais 2006",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "CAVACO SILVA",
+    2746689
+   ],
+   [
+    "MANUEL ALEGRE",
+    1125077
+   ],
+   [
+    "MÁRIO SOARES",
+    778781
+   ]
+  ],
+  "votantes": 5531265,
+  "inscritos": 8835237
+ },
+ {
+  "id": "ALRAM-2007",
+  "type": "ALRAM",
+  "date": "2007-05-06",
+  "year": 2007,
+  "name": "Regionais da Madeira 2007",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 54
+  }
+ },
+ {
+  "id": "PE-2009",
+  "type": "PE",
+  "date": "2009-06-07",
+  "year": 2009,
+  "name": "Europeias 2009",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 34,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    1126425
+   ],
+   [
+    "PS",
+    945200
+   ],
+   [
+    "B.E.",
+    381696
+   ]
+  ],
+  "votantes": 3555947,
+  "inscritos": 9491592
+ },
+ {
+  "id": "AR-2009",
+  "type": "AR",
+  "date": "2009-09-27",
+  "year": 2009,
+  "name": "Legislativas 2009",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 10,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "PS",
+    2068560
+   ],
+   [
+    "PPD/PSD",
+    1646071
+   ],
+   [
+    "CDS-PP",
+    591938
+   ]
+  ],
+  "votantes": 5658495,
+  "inscritos": 9347315
+ },
+ {
+  "id": "AL-2009-AF",
+  "type": "AL",
+  "date": "2009-10-11",
+  "year": 2009,
+  "name": "Autárquicas 2009",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4117
+  },
+  "top": [
+   [
+    "PS",
+    2002955
+   ],
+   [
+    "PPD/PSD",
+    1237322
+   ],
+   [
+    "PCP-PEV",
+    606004
+   ]
+  ],
+  "votantes": 5522360,
+  "inscritos": 9360830
+ },
+ {
+  "id": "AL-2009-AM",
+  "type": "AL",
+  "date": "2009-10-11",
+  "year": 2009,
+  "name": "Autárquicas 2009",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "PS",
+    2028681
+   ],
+   [
+    "PPD/PSD",
+    1226283
+   ],
+   [
+    "PCP-PEV",
+    588011
+   ]
+  ],
+  "votantes": 5532839,
+  "inscritos": 9377343
+ },
+ {
+  "id": "AL-2009-CM",
+  "type": "AL",
+  "date": "2009-10-11",
+  "year": 2009,
+  "name": "Autárquicas 2009",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "PS",
+    2084382
+   ],
+   [
+    "PPD/PSD",
+    1270137
+   ],
+   [
+    "PCP-PEV",
+    539694
+   ]
+  ],
+  "votantes": 5533824,
+  "inscritos": 9377343
+ },
+ {
+  "id": "PR-2011",
+  "type": "PR",
+  "date": "2011-01-23",
+  "year": 2011,
+  "name": "Presidenciais 2011",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 34,
+   "freguesia": 4260
+  },
+  "top": [
+   [
+    "Cavaco Silva",
+    2223488
+   ],
+   [
+    "Manuel Alegre",
+    830205
+   ],
+   [
+    "Fernando Nobre",
+    593196
+   ]
+  ],
+  "votantes": 4479615,
+  "inscritos": 9428053
+ },
+ {
+  "id": "AR-2011",
+  "type": "AR",
+  "date": "2011-06-05",
+  "year": 2011,
+  "name": "Legislativas 2011",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 11,
+   "freguesia": 4258
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    2146108
+   ],
+   [
+    "PS",
+    1558250
+   ],
+   [
+    "CDS-PP",
+    652379
+   ]
+  ],
+  "votantes": 5555535,
+  "inscritos": 9429024
+ },
+ {
+  "id": "ALRAM-2011",
+  "type": "ALRAM",
+  "date": "2011-10-09",
+  "year": 2011,
+  "name": "Regionais da Madeira 2011",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 54
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    71556
+   ],
+   [
+    "CDS-PP",
+    25974
+   ],
+   [
+    "PS",
+    16945
+   ]
+  ],
+  "votantes": 147344,
+  "inscritos": 256483
+ },
+ {
+  "id": "AL-2013-AF",
+  "type": "AL",
+  "date": "2013-09-29",
+  "year": 2013,
+  "name": "Autárquicas 2013",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 307,
+   "pais": 0,
+   "freguesia": 3077
+  },
+  "top": [
+   [
+    "PS",
+    1733687
+   ],
+   [
+    "PPD/PSD",
+    815086
+   ],
+   [
+    "PCP - PEV",
+    596324
+   ]
+  ],
+  "votantes": 4997498,
+  "inscritos": 9500202
+ },
+ {
+  "id": "AL-2013-AM",
+  "type": "AL",
+  "date": "2013-09-29",
+  "year": 2013,
+  "name": "Autárquicas 2013",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1746819
+   ],
+   [
+    "PPD/PSD",
+    813835
+   ],
+   [
+    "PCP - PEV",
+    599029
+   ]
+  ],
+  "votantes": 4998509,
+  "inscritos": 9501103
+ },
+ {
+  "id": "AL-2013-CM",
+  "type": "AL",
+  "date": "2013-09-29",
+  "year": 2013,
+  "name": "Autárquicas 2013",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1812029
+   ],
+   [
+    "PPD/PSD",
+    834455
+   ],
+   [
+    "PCP - PEV",
+    552690
+   ]
+  ],
+  "votantes": 4998005,
+  "inscritos": 9501103
+ },
+ {
+  "id": "PE-2014",
+  "type": "PE",
+  "date": "2014-05-25",
+  "year": 2014,
+  "name": "Europeias 2014",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 307,
+   "pais": 37,
+   "freguesia": 3073
+  },
+  "top": [
+   [
+    "PS",
+    1031988
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    907592
+   ],
+   [
+    "PCP-PEV",
+    416101
+   ]
+  ],
+  "votantes": 3278481,
+  "inscritos": 9457671
+ },
+ {
+  "id": "ALRAM-2015",
+  "type": "ALRAM",
+  "date": "2015-03-29",
+  "year": 2015,
+  "name": "Regionais da Madeira 2015",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 54
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    56569
+   ],
+   [
+    "CDS-PP",
+    17489
+   ],
+   [
+    "PS-PTP-PAN-MPT",
+    14574
+   ]
+  ],
+  "votantes": 127545,
+  "inscritos": 256775
+ },
+ {
+  "id": "AR-2015",
+  "type": "AR",
+  "date": "2015-10-04",
+  "year": 2015,
+  "name": "Legislativas 2015",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 12,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PPD/PSD.CDS-PP",
+    1981459
+   ],
+   [
+    "PS",
+    1742012
+   ],
+   [
+    "B.E.",
+    549878
+   ]
+  ],
+  "votantes": 5380451,
+  "inscritos": 9439701
+ },
+ {
+  "id": "PR-2016",
+  "type": "PR",
+  "date": "2016-01-24",
+  "year": 2016,
+  "name": "Presidenciais 2016",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 40,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "Marcelo Rebelo de Sousa",
+    2403932
+   ],
+   [
+    "Sampaio da Nóvoa",
+    1058724
+   ],
+   [
+    "Marisa Matias",
+    468422
+   ]
+  ],
+  "votantes": 4726408,
+  "inscritos": 9439914
+ },
+ {
+  "id": "AL-2017-AF",
+  "type": "AL",
+  "date": "2017-10-01",
+  "year": 2017,
+  "name": "Autárquicas 2017",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3077
+  },
+  "top": [
+   [
+    "PS",
+    1874800
+   ],
+   [
+    "PPD/PSD",
+    809738
+   ],
+   [
+    "PCP-PEV",
+    529650
+   ]
+  ],
+  "votantes": 5171445,
+  "inscritos": 9410569
+ },
+ {
+  "id": "AL-2017-AM",
+  "type": "AL",
+  "date": "2017-10-01",
+  "year": 2017,
+  "name": "Autárquicas 2017",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1883841
+   ],
+   [
+    "PPD/PSD",
+    818758
+   ],
+   [
+    "PCP-PEV",
+    519824
+   ]
+  ],
+  "votantes": 5172807,
+  "inscritos": 9411442
+ },
+ {
+  "id": "AL-2017-CM",
+  "type": "AL",
+  "date": "2017-10-01",
+  "year": 2017,
+  "name": "Autárquicas 2017",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1956618
+   ],
+   [
+    "PPD/PSD",
+    831536
+   ],
+   [
+    "PCP-PEV",
+    489089
+   ]
+  ],
+  "votantes": 5173063,
+  "inscritos": 9411442
+ },
+ {
+  "id": "PE-2019",
+  "type": "PE",
+  "date": "2019-05-26",
+  "year": 2019,
+  "name": "Europeias 2019",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 62,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1102874
+   ],
+   [
+    "PPD/PSD",
+    723232
+   ],
+   [
+    "B.E.",
+    324157
+   ]
+  ],
+  "votantes": 3300607,
+  "inscritos": 9344479
+ },
+ {
+  "id": "ALRAM-2019",
+  "type": "ALRAM",
+  "date": "2019-09-22",
+  "year": 2019,
+  "name": "Regionais da Madeira 2019",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 54
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    56448
+   ],
+   [
+    "PS",
+    51207
+   ],
+   [
+    "CDS-PP",
+    8246
+   ]
+  ],
+  "votantes": 143190,
+  "inscritos": 257967
+ },
+ {
+  "id": "AR-2019",
+  "type": "AR",
+  "date": "2019-10-06",
+  "year": 2019,
+  "name": "Legislativas 2019",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 14,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1866511
+   ],
+   [
+    "PPD/PSD",
+    1420644
+   ],
+   [
+    "B.E.",
+    492507
+   ]
+  ],
+  "votantes": 5092812,
+  "inscritos": 9343920
+ },
+ {
+  "id": "PR-2021",
+  "type": "PR",
+  "date": "2021-01-24",
+  "year": 2021,
+  "name": "Presidenciais 2021",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 63,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "Marcelo Rebelo de Sousa",
+    2519587
+   ],
+   [
+    "Ana Gomes",
+    536228
+   ],
+   [
+    "André Ventura",
+    493160
+   ]
+  ],
+  "votantes": 4233519,
+  "inscritos": 9314947
+ },
+ {
+  "id": "AL-2021-AF",
+  "type": "AL",
+  "date": "2021-09-26",
+  "year": 2021,
+  "name": "Autárquicas 2021",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 307,
+   "pais": 0,
+   "freguesia": 3059
+  },
+  "top": [
+   [
+    "PS",
+    1664556
+   ],
+   [
+    "PPD/PSD",
+    640576
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    521743
+   ]
+  ],
+  "votantes": 4999364,
+  "inscritos": 9319425
+ },
+ {
+  "id": "AL-2021-AM",
+  "type": "AL",
+  "date": "2021-09-26",
+  "year": 2021,
+  "name": "Autárquicas 2021",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1645211
+   ],
+   [
+    "PPD/PSD",
+    635635
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    537002
+   ]
+  ],
+  "votantes": 5001710,
+  "inscritos": 9323688
+ },
+ {
+  "id": "AL-2021-CM",
+  "type": "AL",
+  "date": "2021-09-26",
+  "year": 2021,
+  "name": "Autárquicas 2021",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1711725
+   ],
+   [
+    "PPD/PSD",
+    660436
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    540783
+   ]
+  ],
+  "votantes": 5002047,
+  "inscritos": 9323688
+ },
+ {
+  "id": "AR-2022",
+  "type": "AR",
+  "date": "2022-01-30",
+  "year": 2022,
+  "name": "Legislativas 2022",
+  "note": "Inclui a repetição do círculo da Europa (março de 2022).",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 16,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    2246637
+   ],
+   [
+    "PPD/PSD",
+    1498655
+   ],
+   [
+    "CH",
+    385573
+   ]
+  ],
+  "votantes": 5389705,
+  "inscritos": 9298390
+ },
+ {
+  "id": "ALRAM-2023",
+  "type": "ALRAM",
+  "date": "2023-09-24",
+  "year": 2023,
+  "name": "Regionais da Madeira 2023",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 54
+  },
+  "top": [
+   [
+    "PPD/PSD.CDS-PP",
+    58399
+   ],
+   [
+    "PS",
+    28844
+   ],
+   [
+    "JPP",
+    14933
+   ]
+  ],
+  "votantes": 135413,
+  "inscritos": 253865
+ },
+ {
+  "id": "ALRAA-2024",
+  "type": "ALRAA",
+  "date": "2024-02-04",
+  "year": 2024,
+  "name": "Regionais dos Açores 2024",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 10,
+   "concelho": 19,
+   "pais": 0,
+   "freguesia": 156
+  },
+  "top": [
+   [
+    "PPD/PSD.CDS-PP.PPM",
+    97336
+   ],
+   [
+    "PS",
+    83076
+   ],
+   [
+    "CH",
+    21252
+   ]
+  ],
+  "votantes": 231324,
+  "inscritos": 459660
+ },
+ {
+  "id": "AR-2024",
+  "type": "AR",
+  "date": "2024-03-10",
+  "year": 2024,
+  "name": "Legislativas 2024",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 15,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1759998
+   ],
+   [
+    "PPD/PSD.CDS-PP.PPM",
+    1758035
+   ],
+   [
+    "CH",
+    1108797
+   ]
+  ],
+  "votantes": 6140269,
+  "inscritos": 9271479
+ },
+ {
+  "id": "ALRAM-2024",
+  "type": "ALRAM",
+  "date": "2024-05-26",
+  "year": 2024,
+  "name": "Regionais da Madeira 2024",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 54
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    49103
+   ],
+   [
+    "PS",
+    28981
+   ],
+   [
+    "JPP",
+    22958
+   ]
+  ],
+  "votantes": 135909,
+  "inscritos": 254522
+ },
+ {
+  "id": "PE-2024",
+  "type": "PE",
+  "date": "2024-06-09",
+  "year": 2024,
+  "name": "Europeias 2024",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 70,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PS",
+    1261476
+   ],
+   [
+    "PPD/PSD.CDS-PP.PPM",
+    1221504
+   ],
+   [
+    "CH",
+    382244
+   ]
+  ],
+  "votantes": 3918578,
+  "inscritos": 9273323
+ },
+ {
+  "id": "ALRAM-2025",
+  "type": "ALRAM",
+  "date": "2025-03-23",
+  "year": 2025,
+  "name": "Regionais da Madeira 2025",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 54
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    62085
+   ],
+   [
+    "JPP",
+    30094
+   ],
+   [
+    "PS",
+    22355
+   ]
+  ],
+  "votantes": 142960,
+  "inscritos": 255380
+ },
+ {
+  "id": "AR-2025",
+  "type": "AR",
+  "date": "2025-05-18",
+  "year": 2025,
+  "name": "Legislativas 2025",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 16,
+   "freguesia": 3084
+  },
+  "top": [
+   [
+    "PPD/PSD.CDS-PP",
+    1915098
+   ],
+   [
+    "PS",
+    1394501
+   ],
+   [
+    "CH",
+    1345689
+   ]
+  ],
+  "votantes": 5965446,
+  "inscritos": 9265493
+ },
+ {
+  "id": "AL-2025-AF",
+  "type": "AL",
+  "date": "2025-10-12",
+  "year": 2025,
+  "name": "Autárquicas 2025",
+  "body": "AF",
+  "bodyName": "Assembleia de Freguesia",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3241
+  },
+  "top": [
+   [
+    "PS",
+    1572052
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    722059
+   ],
+   [
+    "PPD/PSD",
+    581035
+   ]
+  ],
+  "votantes": 5509595,
+  "inscritos": 9298591
+ },
+ {
+  "id": "AL-2025-AM",
+  "type": "AL",
+  "date": "2025-10-12",
+  "year": 2025,
+  "name": "Autárquicas 2025",
+  "body": "AM",
+  "bodyName": "Assembleia Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3241
+  },
+  "top": [
+   [
+    "PS",
+    1503374
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    729866
+   ],
+   [
+    "CH",
+    706202
+   ]
+  ],
+  "votantes": 5513339,
+  "inscritos": 9303840
+ },
+ {
+  "id": "AL-2025-CM",
+  "type": "AL",
+  "date": "2025-10-12",
+  "year": 2025,
+  "name": "Autárquicas 2025",
+  "body": "CM",
+  "bodyName": "Câmara Municipal",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 3241
+  },
+  "top": [
+   [
+    "PS",
+    1574275
+   ],
+   [
+    "PPD/PSD.CDS-PP",
+    749602
+   ],
+   [
+    "CH",
+    653941
+   ]
+  ],
+  "votantes": 5513522,
+  "inscritos": 9303840
+ },
+ {
+  "id": "PR-2026-1",
+  "type": "PR",
+  "date": "2026-01-18",
+  "year": 2026,
+  "name": "Presidenciais 2026 · 1.ª volta",
+  "round": 1,
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 72,
+   "freguesia": 3241
+  },
+  "top": [
+   [
+    "António José Seguro",
+    1738741
+   ],
+   [
+    "André Ventura",
+    1297533
+   ],
+   [
+    "João Cotrim de Figueiredo",
+    891788
+   ]
+  ],
+  "votantes": 5696638,
+  "inscritos": 9262653
+ },
+ {
+  "id": "PR-2026-2",
+  "type": "PR",
+  "date": "2026-02-08",
+  "year": 2026,
+  "name": "Presidenciais 2026 · 2.ª volta",
+  "round": 2,
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 69,
+   "freguesia": 3241
+  },
+  "top": [
+   [
+    "António José Seguro",
+    3464424
+   ],
+   [
+    "André Ventura",
+    1696957
+   ]
+  ],
+  "votantes": 5433951,
+  "inscritos": 9262653
+ }
+]

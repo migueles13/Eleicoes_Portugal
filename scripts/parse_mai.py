@@ -1,0 +1,507 @@
+"""
+Parser genérico das folhas de resultados da SGMAI (Administração Eleitoral).
+
+Lê data-raw/mai/*.xls(x) e escreve public/data/elections/<id>.json (+ <id>.freg.json)
+e public/data/elections.json (índice).
+
+Uso: python -I scripts/parse_mai.py
+"""
+import json, os, re, sys, unicodedata, warnings, zipfile, io
+import pandas as pd
+
+warnings.filterwarnings("ignore")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, "data-raw", "mai")
+OUT = os.path.join(ROOT, "public", "data", "elections")
+
+# ---------------------------------------------------------------------------
+# Registo de eleições: (id, tipo, data, ficheiro(s), extra)
+# tipos: AR legislativas, PR presidenciais, PE europeias, AL autárquicas,
+#        ALRAM regionais Madeira, ALRAA regionais Açores
+# ---------------------------------------------------------------------------
+REG = [
+    ("AR-1975", "AR", "1975-04-25", ["AC1975.xls"], {"name": "Assembleia Constituinte 1975"}),
+    ("AR-1976", "AR", "1976-04-25", ["AR1976.xls"], {}),
+    ("AR-1979", "AR", "1979-12-02", ["AR1979.xls"], {}),
+    ("AR-1980", "AR", "1980-10-05", ["AR1980.xls"], {}),
+    ("AR-1983", "AR", "1983-04-25", ["AR1983.xls"], {}),
+    ("AR-1985", "AR", "1985-10-06", ["AR1985.xls"], {}),
+    ("AR-1987", "AR", "1987-07-19", ["AR1987.xls"], {}),
+    ("AR-1991", "AR", "1991-10-06", ["AR1991.xls"], {}),
+    ("AR-1995", "AR", "1995-10-01", ["AR1995.xls"], {}),
+    ("AR-1999", "AR", "1999-10-10", ["AR1999.xls"], {}),
+    ("AR-2002", "AR", "2002-03-17", ["AR2002.xls"], {}),
+    ("AR-2005", "AR", "2005-02-20", ["AR2005_Nacional.xls"], {}),
+    ("AR-2009", "AR", "2009-09-27", ["AR2009_Globais.xls"], {}),
+    ("AR-2011", "AR", "2011-06-05", ["AR_2011_Globais.xls"], {}),
+    ("AR-2015", "AR", "2015-10-04", ["AR_2015_Globais.xls"], {}),
+    ("AR-2019", "AR", "2019-10-06", ["AR_2019_Globais.xlsx"], {}),
+    ("AR-2022", "AR", "2022-01-30", ["AR_2022_Globais_REPEU.xlsx"], {"note": "Inclui a repetição do círculo da Europa (março de 2022)."}),
+    ("AR-2024", "AR", "2024-03-10", ["AR_2024_Globais.xlsx"], {}),
+    ("AR-2025", "AR", "2025-05-18", ["AR_2025_Globais.xlsx"], {}),
+
+    ("PR-1976", "PR", "1976-06-27", ["PR_1976_.xlsx"], {}),
+    ("PR-1980", "PR", "1980-12-07", ["PR_1980.xlsx"], {}),
+    ("PR-1986-1", "PR", "1986-01-26", ["PR_1986_1.xlsx"], {"round": 1}),
+    ("PR-1986-2", "PR", "1986-02-16", ["PR_1986_2.xlsx"], {"round": 2}),
+    ("PR-1991", "PR", "1991-01-13", ["PR_1991.xlsx"], {}),
+    ("PR-1996", "PR", "1996-01-14", ["PR_1996.xlsx"], {}),
+    ("PR-2001", "PR", "2001-01-14", ["PR_2001.xlsx"], {}),
+    ("PR-2006", "PR", "2006-01-22", ["PR_2006.xlsx"], {}),
+    ("PR-2011", "PR", "2011-01-23", ["PR_2011_Globais.xls"], {}),
+    ("PR-2016", "PR", "2016-01-24", ["PR_2016_Globais.xls"], {}),
+    ("PR-2021", "PR", "2021-01-24", ["PR_2021_Globais.xlsx"], {}),
+    ("PR-2026-1", "PR", "2026-01-18", ["PR_2026_Globais.xlsx"], {"round": 1}),
+    ("PR-2026-2", "PR", "2026-02-08", ["PR_2026_Globais_2ºSufrágio.xlsx"], {"round": 2}),
+
+    ("PE-1987", "PE", "1987-07-19", ["PE87.zip"], {}),
+    ("PE-1989", "PE", "1989-06-18", ["PE89.zip"], {}),
+    ("PE-1994", "PE", "1994-06-12", ["PE94.zip"], {}),
+    ("PE-2004", "PE", "2004-06-13", ["PE2004_RPais.xls"], {}),
+    ("PE-2009", "PE", "2009-06-07", ["PE2009_Globais.xls"], {}),
+    ("PE-2014", "PE", "2014-05-25", ["PE2014_Globais.xls"], {}),
+    ("PE-2019", "PE", "2019-05-26", ["PE2019_Globais.xlsx"], {}),
+    ("PE-2024", "PE", "2024-06-09", ["PE2024_Globais.xlsx"], {}),
+
+    ("ALRAM-2007", "ALRAM", "2007-05-06", ["RAM2007_ALegRegMadeira2007.xls"], {}),
+    ("ALRAM-2011", "ALRAM", "2011-10-09", ["Resultados__ALRAM2011.xls"], {}),
+    ("ALRAM-2015", "ALRAM", "2015-03-29", ["Resultados__ALRAM2015.xls"], {}),
+    ("ALRAM-2019", "ALRAM", "2019-09-22", ["Resultados__ALRAM2019.xlsx"], {}),
+    ("ALRAM-2023", "ALRAM", "2023-09-24", ["Resultados__ALRAM2023.xlsx"], {}),
+    ("ALRAM-2024", "ALRAM", "2024-05-26", ["Resultados__ALRAM2024.xlsx"], {}),
+    ("ALRAM-2025", "ALRAM", "2025-03-23", ["Resultados__ALRAM2025.xlsx"], {}),
+    ("ALRAA-2024", "ALRAA", "2024-02-04", ["Resultados_ALRAA2024.xlsx"], {}),
+]
+AL_DATES = {1976: "1976-12-12", 1979: "1979-12-16", 1982: "1982-12-12", 1985: "1985-12-15",
+            1989: "1989-12-17", 1993: "1993-12-12", 1997: "1997-12-14", 2001: "2001-12-16",
+            2005: "2005-10-09", 2009: "2009-10-11", 2013: "2013-09-29", 2017: "2017-10-01",
+            2021: "2021-09-26", 2025: "2025-10-12"}
+for y, d in AL_DATES.items():
+    for body in ("CM", "AM", "AF"):
+        if y == 2025:
+            f = f"resultados_eleicoes_AUT25_{body}.xlsx"
+        elif y == 2013:
+            f = f"Resultados_eleicoes_{body}_2013.xlsx"
+        else:
+            f = f"resultados_eleicoes_{body}_{y}.xlsx"
+        REG.append((f"AL-{y}-{body}", "AL", d, [f], {"body": body}))
+
+TYPE_NAMES = {"AR": "Legislativas", "PR": "Presidenciais", "PE": "Europeias", "AL": "Autárquicas",
+              "ALRAM": "Regionais da Madeira", "ALRAA": "Regionais dos Açores"}
+BODY_NAMES = {"CM": "Câmara Municipal", "AM": "Assembleia Municipal", "AF": "Assembleia de Freguesia"}
+
+
+def norm(s):
+    if s is None or (isinstance(s, float) and pd.isna(s)):
+        return ""
+    s = str(s).strip().lower()
+    s = unicodedata.normalize("NFKD", s)
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def num(x):
+    if x is None:
+        return None
+    if isinstance(x, (int, float)):
+        return None if pd.isna(x) else x
+    s = str(x).strip().replace("\xa0", "").replace(" ", "")
+    if s in ("", "-", "nan", "NaN", "None"):
+        return None
+    try:
+        return float(s.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def ival(x):
+    v = num(x)
+    return int(round(v)) if v is not None else None
+
+
+def clean_code(raw, tipo=None):
+    s = str(raw).strip()
+    if s.endswith(".0"):
+        s = s[:-2]
+    if not re.fullmatch(r"\d+", s):
+        return None
+    t = norm(tipo)
+    if t.startswith("territorio"):
+        return "500000"
+    if t.startswith("distrito") and len(s) <= 2:
+        return s.zfill(2) + "0000"
+    if t.startswith("concelho") and len(s) <= 4:
+        return s.zfill(4) + "00"
+    if t.startswith("freguesia"):
+        return s.zfill(6)
+    if len(s) <= 2:
+        return SHORT.get(s, s.zfill(2) + "0000")
+    if len(s) <= 4:
+        return s.zfill(4) + "00"
+    return s.zfill(6) if len(s) <= 6 else None
+
+
+SHORT = {"81": "500000", "50": "500000", "23": "230000", "99": "990000", "60": "600000", "80": "800000", "90": "900000"}
+# códigos antigos das regiões autónomas
+OLD_RA = {"190000": "400000", "200000": "400000", "210000": "400000", "220000": "300000"}
+
+
+# Códigos antigos (até ~1998) dos concelhos das regiões autónomas -> códigos DICOFRE actuais
+OLD_RA_CONC = {
+    "1901": "4301", "1902": "4501", "1903": "4401", "1904": "4502", "1905": "4302",
+    "2001": "4901", "2002": "4701", "2003": "4801", "2004": "4601", "2005": "4602", "2006": "4802", "2007": "4603",
+    "2101": "4201", "2102": "4202", "2103": "4203", "2104": "4204", "2105": "4205", "2106": "4206", "2107": "4101",
+    "2201": "3101", "2202": "3102", "2203": "3103", "2204": "3104", "2205": "3105", "2206": "3106", "2207": "3201",
+    "2208": "3107", "2209": "3108", "2210": "3109", "2211": "3110",
+}
+
+
+def remap(code):
+    if len(code) == 6 and code[:4] in OLD_RA_CONC:
+        return OLD_RA_CONC[code[:4]] + code[4:]
+    return code
+
+
+def classify(code):
+    """devolve (nivel, chave)"""
+    code = remap(code)
+    if code in ("990000",):
+        return ("total", "total")
+    if code in ("230000", "500000", "000000"):
+        return ("nacional", "nacional")
+    if code in ("600000",):
+        return ("mundo", "600000")  # Estrangeiro
+    if code in ("800000", "900000"):
+        return ("mundo", code)      # Europa / Fora da Europa
+    if code[0] in "89":
+        # países (xxYY00) ou consulados/mesas
+        if code.endswith("00"):
+            return ("pais", code)
+        return (None, None)
+    if code in OLD_RA:
+        return ("distrito", OLD_RA[code])
+    if code == "300000" or code == "400000":
+        return ("distrito", code)
+    if code.endswith("0000"):
+        return ("distrito", code)
+    if code.endswith("00"):
+        return ("concelho", code)
+    return ("freguesia", code)
+
+
+PCT_RE = re.compile(r"^(%|perc|percent)")
+
+
+def find_header(df):
+    for i in range(min(15, len(df))):
+        row = [norm(x) for x in df.iloc[i].tolist()]
+        if any(c.startswith("codigo") or c == "cod_stape" or c.startswith("codigo stape") for c in row):
+            return i
+    return None
+
+
+def parse_sheet(df):
+    """Devolve lista de registos {code, name, i, v, b, u, r:{party:votes}, m:{party:seats}, p:{party:presidents}}"""
+    h = find_header(df)
+    if h is None:
+        return []
+    hdr = [norm(x) for x in df.iloc[h].tolist()]
+    raw_hdr = [("" if pd.isna(x) else str(x).strip()) for x in df.iloc[h].tolist()]
+    ncol = len(hdr)
+
+    def first(pred, start=0, end=None):
+        for j in range(start, end if end is not None else ncol):
+            if pred(hdr[j]):
+                return j
+        return None
+
+    c_ins0 = first(lambda c: c.startswith("inscr"))
+    code_cols = [j for j in range(c_ins0 if c_ins0 is not None else ncol) if hdr[j].startswith("codigo") or hdr[j] == "cod_stape"]
+    c_code = code_cols[-1] if code_cols else None
+    c_tipo = first(lambda c: c == "tipo")
+    c_name = c_code + 1 if c_code is not None else None
+    if c_name is not None and hdr[c_name] in ("div admin",):
+        c_name += 1
+    c_ins = first(lambda c: c.startswith("inscr"))
+    # início da zona de partidos
+    label_cols = [j for j in range(ncol) if re.match(r"^(sigla|opcao) ?\d+$", hdr[j])]
+    party_start_guess = label_cols[0] if label_cols else ncol
+    c_vot = first(lambda c: c.startswith("votantes"), 0, party_start_guess)
+    if c_vot is None:
+        c_vot = first(lambda c: c == "votos", 0, party_start_guess)
+    c_bra = first(lambda c: "branco" in c and not PCT_RE.match(c), 0, party_start_guess)
+    c_nul = first(lambda c: c.startswith("nulos") and not PCT_RE.match(c), 0, party_start_guess)
+    if c_code is None or c_ins is None:
+        return []
+
+    groups = []  # (label_col or None, party_name or None, votes_col, seats_col, pres_col)
+    if label_cols:
+        for k, lc in enumerate(label_cols):
+            end = label_cols[k + 1] if k + 1 < len(label_cols) else ncol
+            vc = first(lambda c: c.startswith("votos"), lc + 1, end)
+            mc = first(lambda c: c.startswith("mand"), lc + 1, end)
+            pc = first(lambda c: c.startswith("presid"), lc + 1, end)
+            groups.append((lc, None, vc, mc, pc))
+        c_mand_total = first(lambda c: c == "mandatos" or c == "t mand", 0, label_cols[0])
+    else:
+        # formato largo: partidos como colunas
+        base_end = max([x for x in (c_nul, c_bra, c_vot, c_ins) if x is not None])
+        j = base_end + 1
+        # salta a coluna de percentagem dos nulos e afins
+        skip_words = ("votantes", "eleitores", "votos em", "votos antecip", "votos valid", "votos val", "mandatos por", "n partidos", "total de", "ano", "indicador", "msg", "mensagem")
+        c_mand_total = None
+        last = None
+        while j < ncol:
+            c = hdr[j]
+            if c == "" or PCT_RE.match(c) or c.startswith("unnamed"):
+                j += 1; continue
+            if any(c.startswith(w) for w in skip_words):
+                j += 1; continue
+            if c.startswith("mandatos"):
+                if last is not None:
+                    groups[-1] = groups[-1][:3] + (j,) + groups[-1][4:]
+                else:
+                    c_mand_total = j
+                j += 1; continue
+            groups.append((None, raw_hdr[j], j, None, None))
+            last = j
+            j += 1
+        if c_mand_total is None:
+            c_mand_total = first(lambda c: c == "mandatos", 0, groups[0][2] if groups else ncol)
+
+    recs = []
+    vals = df.values
+    # formato com código truncado à direita (ex.: AR2015 concelhos '01010' = 010100)
+    raw_codes = [str(vals[i][c_code]).strip() for i in range(h + 1, len(df)) if not pd.isna(vals[i][c_code])]
+    raw_codes = [c for c in raw_codes if c.isdigit()]
+    rpad = bool(raw_codes) and sum(len(c) == 5 for c in raw_codes) > 0.8 * len(raw_codes) and sum(c.startswith("0") for c in raw_codes) > 0.3 * len(raw_codes)
+    for i in range(h + 1, len(df)):
+        row = vals[i]
+        rc = row[c_code]
+        if rpad and isinstance(rc, str) and len(rc.strip()) == 5:
+            rc = rc.strip() + "0"
+        code = clean_code(rc, row[c_tipo] if c_tipo is not None else None)
+        if not code:
+            continue
+        ins = ival(row[c_ins])
+        if ins is None:
+            continue
+        name = "" if c_name is None or pd.isna(row[c_name]) else str(row[c_name]).strip()
+        rec = {"code": code, "n": name, "i": ins,
+               "v": ival(row[c_vot]) if c_vot is not None else None,
+               "b": ival(row[c_bra]) if c_bra is not None else None,
+               "u": ival(row[c_nul]) if c_nul is not None else None,
+               "r": {}, "m": {}, "p": {}}
+        if c_mand_total is not None:
+            mt = ival(row[c_mand_total])
+            if mt:
+                rec["mt"] = mt
+        for lc, pname, vc, mc, pc in groups:
+            if lc is not None:
+                lab = row[lc]
+                if lab is None or (isinstance(lab, float) and pd.isna(lab)) or str(lab).strip() in ("", "nan"):
+                    continue
+                party = str(lab).strip()
+            else:
+                party = pname
+            if vc is None:
+                continue
+            v = ival(row[vc])
+            if v is None:
+                continue
+            rec["r"][party] = rec["r"].get(party, 0) + v
+            if mc is not None:
+                m = ival(row[mc])
+                if m:
+                    rec["m"][party] = rec["m"].get(party, 0) + m
+            if pc is not None:
+                p = ival(row[pc])
+                if p:
+                    rec["p"][party] = rec["p"].get(party, 0) + p
+        recs.append(rec)
+    return recs
+
+
+def parse_pe_txt(zpath):
+    recs = []
+    z = zipfile.ZipFile(zpath)
+    for n in z.namelist():
+        if not n.lower().endswith(".txt"):
+            continue
+        for line in z.read(n).decode("latin-1").splitlines():
+            if len(line) < 40 or not line[:6].isdigit():
+                continue
+            code = line[:6]
+            name = line[6:36].strip()
+            ins, vot, bra, nul = (ival(line[a:a + 7]) for a in (49, 56, 63, 70))
+            if ins is None:
+                continue
+            rec = {"code": code, "n": name, "i": ins, "v": vot, "b": bra, "u": nul, "r": {}, "m": {}, "p": {}}
+            k = 77
+            while k + 16 <= len(line):
+                sig = line[k:k + 9].strip(); v = ival(line[k + 9:k + 16]); m = ival(line[k + 16:k + 19])
+                if sig and v is not None:
+                    rec["r"][sig] = rec["r"].get(sig, 0) + v
+                    if m:
+                        rec["m"][sig] = m
+                k += 19
+            recs.append(rec)
+    return recs
+
+
+def load_file(fname):
+    path = os.path.join(RAW, fname)
+    if fname.endswith(".zip"):
+        return parse_pe_txt(path)
+    xl = pd.ExcelFile(path)
+    recs = []
+    for s in xl.sheet_names:
+        ns = norm(s)
+        if "consul" in ns or "mesas" in ns or "cadernos" in ns or "candidatos" in ns or ns in ("obs.",):
+            continue
+        df = pd.read_excel(xl, s, header=None, dtype=object)
+        recs += parse_sheet(df)
+    return recs
+
+
+def titlecase(s):
+    if not s:
+        return s
+    if s.upper() != s:
+        return s
+    small = {"de", "da", "do", "das", "dos", "e", "a", "o"}
+    out = []
+    for k, w in enumerate(s.lower().split(" ")):
+        out.append(w if (k > 0 and w in small) else w[:1].upper() + w[1:])
+    return " ".join(out)
+
+
+def pack(rec, pidx):
+    o = {"n": titlecase(rec["n"]), "i": rec["i"]}
+    for k in ("v", "b", "u", "mt"):
+        if rec.get(k) is not None:
+            o[k] = rec[k]
+    r = sorted(((pidx[p], v) for p, v in rec["r"].items() if v), key=lambda x: -x[1])
+    o["r"] = [list(x) for x in r]
+    if rec["m"]:
+        o["m"] = [[pidx[p], v] for p, v in rec["m"].items()]
+    if rec["p"]:
+        o["p"] = [[pidx[p], v] for p, v in rec["p"].items()]
+    return o
+
+
+def score(rec):
+    return (len(rec["m"]) > 0) * 2 + (rec.get("v") is not None) + len(rec["r"]) / 1000
+
+
+def sum_recs(recs, name):
+    out = {"code": None, "n": name, "i": 0, "v": 0, "b": 0, "u": 0, "r": {}, "m": {}, "p": {}}
+    for r in recs:
+        for k in ("i", "v", "b", "u"):
+            out[k] += r.get(k) or 0
+        for d in ("r", "m", "p"):
+            for p, v in r[d].items():
+                out[d][p] = out[d].get(p, 0) + v
+    return out
+
+
+def build(eid, tipo, date, files, extra):
+    recs = []
+    for f in files:
+        if not os.path.exists(os.path.join(RAW, f)):
+            print("  FALTA", f); return None
+        recs += load_file(f)
+    levels = {"total": {}, "nacional": {}, "mundo": {}, "pais": {}, "distrito": {}, "concelho": {}, "freguesia": {}}
+    for r in recs:
+        lvl, key = classify(r["code"])
+        if not lvl:
+            continue
+        cur = levels[lvl].get(key)
+        if cur is None or score(r) > score(cur):
+            levels[lvl][key] = r
+    # Nacional em falta -> somar distritos
+    if not levels["nacional"] and levels["distrito"]:
+        levels["nacional"]["nacional"] = sum_recs(levels["distrito"].values(), "Território Nacional")
+    if not levels["distrito"] and levels["concelho"]:
+        groups = {}
+        for c, r in levels["concelho"].items():
+            d = c[:2] + "0000"
+            if c[0] == "3": d = "300000"
+            if c[0] == "4": d = "400000"
+            groups.setdefault(d, []).append(r)
+        for d, rs in groups.items():
+            levels["distrito"][d] = sum_recs(rs, d)
+    parties = {}
+    for lvl in levels.values():
+        for r in lvl.values():
+            for p, v in r["r"].items():
+                parties[p] = parties.get(p, 0) + v
+    nat = levels["nacional"].get("nacional") or levels["total"].get("total")
+    if nat:
+        order = sorted(parties, key=lambda p: -(nat["r"].get(p, 0) * 1e6 + parties[p] / 1e6))
+    else:
+        order = sorted(parties, key=lambda p: -parties[p])
+    pidx = {p: k for k, p in enumerate(order)}
+    year = int(date[:4])
+    name = extra.get("name") or f"{TYPE_NAMES[tipo]} {year}"
+    if extra.get("round"):
+        name += f" · {extra['round']}.ª volta"
+    out = {"id": eid, "type": tipo, "date": date, "year": year, "name": name,
+           "parties": order}
+    for k in ("round", "body", "note"):
+        if k in extra:
+            out[k] = extra[k]
+    if "body" in extra:
+        out["bodyName"] = BODY_NAMES[extra["body"]]
+    for k in ("total", "nacional"):
+        v = levels[k].get(k)
+        if v:
+            out[k] = pack(v, pidx)
+    for lvl in ("mundo", "pais", "distrito", "concelho"):
+        out[lvl] = {c: pack(r, pidx) for c, r in sorted(levels[lvl].items())}
+    freg = {c: pack(r, pidx) for c, r in sorted(levels["freguesia"].items())}
+    out["hasFreg"] = len(freg) > 0
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, eid + ".json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    if freg:
+        with open(os.path.join(OUT, eid + ".freg.json"), "w", encoding="utf-8") as f:
+            json.dump(freg, f, ensure_ascii=False, separators=(",", ":"))
+    meta = {k: out[k] for k in ("id", "type", "date", "year", "name") }
+    for k in ("round", "body", "bodyName", "note"):
+        if k in out:
+            meta[k] = out[k]
+    meta["hasFreg"] = out["hasFreg"]
+    meta["counts"] = {lvl: len(out[lvl]) for lvl in ("distrito", "concelho", "pais")}
+    meta["counts"]["freguesia"] = len(freg)
+    if nat:
+        top = sorted(nat["r"].items(), key=lambda x: -x[1])[:3]
+        meta["top"] = [[p, v] for p, v in top]
+        meta["votantes"] = nat.get("v"); meta["inscritos"] = nat.get("i")
+    return meta
+
+
+def main():
+    only = sys.argv[1:]
+    index = []
+    idx_path = os.path.join(ROOT, "public", "data", "elections.json")
+    if only and os.path.exists(idx_path):
+        index = [e for e in json.load(open(idx_path, encoding="utf-8")) if e["id"] not in only]
+    for eid, tipo, date, files, extra in REG:
+        if only and eid not in only:
+            continue
+        print(eid, files)
+        try:
+            m = build(eid, tipo, date, files, extra)
+        except Exception as e:
+            import traceback; traceback.print_exc()
+            m = None
+        if m:
+            index.append(m)
+            print("   ", m["counts"], m.get("top"))
+    index.sort(key=lambda e: (e["date"], e["id"]))
+    with open(idx_path, "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1016 @@
+[
+ {
+  "id": "H-AR-1908",
+  "type": "AR",
+  "year": 1908,
+  "date": "1908-04-05",
+  "name": "Legislativas 1908",
+  "regime": "Monarquia Constitucional",
+  "rows": [
+   {
+    "name": "Partido Regenerador",
+    "party": "",
+    "votes": null,
+    "seats": 62,
+    "pct": null
+   },
+   {
+    "name": "Partido Progressista",
+    "party": "",
+    "votes": null,
+    "seats": 58,
+    "pct": null
+   },
+   {
+    "name": "Progressive Dissidence",
+    "party": "",
+    "votes": null,
+    "seats": 7,
+    "pct": null
+   },
+   {
+    "name": "Partido Republicano Português",
+    "party": "",
+    "votes": null,
+    "seats": 7,
+    "pct": null
+   },
+   {
+    "name": "Liberal Regenerator Party",
+    "party": "",
+    "votes": null,
+    "seats": 3,
+    "pct": null
+   },
+   {
+    "name": "Outros e independentes",
+    "party": "",
+    "votes": null,
+    "seats": 11,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 655491,
+  "source": "https://en.wikipedia.org/wiki/1908_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1910",
+  "type": "AR",
+  "year": 1910,
+  "date": "1910-08-28",
+  "name": "Legislativas 1910",
+  "regime": "Primeira República",
+  "rows": [
+   {
+    "name": "Liberal Bloc",
+    "party": "",
+    "votes": null,
+    "seats": 52,
+    "pct": null
+   },
+   {
+    "name": "Regenerator Party (Liberal)",
+    "party": "",
+    "votes": null,
+    "seats": 30,
+    "pct": null
+   },
+   {
+    "name": "Progressive Dissidence",
+    "party": "",
+    "votes": null,
+    "seats": 8,
+    "pct": null
+   },
+   {
+    "name": "Partido Progressista",
+    "party": "",
+    "votes": null,
+    "seats": 23,
+    "pct": null
+   },
+   {
+    "name": "Regenerator Party (Conservative)",
+    "party": "",
+    "votes": null,
+    "seats": 20,
+    "pct": null
+   },
+   {
+    "name": "Liberal Regenerator Party",
+    "party": "",
+    "votes": null,
+    "seats": 5,
+    "pct": null
+   },
+   {
+    "name": "Partido Nacionalista",
+    "party": "",
+    "votes": null,
+    "seats": 3,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 695471,
+  "source": "https://en.wikipedia.org/wiki/1910_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1915",
+  "type": "AR",
+  "year": 1915,
+  "date": "1915-06-13",
+  "name": "Legislativas 1915",
+  "regime": "Primeira República",
+  "rows": [
+   {
+    "name": "Partido Democrático",
+    "party": "",
+    "votes": null,
+    "seats": 106,
+    "pct": null
+   },
+   {
+    "name": "Partido Evolucionista",
+    "party": "",
+    "votes": null,
+    "seats": 26,
+    "pct": null
+   },
+   {
+    "name": "União Republicana",
+    "party": "",
+    "votes": null,
+    "seats": 15,
+    "pct": null
+   },
+   {
+    "name": "Partido Socialista Português",
+    "party": "",
+    "votes": null,
+    "seats": 2,
+    "pct": null
+   },
+   {
+    "name": "Catholic Centre Party",
+    "party": "",
+    "votes": null,
+    "seats": 1,
+    "pct": null
+   },
+   {
+    "name": "Outros e independentes",
+    "party": "",
+    "votes": null,
+    "seats": 13,
+    "pct": null
+   }
+  ],
+  "turnout": "59.9%",
+  "electorate": 471557,
+  "source": "https://en.wikipedia.org/wiki/1915_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1918",
+  "type": "PR",
+  "year": 1918,
+  "date": "1918-12-16",
+  "name": "Presidenciais 1918",
+  "regime": "Primeira República",
+  "rows": [
+   {
+    "name": "João do Canto e Castro",
+    "party": "Partido Nacional Republicano (sidonista)",
+    "votes": 121,
+    "seats": null,
+    "pct": 0.9758
+   },
+   {
+    "name": "Tomás Garcia Rosado",
+    "party": "Independente",
+    "votes": 1,
+    "seats": null,
+    "pct": 0.0081
+   },
+   {
+    "name": "Basílio Teles",
+    "party": "Partido Democrático",
+    "votes": 1,
+    "seats": null,
+    "pct": 0.0081
+   },
+   {
+    "name": "José Relvas",
+    "party": "União Republicana",
+    "votes": 1,
+    "seats": null,
+    "pct": 0.0081
+   }
+  ],
+  "turnout": null,
+  "electorate": null,
+  "source": "https://en.wikipedia.org/wiki/1918_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1919",
+  "type": "AR",
+  "year": 1919,
+  "date": "1919-05-11",
+  "name": "Legislativas 1919",
+  "regime": "Primeira República",
+  "rows": [
+   {
+    "name": "Partido Democrático",
+    "party": "",
+    "votes": null,
+    "seats": 86,
+    "pct": null
+   },
+   {
+    "name": "Partido Evolucionista",
+    "party": "",
+    "votes": null,
+    "seats": 38,
+    "pct": null
+   },
+   {
+    "name": "União Republicana",
+    "party": "",
+    "votes": null,
+    "seats": 17,
+    "pct": null
+   },
+   {
+    "name": "Partido Socialista Português",
+    "party": "",
+    "votes": null,
+    "seats": 8,
+    "pct": null
+   },
+   {
+    "name": "Centro Católico Português",
+    "party": "",
+    "votes": null,
+    "seats": 1,
+    "pct": null
+   },
+   {
+    "name": "Outros e independentes",
+    "party": "",
+    "votes": null,
+    "seats": 13,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": null,
+  "source": "https://en.wikipedia.org/wiki/1919_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1921",
+  "type": "AR",
+  "year": 1921,
+  "date": "1921-07-10",
+  "name": "Legislativas 1921",
+  "regime": "Primeira República",
+  "rows": [
+   {
+    "name": "Partido Republicano Liberal",
+    "party": "",
+    "votes": null,
+    "seats": 79,
+    "pct": null
+   },
+   {
+    "name": "Partido Democrático",
+    "party": "",
+    "votes": null,
+    "seats": 54,
+    "pct": null
+   },
+   {
+    "name": "Partido Republicano de Reconstituição Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 12,
+    "pct": null
+   },
+   {
+    "name": "Causa Monárquica",
+    "party": "",
+    "votes": null,
+    "seats": 4,
+    "pct": null
+   },
+   {
+    "name": "Centro Católico Português",
+    "party": "",
+    "votes": null,
+    "seats": 3,
+    "pct": null
+   },
+   {
+    "name": "Partido Socialista Português",
+    "party": "",
+    "votes": null,
+    "seats": 0,
+    "pct": null
+   },
+   {
+    "name": "Regionalist Party",
+    "party": "",
+    "votes": null,
+    "seats": 2,
+    "pct": null
+   },
+   {
+    "name": "Outros e independentes",
+    "party": "",
+    "votes": null,
+    "seats": 9,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": null,
+  "source": "https://en.wikipedia.org/wiki/1921_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1922",
+  "type": "AR",
+  "year": 1922,
+  "date": "1922-01-29",
+  "name": "Legislativas 1922",
+  "regime": "Primeira República",
+  "rows": [
+   {
+    "name": "Partido Democrático",
+    "party": "",
+    "votes": null,
+    "seats": 74,
+    "pct": null
+   },
+   {
+    "name": "Partido Republicano Liberal",
+    "party": "",
+    "votes": null,
+    "seats": 34,
+    "pct": null
+   },
+   {
+    "name": "Partido Republicano de Reconstituição Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 17,
+    "pct": null
+   },
+   {
+    "name": "Causa Monárquica",
+    "party": "",
+    "votes": null,
+    "seats": 13,
+    "pct": null
+   },
+   {
+    "name": "Centro Católico Português",
+    "party": "",
+    "votes": null,
+    "seats": 5,
+    "pct": null
+   },
+   {
+    "name": "Partido Socialista Português",
+    "party": "",
+    "votes": null,
+    "seats": 0,
+    "pct": null
+   },
+   {
+    "name": "Regionalist Party",
+    "party": "",
+    "votes": null,
+    "seats": 2,
+    "pct": null
+   },
+   {
+    "name": "Outros e independentes",
+    "party": "",
+    "votes": null,
+    "seats": 18,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": null,
+  "source": "https://en.wikipedia.org/wiki/1922_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1925",
+  "type": "AR",
+  "year": 1925,
+  "date": "1925-11-08",
+  "name": "Legislativas 1925",
+  "regime": "Primeira República",
+  "rows": [
+   {
+    "name": "Partido Democrático",
+    "party": "",
+    "votes": null,
+    "seats": 83,
+    "pct": null
+   },
+   {
+    "name": "Partido Republicano Nacionalista",
+    "party": "",
+    "votes": null,
+    "seats": 36,
+    "pct": null
+   },
+   {
+    "name": "Causa Monárquica",
+    "party": "",
+    "votes": null,
+    "seats": 7,
+    "pct": null
+   },
+   {
+    "name": "Partido Republicano da Esquerda Democrática",
+    "party": "",
+    "votes": null,
+    "seats": 6,
+    "pct": null
+   },
+   {
+    "name": "União dos Interesses Económicos",
+    "party": "",
+    "votes": null,
+    "seats": 6,
+    "pct": null
+   },
+   {
+    "name": "Centro Católico Português",
+    "party": "",
+    "votes": null,
+    "seats": 4,
+    "pct": null
+   },
+   {
+    "name": "Partido Socialista Português",
+    "party": "",
+    "votes": null,
+    "seats": 2,
+    "pct": null
+   },
+   {
+    "name": "Outros e independentes",
+    "party": "",
+    "votes": null,
+    "seats": 19,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 574260,
+  "source": "https://en.wikipedia.org/wiki/1925_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1928",
+  "type": "PR",
+  "year": 1928,
+  "date": "1928-03-25",
+  "name": "Presidenciais 1928",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Óscar Carmona",
+    "party": "",
+    "votes": 761730,
+    "seats": null,
+    "pct": 1.0
+   }
+  ],
+  "turnout": "69.97%",
+  "electorate": 1092591,
+  "source": "https://en.wikipedia.org/wiki/1928_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1934",
+  "type": "AR",
+  "year": 1934,
+  "date": "1934-12-16",
+  "name": "Legislativas 1934",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 100,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 588957,
+  "source": "https://en.wikipedia.org/wiki/1934_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1935",
+  "type": "PR",
+  "year": 1935,
+  "date": "1935-02-17",
+  "name": "Presidenciais 1935",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Óscar Carmona",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   }
+  ],
+  "turnout": "84.29%",
+  "electorate": 775580,
+  "source": "https://en.wikipedia.org/wiki/1935_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1938",
+  "type": "AR",
+  "year": 1938,
+  "date": "1938-10-30",
+  "name": "Legislativas 1938",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 100,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 829054,
+  "source": "https://en.wikipedia.org/wiki/1938_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1942",
+  "type": "PR",
+  "year": 1942,
+  "date": "1942-02-08",
+  "name": "Presidenciais 1942",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Óscar Carmona",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   }
+  ],
+  "turnout": "91.12%",
+  "electorate": 909790,
+  "source": "https://en.wikipedia.org/wiki/1942_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1942",
+  "type": "AR",
+  "year": 1942,
+  "date": "1942-11-01",
+  "name": "Legislativas 1942",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 100,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 870922,
+  "source": "https://en.wikipedia.org/wiki/1942_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1945",
+  "type": "AR",
+  "year": 1945,
+  "date": "1945-11-18",
+  "name": "Legislativas 1945",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 120,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 909456,
+  "source": "https://en.wikipedia.org/wiki/1945_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1949",
+  "type": "PR",
+  "year": 1949,
+  "date": "1949-02-13",
+  "name": "Presidenciais 1949",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Óscar Carmona",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   },
+   {
+    "name": "José Norton de Matos (withdrew)",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   }
+  ],
+  "turnout": "77.61%",
+  "electorate": 1128198,
+  "source": "https://en.wikipedia.org/wiki/1949_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1949",
+  "type": "AR",
+  "year": 1949,
+  "date": "1949-11-13",
+  "name": "Legislativas 1949",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   },
+   {
+    "name": "Independent Agrarians",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   },
+   {
+    "name": "Regionalists",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 1223172,
+  "source": "https://en.wikipedia.org/wiki/1949_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1951",
+  "type": "PR",
+  "year": 1951,
+  "date": "1951-07-22",
+  "name": "Presidenciais 1951",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Francisco Craveiro Lopes",
+    "party": "União Nacional",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   },
+   {
+    "name": "Manuel Quintão Meireles (withdrew)",
+    "party": "Independente",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   }
+  ],
+  "turnout": "77.17%",
+  "electorate": 1250746,
+  "source": "https://en.wikipedia.org/wiki/1951_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1953",
+  "type": "AR",
+  "year": 1953,
+  "date": "1953-11-08",
+  "name": "Legislativas 1953",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 120,
+    "pct": null
+   },
+   {
+    "name": "Opposition lists",
+    "party": "",
+    "votes": null,
+    "seats": 0,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 1239504,
+  "source": "https://en.wikipedia.org/wiki/1953_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1957",
+  "type": "AR",
+  "year": 1957,
+  "date": "1957-11-03",
+  "name": "Legislativas 1957",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 120,
+    "pct": null
+   },
+   {
+    "name": "Opposition lists",
+    "party": "",
+    "votes": null,
+    "seats": 0,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 1294368,
+  "source": "https://en.wikipedia.org/wiki/1957_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1958",
+  "type": "PR",
+  "year": 1958,
+  "date": "1958-06-08",
+  "name": "Presidenciais 1958",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Américo Tomás",
+    "party": "União Nacional",
+    "votes": 765081,
+    "seats": null,
+    "pct": 0.7642
+   },
+   {
+    "name": "Humberto Delgado",
+    "party": "Independente",
+    "votes": 236057,
+    "seats": null,
+    "pct": 0.2358
+   }
+  ],
+  "turnout": "77.35%",
+  "electorate": 1294779,
+  "source": "https://en.wikipedia.org/wiki/1958_Portuguese_presidential_election",
+  "districts": {
+   "010000": [
+    40087,
+    17651
+   ],
+   "020000": [
+    14540,
+    2209
+   ],
+   "030000": [
+    48813,
+    18809
+   ],
+   "040000": [
+    19534,
+    6193
+   ],
+   "050000": [
+    30783,
+    2271
+   ],
+   "060000": [
+    33944,
+    13629
+   ],
+   "070000": [
+    13101,
+    3865
+   ],
+   "080000": [
+    22179,
+    3405
+   ],
+   "090000": [
+    29565,
+    5983
+   ],
+   "100000": [
+    33284,
+    10433
+   ],
+   "110000": [
+    110939,
+    43359
+   ],
+   "120000": [
+    16542,
+    3812
+   ],
+   "130000": [
+    69174,
+    35473
+   ],
+   "140000": [
+    37645,
+    20974
+   ],
+   "150000": [
+    12973,
+    5409
+   ],
+   "160000": [
+    20797,
+    7342
+   ],
+   "170000": [
+    26899,
+    4519
+   ],
+   "180000": [
+    46692,
+    8117
+   ],
+   "400000": [
+    25051,
+    720
+   ],
+   "300000": [
+    16024,
+    2698
+   ]
+  }
+ },
+ {
+  "id": "H-AR-1961",
+  "type": "AR",
+  "year": 1961,
+  "date": "1961-11-12",
+  "name": "Legislativas 1961",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": 130,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 1315231,
+  "source": "https://en.wikipedia.org/wiki/1961_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1965",
+  "type": "PR",
+  "year": 1965,
+  "date": "1965-07-25",
+  "name": "Presidenciais 1965",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Américo Tomás",
+    "party": "União Nacional",
+    "votes": 556,
+    "seats": null,
+    "pct": 1.0
+   }
+  ],
+  "turnout": null,
+  "electorate": null,
+  "source": "https://en.wikipedia.org/wiki/1965_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1965",
+  "type": "AR",
+  "year": 1965,
+  "date": "1965-11-07",
+  "name": "Legislativas 1965",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   },
+   {
+    "name": "Social Democratic list",
+    "party": "",
+    "votes": null,
+    "seats": null,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 1357459,
+  "source": "https://en.wikipedia.org/wiki/1965_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-AR-1969",
+  "type": "AR",
+  "year": 1969,
+  "date": "1969-10-26",
+  "name": "Legislativas 1969",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "União Nacional",
+    "party": "",
+    "votes": 981263,
+    "seats": 130,
+    "pct": 0.8807
+   },
+   {
+    "name": "CDE — Comissão Democrática Eleitoral",
+    "party": "",
+    "votes": 114745,
+    "seats": 0,
+    "pct": 0.103
+   },
+   {
+    "name": "CEUD — Comissão Eleitoral de Unidade Democrática",
+    "party": "",
+    "votes": 16863,
+    "seats": 0,
+    "pct": 0.0151
+   },
+   {
+    "name": "Comissão Eleitoral Monárquica",
+    "party": "",
+    "votes": 1324,
+    "seats": 0,
+    "pct": 0.0012
+   }
+  ],
+  "turnout": null,
+  "electorate": 1784341,
+  "source": "https://en.wikipedia.org/wiki/1969_Portuguese_legislative_election"
+ },
+ {
+  "id": "H-PR-1972",
+  "type": "PR",
+  "year": 1972,
+  "date": "1972-07-25",
+  "name": "Presidenciais 1972",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Américo Tomás",
+    "party": "Acção Nacional Popular",
+    "votes": 616,
+    "seats": null,
+    "pct": 1.0
+   }
+  ],
+  "turnout": null,
+  "electorate": null,
+  "source": "https://en.wikipedia.org/wiki/1972_Portuguese_presidential_election"
+ },
+ {
+  "id": "H-AR-1973",
+  "type": "AR",
+  "year": 1973,
+  "date": "1973-10-28",
+  "name": "Legislativas 1973",
+  "regime": "Ditadura Nacional / Estado Novo",
+  "rows": [
+   {
+    "name": "Acção Nacional Popular",
+    "party": "",
+    "votes": null,
+    "seats": 150,
+    "pct": null
+   }
+  ],
+  "turnout": null,
+  "electorate": 2096020,
+  "source": "https://en.wikipedia.org/wiki/1973_Portuguese_legislative_election"
+ }
+]

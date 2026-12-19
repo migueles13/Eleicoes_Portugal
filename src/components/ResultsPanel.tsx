@@ -1,0 +1,181 @@
+import { useEffect, useState } from "react";
+import { DISTRICTS, fmtDate, fmtInt, fmtPct, loadJSON, turnout, validVotes, type Election, type ElectionMeta, type Level, type Rec } from "../lib/data";
+import { partyColor, partyLabel, family, FAMILY_NAMES, COLORS } from "../lib/parties";
+import { Bars, Hemicycle } from "./Bits";
+import { parentOf, type Sel } from "../App";
+
+type Props = {
+  open: boolean;
+  onToggle: () => void;
+  el: Election;
+  sel: Sel;
+  rec?: Rec;
+  nationalRec?: Rec;
+  nameOf: (l: Level, c: string) => string;
+  onSelect: (s: Sel, zoom?: boolean) => void;
+  onParty: (p: string) => void;
+  index: ElectionMeta[];
+  onElection: (id: string) => void;
+  level: Level;
+  setLevel: (l: Level) => void;
+};
+
+type Hist = { elections: string[]; t: Record<string, Record<string, [string, number, number | null]>> };
+
+const LEVEL_LABEL: Record<string, string> = { distrito: "Distrito", concelho: "Concelho", freguesia: "Freguesia", nuts3: "NUTS III", nuts2: "NUTS II", mundo: "País" };
+
+export default function ResultsPanel(p: Props) {
+  const { el, sel, nameOf } = p;
+  const [hist, setHist] = useState<Hist | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  useEffect(() => { loadJSON<Hist>("history.json").then(setHist); }, []);
+  useEffect(() => setShowAll(false), [sel, el.id]);
+
+  const rec = sel ? p.rec : p.nationalRec;
+  const title = sel ? nameOf(sel.level, sel.code) : el.total ? "Portugal (total, incl. estrangeiro)" : "Portugal";
+
+  // breadcrumb
+  const crumbs: { level: Level; code: string; name: string }[] = [];
+  if (sel) {
+    let c: { level: Level; code: string } | null = parentOf(sel.level, sel.code);
+    while (c) {
+      crumbs.unshift({ ...c, name: c.level === "distrito" ? DISTRICTS[c.code] || c.code : nameOf(c.level, c.code) });
+      c = parentOf(c.level, c.code);
+    }
+  }
+
+  const tot = rec ? validVotes(rec) + (rec.b || 0) + (rec.u || 0) : 0;
+  let seats = rec?.m && rec.m.length ? rec.m : null;
+  let seatParties = el.parties;
+  let seatLabel = (l: string) => partyLabel(l);
+  // muitas listas/coligações (autárquicas): agrupar por família política
+  if (seats && seats.length > 12) {
+    const fams = new Map<string, number>();
+    for (const [pi, n] of seats) { const f = family(el.parties[pi]); fams.set(f, (fams.get(f) || 0) + n); }
+    seatParties = [...fams.keys()];
+    seats = seatParties.map((f, i) => [i, fams.get(f)!] as [number, number]);
+    seatParties = seatParties.map((f) => "__" + f);
+    seatLabel = (l: string) => FAMILY_NAMES[l.slice(2)] || l;
+  }
+  const sColor = (l: string) => (l.startsWith("__") ? (COLORS as any)[l.slice(2)] || COLORS.OTHER : partyColor(l));
+  const showHemi = seats && (el.type !== "AL" || el.body !== "AF" || !sel);
+
+  // evolução (mesmo tipo e órgão)
+  const histKey = !sel ? "PT" : sel.level === "distrito" || sel.level === "concelho" ? sel.code : null;
+  const sameKind = p.index.filter((m) => m.type === el.type && (m.body || "") === (el.body || "") && (!m.round || m.round === 1 || el.type !== "PR" || true));
+  const evo = hist && histKey && hist.t[histKey]
+    ? sameKind.map((m) => {
+        const k = hist.elections.indexOf(m.id);
+        const w = hist.t[histKey][String(k)];
+        return { m, w };
+      }).filter((x) => x.w)
+    : [];
+
+  return (
+    <aside className={"panel res glass" + (p.open ? "" : " collapsed")}>
+      <button className="panel-toggle" onClick={p.onToggle} title={p.open ? "Recolher" : "Expandir"}>{p.open ? "›" : "‹"}</button>
+      {p.open && (
+        <div className="res-inner">
+          <div className="crumbs">
+            <button className="link" onClick={() => p.onSelect(null)}>Portugal</button>
+            {crumbs.map((c) => (
+              <span key={c.code}>
+                <span className="sep">›</span>
+                <button className="link" onClick={() => p.onSelect({ level: c.level, code: c.code })}>{c.name}</button>
+              </span>
+            ))}
+          </div>
+          <div className="res-title">
+            {sel && <span className="kind">{LEVEL_LABEL[sel.level]}</span>}
+            <h2>{title}</h2>
+            <div className="res-sub">
+              {el.name}{el.bodyName ? ` · ${el.bodyName}` : ""} · {fmtDate(el.date)}
+            </div>
+            {el.note && <div className="res-note">{el.note}</div>}
+          </div>
+
+          {rec ? (
+            <>
+              <div className="kpis">
+                <div className="kpi"><span>Participação</span><b>{fmtPct(turnout(rec))}</b></div>
+                <div className="kpi"><span>Inscritos</span><b>{fmtInt(rec.i)}</b></div>
+                <div className="kpi"><span>Votantes</span><b>{fmtInt(rec.v)}</b></div>
+                <div className="kpi"><span>Brancos · Nulos</span><b>{fmtPct((rec.b || 0) / (tot || 1))} · {fmtPct((rec.u || 0) / (tot || 1))}</b></div>
+              </div>
+              <div className="turnout-bar">
+                <div style={{ width: fmtPct(turnout(rec) || 0, 2).replace(",", ".") }} />
+              </div>
+
+              {showHemi && seats && (
+                <div className="card">
+                  <div className="card-h">{el.type === "AL" ? (seatParties !== el.parties ? "Mandatos por família política" : "Mandatos") : el.type === "PE" ? "Eurodeputados" : "Deputados eleitos"}</div>
+                  <Hemicycle seats={seats} parties={seatParties} color={sColor} />
+                  <div className="seat-legend">
+                    {[...seats].sort((a, b) => b[1] - a[1]).map(([pi, n]) => (
+                      <span key={pi}><i style={{ background: sColor(seatParties[pi]) }} />{seatLabel(seatParties[pi])} <b>{n}</b></span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="card">
+                <div className="card-h">
+                  {el.type === "PR" ? "Candidatos" : "Votação"}
+                  <span className="muted small">% dos votos expressos</span>
+                </div>
+                <Bars rec={rec} parties={el.parties} max={showAll ? 999 : 8} onParty={p.onParty} />
+                {rec.r.length > 8 && (
+                  <button className="link more" onClick={() => setShowAll(!showAll)}>{showAll ? "Mostrar menos" : `Mostrar todas as ${rec.r.length} listas`}</button>
+                )}
+              </div>
+
+              {sel && (sel.level === "distrito" || sel.level === "concelho") && (
+                <div className="drill">
+                  {sel.level === "distrito" && p.level !== "concelho" && <button className="btn" onClick={() => p.setLevel("concelho")}>Ver concelhos</button>}
+                  {sel.level === "concelho" && el.hasFreg && <button className="btn" onClick={() => p.setLevel("freguesia")}>Ver freguesias deste concelho</button>}
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="empty">Sem resultados para este território nesta eleição.</div>
+          )}
+
+          {evo.length > 1 && (
+            <div className="card">
+              <div className="card-h">Evolução · vencedor em cada eleição</div>
+              <div className="evo">
+                {evo.map(({ m, w }) => (
+                  <button
+                    key={m.id}
+                    className={"evo-cell" + (m.id === el.id ? " cur" : "")}
+                    style={{ background: partyColor(w![0]) }}
+                    title={`${m.name}: ${partyLabel(w![0])} ${fmtPct(w![1])}`}
+                    onClick={() => p.onElection(m.id)}
+                  >
+                    <span>{String(m.year).slice(2)}{m.round === 2 ? "²" : ""}</span>
+                  </button>
+                ))}
+              </div>
+              <div className="evo-spark">
+                <svg viewBox={`0 0 ${evo.length * 20} 40`} preserveAspectRatio="none">
+                  <polyline
+                    fill="none"
+                    stroke="#5EEAD4"
+                    strokeWidth="1.5"
+                    vectorEffect="non-scaling-stroke"
+                    points={evo.map(({ w }, i) => `${i * 20 + 10},${40 - (w![2] || 0) * 40}`).join(" ")}
+                  />
+                </svg>
+                <span className="muted small">Participação ao longo do tempo</span>
+              </div>
+            </div>
+          )}
+
+          <div className="source muted small">
+            Fonte: SGMAI — Administração Eleitoral (resultados oficiais). Geometrias: DGT — CAOP.
+          </div>
+        </div>
+      )}
+    </aside>
+  );
+}
