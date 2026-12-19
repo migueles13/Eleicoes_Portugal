@@ -135,6 +135,7 @@ export function partyColor(label: string): string {
 const PRETTY: Record<string, string> = {
   "PPD/PSD.CDS-PP": "AD (PSD/CDS)",
   "PPD/PSD.CDS-PP.PPM": "AD (PSD/CDS/PPM)",
+  "PPD/PSD.CDS.PPM": "AD (PSD/CDS/PPM)",
   "PPD/PSD": "PSD",
   PPD: "PPD",
   "PCP-PEV": "CDU",
@@ -149,6 +150,18 @@ const titleName = (s: string) =>
   s === s.toUpperCase() && s.length > 6 && /\s/.test(s)
     ? s.toLowerCase().replace(/\s+/g, " ").replace(/(^|\s)(\p{L})/gu, (_m, a, b) => a + b.toUpperCase()).replace(/\s(De|Da|Do|Dos|Das|E)\s/g, (m) => m.toLowerCase())
     : s;
+
+/** Listas que são a mesma coligação (ex.: AD com PPM nos Açores) contam como uma só
+ *  na legenda e no hemiciclo; devolve a sigla representativa do grupo. */
+const GROUPS: [RegExp, string][] = [[/^PPD\/PSD\.CDS(-PP)?(\.PPM)?$/, "PPD/PSD.CDS-PP"]];
+export function partyGroup(label: string): string {
+  for (const [re, g] of GROUPS) if (re.test(label)) return g;
+  return label;
+}
+const GROUP_NAMES: Record<string, string> = { "PPD/PSD.CDS-PP": "AD" };
+export function groupLabel(g: string): string {
+  return GROUP_NAMES[g] || partyLabel(g);
+}
 
 export function partyLabel(label: string): string {
   if (!label) return "—";

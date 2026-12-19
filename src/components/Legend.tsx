@@ -1,19 +1,23 @@
 import { useMemo } from "react";
 import { winner, type Election, type Rec } from "../lib/data";
-import { partyColor, partyLabel } from "../lib/parties";
+import { groupLabel, partyColor, partyGroup, partyLabel } from "../lib/parties";
 import type { Mode } from "../App";
 
 type Props = { el: Election; recs: Record<string, Rec>; mode: Mode; focusParty: string; onParty: (p: string) => void };
 
 export default function Legend({ el, recs, mode, focusParty, onParty }: Props) {
   const wins = useMemo(() => {
-    const m = new Map<number, number>();
+    // agrupa listas da mesma coligação (ex.: AD e AD+PPM)
+    const m = new Map<string, { n: number; rep: string }>();
     for (const r of Object.values(recs)) {
       const w = winner(r);
-      if (w) m.set(w.p, (m.get(w.p) || 0) + 1);
+      if (!w) continue;
+      const lab = el.parties[w.p], g = partyGroup(lab);
+      const cur = m.get(g);
+      if (cur) cur.n++; else m.set(g, { n: 1, rep: lab });
     }
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
-  }, [recs]);
+    return [...m.entries()].map(([g, v]) => [g, v.n, v.rep] as [string, number, string]).sort((a, b) => b[1] - a[1]);
+  }, [recs, el]);
   const total = wins.reduce((s, x) => s + x[1], 0);
 
   if (mode === "winner") {
@@ -21,10 +25,10 @@ export default function Legend({ el, recs, mode, focusParty, onParty }: Props) {
       <div className="legend glass">
         <div className="legend-h">Territórios ganhos <span className="muted">({total})</span></div>
         <div className="legend-items">
-          {wins.slice(0, 9).map(([p, n]) => (
-            <button key={p} className="legend-item" onClick={() => onParty(el.parties[p])} title="Ver força deste partido">
-              <i style={{ background: partyColor(el.parties[p]) }} />
-              <span>{partyLabel(el.parties[p])}</span>
+          {wins.slice(0, 9).map(([p, n, rep]) => (
+            <button key={p} className="legend-item" onClick={() => onParty(rep)} title="Ver força deste partido">
+              <i style={{ background: partyColor(p) }} />
+              <span>{groupLabel(p)}</span>
               <b>{n}</b>
             </button>
           ))}

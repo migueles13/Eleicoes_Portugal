@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { DISTRICTS, fmtDate, fmtInt, fmtPct, loadJSON, turnout, validVotes, type Election, type ElectionMeta, type Level, type Rec } from "../lib/data";
-import { partyColor, partyLabel, family, FAMILY_NAMES, COLORS } from "../lib/parties";
+import { partyColor, partyLabel, partyGroup, groupLabel, family, FAMILY_NAMES, COLORS } from "../lib/parties";
 import { Bars, Hemicycle } from "./Bits";
 import { parentOf, type Sel } from "../App";
 
@@ -56,6 +56,15 @@ export default function ResultsPanel(p: Props) {
     seats = seatParties.map((f, i) => [i, fams.get(f)!] as [number, number]);
     seatParties = seatParties.map((f) => "__" + f);
     seatLabel = (l: string) => FAMILY_NAMES[l.slice(2)] || l;
+  } else if (seats) {
+    // juntar listas da mesma coligação (ex.: AD e AD+PPM nos Açores)
+    const g = new Map<string, number>();
+    for (const [pi, n] of seats) { const k = partyGroup(el.parties[pi]); g.set(k, (g.get(k) || 0) + n); }
+    if (g.size < seats.length) {
+      seatParties = [...g.keys()];
+      seats = seatParties.map((k, i) => [i, g.get(k)!] as [number, number]);
+      seatLabel = (l: string) => groupLabel(l);
+    }
   }
   const sColor = (l: string) => (l.startsWith("__") ? (COLORS as any)[l.slice(2)] || COLORS.OTHER : partyColor(l));
   const showHemi = seats && (el.type !== "AL" || el.body !== "AF" || !sel);
