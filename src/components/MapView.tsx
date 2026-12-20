@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { geoPath, geoNaturalEarth1, geoCentroid, type GeoProjection } from "d3-geo";
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { select } from "d3-selection";
@@ -9,6 +9,8 @@ import type { Geo } from "../lib/data";
 
 type Props = {
   features: Geo | null;
+  /** geometria leve usada para enquadrar o mapa (todos os níveis ficam com a mesma projeção) */
+  fitTo?: Geo | null;
   overlay?: Geo | null; // fronteiras sobrepostas (ex.: concelhos sobre freguesias)
   fills: Map<string, string>;
   world?: boolean;
@@ -26,13 +28,22 @@ type Props = {
 };
 export type Insets = { t: number; r: number; b: number; l: number };
 
-export default function MapView({ features, overlay, fills, world, selected, focus, onHover, onClick, insets, viewInsets, showZoom = true, compact = false }: Props) {
+export default function MapView({ features, fitTo, overlay, fills, world, selected, focus, onHover, onClick, insets, viewInsets, showZoom = true, compact = false }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const gRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [size, setSize] = useState({ w: 800, h: 800 });
-  const [k, setK] = useState(1);
+  // só interessa saber se o zoom passou o limiar (traço mais grosso): evita redesenhar a cada fotograma
+  const [big, setBig] = useState(false);
+  const bigRef = useRef(false);
+  // callbacks estáveis para a camada das regiões (que é memorizada)
+  const hoverRef = useRef(onHover);
+  const clickRef = useRef(onClick);
+  hoverRef.current = onHover;
+  clickRef.current = onClick;
+  const handleHover = useCallback((id: string | null, x: number, y: number) => hoverRef.current(id, x, y), []);
+  const handleClick = useCallback((id: string) => clickRef.current(id), []);
 
   useEffect(() => {
     const el = wrap.current!;
@@ -51,17 +62,27 @@ export default function MapView({ features, overlay, fills, world, selected, foc
     if (world) {
       return geoNaturalEarth1().fitExtent(box, { type: "Sphere" } as any);
     }
+    // enquadra sempre pelo mesmo contorno leve (distritos): igual em todos os níveis e muito mais rápido
+    const base = fitTo || features;
     const p = geoConicConformalPortugal();
-    const fit = compact ? { type: "FeatureCollection", features: features.features.filter((f) => geoCentroid(f as any)[0] > -20) } : features;
+    const fit = compact ? { type: "FeatureCollection", features: base.features.filter((f) => geoCentroid(f as any)[0] > -20) } : base;
     p.fitExtent(box, fit as any);
     return p;
-  }, [features, size, world, compact, insets.t, insets.r, insets.b, insets.l]);
+  }, [world ? features : fitTo || features, !features, size, world, compact, insets.t, insets.r, insets.b, insets.l]);
 
-  const pathGen = useMemo(() => (projection ? geoPath(projection) : null), [projection]);
+  // 1 casa decimal chega (píxeis): caminhos ~3x mais curtos para o browser
+  const pathGen = useMemo(() => (projection ? geoPath(projection).digits(1) : null), [projection]);
 
   const paths = useMemo(() => {
     if (!features || !pathGen) return [];
-    return features.features.map((f, i) => ({ id: f.properties.id, key: (f.properties.id || "x") + "-" + i, d: pathGen(f as any) || "" }));
+    let byGeo = PATH_CACHE.get(pathGen);
+    if (!byGeo) PATH_CACHE.set(pathGen, (byGeo = new WeakMap()));
+    let out = byGeo.get(features);
+    if (!out) {
+      out = features.features.map((f, i) => ({ id: f.properties.id, key: (f.properties.id || "x") + "-" + i, d: pathGen(f as any) || "" }));
+      byGeo.set(features, out);
+    }
+    return out;
   }, [features, pathGen]);
 
   const overlayPaths = useMemo(() => {
@@ -82,7 +103,11 @@ export default function MapView({ features, overlay, fills, world, selected, foc
       .scaleExtent([1, world ? 40 : 60])
       .on("zoom", (ev) => {
         gRef.current?.setAttribute("transform", ev.transform.toString());
-        setK(ev.transform.k);
+        const b = ev.transform.k > 6;
+        if (b !== bigRef.current) {
+          bigRef.current = b;
+          setBig(b);
+        }
       });
     svg.call(z as any).on("dblclick.zoom", null);
     zoomRef.current = z;
@@ -115,7 +140,7 @@ export default function MapView({ features, overlay, fills, world, selected, foc
     svg.transition().duration(900).call(zoomRef.current.transform as any, t);
   }, [focus, features, overlay, pathGen, size, world, viewInsets?.t, viewInsets?.b]);
 
-  const sw = k > 6 ? 0.9 : 0.6;
+  const sw = big ? 0.9 : 0.6;
 
   return (
     <div ref={wrap} className="map-wrap">
@@ -131,21 +156,7 @@ export default function MapView({ features, overlay, fills, world, selected, foc
         </defs>
         <g ref={gRef}>
           {world && pathGen && <path d={pathGen({ type: "Sphere" } as any) || ""} className="sphere" />}
-          <g className="regions" onMouseLeave={() => onHover(null, 0, 0)}>
-            {paths.map((p) => (
-              <path
-                key={p.key}
-                d={p.d}
-                fill={fills.get(p.id) || (world ? "#1c2433" : "#1a2130")}
-                stroke="rgba(10,14,22,0.9)"
-                strokeWidth={sw}
-                vectorEffect="non-scaling-stroke"
-                className={"region" + (fills.has(p.id) ? " has-data" : "")}
-                onMouseMove={(e) => onHover(p.id, e.clientX, e.clientY)}
-                onClick={() => onClick(p.id)}
-              />
-            ))}
-          </g>
+          <Regions paths={paths} fills={fills} sw={sw} empty={world ? "#1c2433" : "#1a2130"} onHover={handleHover} onClick={handleClick} />
           {overlayPaths.length > 0 && (
             <g className="overlay" pointerEvents="none">
               {overlayPaths.map((d, i) => (
@@ -174,3 +185,36 @@ export default function MapView({ features, overlay, fills, world, selected, foc
     </div>
   );
 }
+
+
+type PathItem = { id: string; key: string; d: string };
+// caminhos já calculados por projeção e geometria (voltar às freguesias é instantâneo)
+const PATH_CACHE = new WeakMap<object, WeakMap<object, PathItem[]>>();
+
+/** Camada dos territórios. Memorizada: o rato e o zoom não a voltam a desenhar (3000+ freguesias).
+ *  Os eventos são tratados numa só escuta no grupo (delegação), pelo atributo data-id. */
+const Regions = memo(function Regions({ paths, fills, sw, empty, onHover, onClick }: {
+  paths: PathItem[]; fills: Map<string, string>; sw: number; empty: string;
+  onHover: (id: string | null, x: number, y: number) => void; onClick: (id: string) => void;
+}) {
+  const idOf = (e: { target: EventTarget }) => (e.target as Element).getAttribute?.("data-id");
+  return (
+    <g
+      className="regions"
+      strokeWidth={sw}
+      onMouseMove={(e) => { const id = idOf(e); if (id) onHover(id, e.clientX, e.clientY); }}
+      onMouseLeave={() => onHover(null, 0, 0)}
+      onClick={(e) => { const id = idOf(e); if (id) onClick(id); }}
+    >
+      {paths.map((p) => (
+        <path
+          key={p.key}
+          data-id={p.id}
+          d={p.d}
+          fill={fills.get(p.id) || empty}
+          className={fills.has(p.id) ? "region has-data" : "region"}
+        />
+      ))}
+    </g>
+  );
+});

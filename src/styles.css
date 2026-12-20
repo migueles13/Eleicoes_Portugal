@@ -45,7 +45,7 @@ a { color: var(--acc); text-decoration: none; }
 .map-wrap { position: absolute; inset: 0; }
 .map-svg { display: block; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
 .map-svg:active { cursor: grabbing; }
-.region { transition: fill 0.45s ease; }
+.region { transition: fill 0.45s ease; stroke: rgba(10, 14, 22, 0.9); vector-effect: non-scaling-stroke; }
 .region.has-data:hover { filter: brightness(1.35); }
 .sphere { fill: rgba(94, 234, 212, 0.025); stroke: var(--line); }
 .inset-border { fill: none; stroke: rgba(255, 255, 255, 0.18); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }

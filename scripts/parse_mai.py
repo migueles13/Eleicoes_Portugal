@@ -122,6 +122,8 @@ def clean_code(raw, tipo=None):
     s = str(raw).strip()
     if s.endswith(".0"):
         s = s[:-2]
+    if re.fullmatch(r"\d{4}[A-Z]{2}", s):  # freguesias criadas em 2025 (ex.: 0302FA em Barcelos)
+        return s
     if not re.fullmatch(r"\d+", s):
         return None
     t = norm(tipo)

@@ -49,6 +49,9 @@ function useViewport() {
 }
 export const MOBILE_MAX = 1100;
 
+/** vista inicial de cada separador: autárquicas por concelho, as restantes por distrito */
+const defaultLevel = (t: Tab): Level => (t === "AL" ? "concelho" : "distrito");
+
 function readHash() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
   const [sl, sc] = (h[2] || "").split(":");
@@ -64,7 +67,7 @@ export default function App() {
   const [baseGeo, setBaseGeo] = useState<BaseGeo | null>(null);
   const [fregGeo, setFregGeo] = useState<Geo | null>(null);
   const [world, setWorld] = useState<Geo | null>(null);
-  const [level, setLevel] = useState<Level>("concelho");
+  const [level, setLevel] = useState<Level>("distrito");
   const [sel, setSel] = useState<Sel>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>("winner");
@@ -91,7 +94,7 @@ export default function App() {
         if (m) {
           setTab(tabOf(m));
           setEid(m.id);
-          if (h.level) setLevel(h.level);
+          setLevel(h.level || defaultLevel(tabOf(m)));
           setSel(h.sel);
           if (h.sel) setFocus(h.sel.code);
           setDeps(h.deps && (m.type === "AR" || m.type === "PE") ? { circle: h.sel?.level === "distrito" ? h.sel.code : null } : null);
@@ -126,10 +129,16 @@ export default function App() {
   const freg = fregState && el && fregState.id === el.id ? fregState.data : null;
   const fregGeoName = el ? fregGeoFor(el.date) : "";
   useEffect(() => {
-    if (level !== "freguesia" || !fregGeoName) return;
-    setFregGeo(null);
+    if (!fregGeoName) return;
+    if (level !== "freguesia") {
+      // pré-carregar as freguesias quando o browser estiver livre: abrir o nível fica imediato
+      if (!el?.hasFreg) return;
+      const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 1500));
+      const h = idle(() => { loadFregGeo(fregGeoName); loadFreg(el.id); });
+      return () => ((window as any).cancelIdleCallback || clearTimeout)(h);
+    }
     loadFregGeo(fregGeoName).then(setFregGeo);
-  }, [level, fregGeoName]);
+  }, [level, fregGeoName, el?.id, el?.hasFreg]);
   useEffect(() => {
     if (level === "mundo" && !world) loadWorld().then(setWorld);
   }, [level, world]);
@@ -240,6 +249,7 @@ export default function App() {
     setTab(t);
     setDeps(null);
     if (t === "HIST" || t === "NEXT") return;
+    setLevel(defaultLevel(t));
     const list = index.filter((m) => tabOf(m) === t);
     // mantém o mesmo órgão autárquico, senão a mais recente
     const pick = [...list].reverse().find((m) => (t === "AL" ? m.body === "CM" : true));
@@ -313,6 +323,7 @@ export default function App() {
           world={level === "mundo"}
           selected={sel ? sel.code : null}
           focus={focus}
+          fitTo={baseGeo?.distritos}
           onHover={(id, x, y) => setHover(id ? { id, x, y } : null)}
           onClick={(id) => selectTerritory({ level, code: id })}
           insets={insets}

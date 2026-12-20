@@ -34,3 +34,7 @@ if __name__ == "__main__":
     gp = glob.glob(os.path.join(base, "*", "*CAOP2024.gpkg"))
     export(gp, "_municipios", os.path.join(outdir, "municipios2024.geojson"), ["dtmn", "municipio", "distrito_ilha", "nuts3", "nuts2", "nuts1"])
     export(gp, "_freguesias", os.path.join(outdir, "freguesias2024.geojson"), ["dtmnfr", "freguesia", "municipio", "designacao_simplificada"])
+    # CAOP 2025 (continente; as ilhas não mudaram): https://geo2.dgterritorio.gov.pt/caop/CAOP_Continente_2025-gpkg.zip
+    gp25 = glob.glob(os.path.join(base, "*", "*CAOP2025.gpkg"))
+    if gp25:
+        export(gp25, "_freguesias", os.path.join(outdir, "freguesias2025_cont.geojson"), ["dtmnfr", "freguesia", "municipio"])

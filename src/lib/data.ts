@@ -110,7 +110,19 @@ export function fregGeoFor(date: string): string {
   return "freg2025";
 }
 
-export async function loadFregGeo(name: string): Promise<Geo> {
+const fregGeoCache = new Map<string, Promise<Geo>>();
+/** geometria das freguesias (convertida uma só vez por mapa) */
+export function loadFregGeo(name: string): Promise<Geo> {
+  let pr = fregGeoCache.get(name);
+  if (!pr) {
+    pr = loadFregGeoRaw(name);
+    pr.catch(() => fregGeoCache.delete(name));
+    fregGeoCache.set(name, pr);
+  }
+  return pr;
+}
+
+async function loadFregGeoRaw(name: string): Promise<Geo> {
   try {
     const t = await loadJSON<any>(`geo/${name}.topo.json`);
     const fc = feature(t, t.objects.freguesias) as unknown as Geo;

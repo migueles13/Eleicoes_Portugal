@@ -32,11 +32,11 @@ for f in Cont ArqMadeira ArqAcores_GCentral ArqAcores_GOcidental ArqAcores_GOrie
 done
 $MS -i $T/f2012_*.json combine-files -merge-layers force \
   -simplify 5% weighted keep-shapes -rename-layers freguesias -o $O/freg2012.topo.json format=topojson quantization=100000
-# Freguesias 2025 (3259, desagregação de 2025): continente da API OGC da DGT + ilhas (sem alterações) da CAOP 2024
+# Freguesias 2025 (3259, desagregação de 2025): continente da CAOP 2025 (GeoPackage da DGT, via gpkg2geojson.py) + ilhas (sem alterações) da CAOP 2024
 if [ -s $G/freguesias2025_cont.geojson ] && [ $(stat -c %s $G/freguesias2025_cont.geojson) -gt 20000000 ]; then
   $MS $G/freguesias2024.geojson -filter 'dtmnfr[0]=="3"||dtmnfr[0]=="4"' -o $T/f2025_ilhas.json format=geojson
   $MS -i $G/freguesias2025_cont.geojson $T/f2025_ilhas.json combine-files -merge-layers force \
-    -each 'id=dtmnfr; name=designacao_simplificada||freguesia' -filter-fields id,name \
+    -each 'id=dtmnfr; name=(typeof designacao_simplificada!="undefined" && designacao_simplificada)||freguesia' -filter-fields id,name \
     -simplify 5% weighted keep-shapes -rename-layers freguesias -o $O/freg2025.topo.json format=topojson quantization=100000
 fi
 echo OK
