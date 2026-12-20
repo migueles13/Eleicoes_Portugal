@@ -57,6 +57,7 @@ REG = [
     ("PE-1987", "PE", "1987-07-19", ["PE87.zip"], {}),
     ("PE-1989", "PE", "1989-06-18", ["PE89.zip"], {}),
     ("PE-1994", "PE", "1994-06-12", ["PE94.zip"], {}),
+    ("PE-1999", "PE", "1999-06-13", ["PE99.zip"], {"seats": {"PS": 12, "PPD/PSD": 9, "PCP-PEV": 2, "CDS-PP": 2}}),
     ("PE-2004", "PE", "2004-06-13", ["PE2004_RPais.xls"], {}),
     ("PE-2009", "PE", "2009-06-07", ["PE2009_Globais.xls"], {}),
     ("PE-2014", "PE", "2014-05-25", ["PE2014_Globais.xls"], {}),
@@ -350,9 +351,40 @@ def parse_pe_txt(zpath):
     return recs
 
 
+def parse_fixed_820(zpath):
+    """Europeias 1999: ficheiro de largura fixa (registo de 820) descrito em pe99fich.doc.
+    código 6 | ano 2 | indicador (P/R/D/C/F) 1 | tipo 3 | data 6 | actividade 1 | descritivo 40 |
+    mensagens 3 | concelhos 3 | freguesias 4 | mandatos 3 | por atribuir 3 | inscritos 7 | votantes 7 | % 5 |
+    brancos 7 | % 5 | nulos 7 | % 5 | n.º partidos 2 | 20 × (sigla 15, votos 7, % 5, mandatos 3, % 5)"""
+    z = zipfile.ZipFile(zpath)
+    name = next(n for n in z.namelist() if n.strip().upper().startswith("EL"))
+    recs = []
+    for line in z.read(name).decode("latin-1").splitlines():
+        if len(line) < 120 or not line[:6].isdigit():
+            continue
+        code = line[:6]
+        rec = {"code": code, "n": line[19:59].strip(), "i": ival(line[75:82]), "v": ival(line[82:89]),
+               "b": ival(line[94:101]), "u": ival(line[106:113]), "r": {}, "m": {}, "p": {}}
+        n = ival(line[118:120]) or 0
+        for j in range(min(n, 20)):
+            k = 120 + 35 * j
+            sig = line[k:k + 15].strip()
+            v = ival(line[k + 15:k + 22])
+            m = ival(line[k + 27:k + 30])
+            if sig and v is not None:
+                rec["r"][sig] = rec["r"].get(sig, 0) + v
+                if m:
+                    rec["m"][sig] = m
+        recs.append(rec)
+    return recs
+
+
 def load_file(fname):
     path = os.path.join(RAW, fname)
     if fname.endswith(".zip"):
+        names = zipfile.ZipFile(path).namelist()
+        if not any(n.lower().endswith(".txt") for n in names):
+            return parse_fixed_820(path)
         return parse_pe_txt(path)
     xl = pd.ExcelFile(path)
     recs = []
@@ -423,6 +455,11 @@ def build(eid, tipo, date, files, extra):
     # Nacional em falta -> somar distritos
     if not levels["nacional"] and levels["distrito"]:
         levels["nacional"]["nacional"] = sum_recs(levels["distrito"].values(), "Território Nacional")
+    # ficheiros sem mandatos (Europeias 1999): mandatos oficiais nacionais
+    if extra.get("seats"):
+        tgt = levels["nacional"].get("nacional") or levels["total"].get("total")
+        if tgt:
+            tgt["m"] = dict(extra["seats"])
     if not levels["distrito"] and levels["concelho"]:
         groups = {}
         for c, r in levels["concelho"].items():

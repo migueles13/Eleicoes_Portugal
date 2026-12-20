@@ -1206,6 +1206,36 @@
   "inscritos": 8922182
  },
  {
+  "id": "PE-1999",
+  "type": "PE",
+  "date": "1999-06-13",
+  "year": 1999,
+  "name": "Europeias 1999",
+  "hasFreg": true,
+  "counts": {
+   "distrito": 20,
+   "concelho": 308,
+   "pais": 0,
+   "freguesia": 4241
+  },
+  "top": [
+   [
+    "PS",
+    1491963
+   ],
+   [
+    "PPD/PSD",
+    1077665
+   ],
+   [
+    "PCP-PEV",
+    357575
+   ]
+  ],
+  "votantes": 3465301,
+  "inscritos": 8600643
+ },
+ {
   "id": "AR-1999",
   "type": "AR",
   "date": "1999-10-10",

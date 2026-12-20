@@ -55,7 +55,6 @@ Notas:
   (2013 até maio de 2025) e CAOP 2025 (desagregação de 2025). Freguesias criadas ou extintas antes de 2001 podem
   não aparecer no mapa, embora os resultados existam na lista.
 - Resultados por país só existem nas folhas oficiais a partir de 2009.
-- Faltam as Europeias de 1999 (formato antigo não suportado).
 - As regionais (Madeira e Açores) continuam convertidas em `public/data/`, mas não são mostradas na aplicação.
 
 ### Atualizar depois de uma eleição
