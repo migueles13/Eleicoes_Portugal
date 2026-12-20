@@ -96,7 +96,7 @@ export default function App() {
           setEid(m.id);
           setLevel(h.level || defaultLevel(tabOf(m)));
           setSel(h.sel);
-          if (h.sel) setFocus(h.sel.code);
+          setFocus(h.sel ? h.sel.code : null);
           setDeps(h.deps && (m.type === "AR" || m.type === "PE") ? { circle: h.sel?.level === "distrito" ? h.sel.code : null } : null);
         } else if (!h.id) {
           const last = [...idx].reverse().find((x) => x.type === "AR");

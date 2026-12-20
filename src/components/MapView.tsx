@@ -47,9 +47,14 @@ export default function MapView({ features, fitTo, overlay, fills, world, select
 
   useEffect(() => {
     const el = wrap.current!;
-    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    // com o mapa escondido (ex.: página dos deputados) o tamanho é 0×0: mantém o último tamanho válido,
+    // senão o zoom do d3 divide por zero e as transições dão translate(NaN,NaN)
+    const measure = () => {
+      if (el.clientWidth > 0 && el.clientHeight > 0) setSize({ w: el.clientWidth, h: el.clientHeight });
+    };
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    setSize({ w: el.clientWidth, h: el.clientHeight });
+    measure();
     return () => ro.disconnect();
   }, []);
 
@@ -102,6 +107,8 @@ export default function MapView({ features, fitTo, overlay, fills, world, select
     const z = d3zoom<SVGSVGElement, unknown>()
       .scaleExtent([1, world ? 40 : 60])
       .on("zoom", (ev) => {
+        const { k, x, y } = ev.transform;
+        if (!isFinite(k) || !isFinite(x) || !isFinite(y)) return;
         gRef.current?.setAttribute("transform", ev.transform.toString());
         const b = ev.transform.k > 6;
         if (b !== bigRef.current) {
@@ -130,6 +137,7 @@ export default function MapView({ features, fitTo, overlay, fills, world, select
     const f = features.features.find((x) => x.properties.id === focus) || overlay?.features.find((x) => x.properties.id === focus);
     if (!f) return;
     const [[x0, y0], [x1, y1]] = pathGen.bounds(f as any);
+    if (![x0, y0, x1, y1].every(isFinite)) return;
     const { w, h } = size;
     const v = viewInsets || insets;
     const vw = Math.max(120, w - v.l - v.r), vh = Math.max(120, h - v.t - v.b);
