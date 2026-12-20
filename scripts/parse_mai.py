@@ -30,8 +30,8 @@ REG = [
     ("AR-1991", "AR", "1991-10-06", ["AR1991.xls"], {}),
     ("AR-1995", "AR", "1995-10-01", ["AR1995.xls"], {}),
     ("AR-1999", "AR", "1999-10-10", ["AR1999.xls"], {}),
-    ("AR-2002", "AR", "2002-03-17", ["AR2002.xls"], {}),
-    ("AR-2005", "AR", "2005-02-20", ["AR2005_Nacional.xls"], {}),
+    ("AR-2002", "AR", "2002-03-17", ["AR2002.xls", "AR2002_VOT_RESID_ESTRANG.xls"], {}),
+    ("AR-2005", "AR", "2005-02-20", ["AR2005_Nacional.xls", "AR2005_VOT_RESID_ESTRANG.xls"], {}),
     ("AR-2009", "AR", "2009-09-27", ["AR2009_Globais.xls"], {}),
     ("AR-2011", "AR", "2011-06-05", ["AR_2011_Globais.xls"], {}),
     ("AR-2015", "AR", "2015-10-04", ["AR_2015_Globais.xls"], {}),
@@ -227,6 +227,9 @@ def parse_sheet(df):
     c_ins = first(lambda c: c.startswith("inscr"))
     # início da zona de partidos
     label_cols = [j for j in range(ncol) if re.match(r"^(sigla|opcao) ?\d+$", hdr[j])]
+    if not label_cols:
+        # siglas sem cabeçalho: coluna vazia seguida de "votos" (ex.: folha AR2005 de AR2005_Nacional.xls)
+        label_cols = [j for j in range(ncol - 1) if hdr[j] == "" and hdr[j + 1] == "votos"]
     party_start_guess = label_cols[0] if label_cols else ncol
     c_vot = first(lambda c: c.startswith("votantes"), 0, party_start_guess)
     if c_vot is None:
@@ -250,7 +253,7 @@ def parse_sheet(df):
         base_end = max([x for x in (c_nul, c_bra, c_vot, c_ins) if x is not None])
         j = base_end + 1
         # salta a coluna de percentagem dos nulos e afins
-        skip_words = ("votantes", "eleitores", "votos em", "votos antecip", "votos valid", "votos val", "mandatos por", "n partidos", "total de", "ano", "indicador", "msg", "mensagem")
+        skip_words = ("votantes", "eleitores", "votos em", "votos antecip", "votos valid", "votos val", "mandatos por", "n partidos", "num_listas", "total de", "ano", "indicador", "msg", "mensagem")
         c_mand_total = None
         last = None
         while j < ncol:
@@ -259,7 +262,7 @@ def parse_sheet(df):
                 j += 1; continue
             if any(c.startswith(w) for w in skip_words):
                 j += 1; continue
-            if c.startswith("mandatos"):
+            if c.startswith("mandatos") or c == "mand":
                 if last is not None:
                     groups[-1] = groups[-1][:3] + (j,) + groups[-1][4:]
                 else:
@@ -379,8 +382,47 @@ def parse_fixed_820(zpath):
     return recs
 
 
+ESTRANG_PARTY = {"BE": "B.E.", "P.N.R.": "PNR", "PCP - PEV": "PCP-PEV"}
+
+
+def parse_estrang(path):
+    """Votos dos residentes no estrangeiro (AR 2002/2005): folha TOTAL com um bloco por círculo
+    ("Círculo da Europa" / "Círculo de Fora da Europa"): cabeçalho, linha "Total" e linha "Mandatos"."""
+    df = pd.read_excel(path, "TOTAL", header=None, dtype=object)
+    vals = df.values
+    recs, code, hdr, rec = [], None, None, None
+    for row in vals:
+        cells = [norm(x) for x in row]
+        lab = next((c for c in cells if c), "")
+        if lab.startswith("circulo"):
+            code = "900000" if "fora" in lab else "800000"
+            hdr = rec = None
+        elif "inscritos" in cells and code:
+            hdr = [("" if pd.isna(x) else str(x).strip()) for x in row]
+        elif lab == "total" and hdr and rec is None:
+            col = {norm(h): j for j, h in enumerate(hdr) if h}
+            rec = {"code": code, "n": "Europa" if code == "800000" else "Fora da Europa",
+                   "i": ival(row[col["inscritos"]]), "v": ival(row[col["votantes"]]),
+                   "b": ival(row[col["em branco"]]), "u": ival(row[col["nulos"]]), "r": {}, "m": {}, "p": {}}
+            start = col["nulos"] + 1
+            for j in range(start, len(hdr)):
+                if hdr[j] and ival(row[j]) is not None:
+                    party = ESTRANG_PARTY.get(hdr[j], hdr[j])
+                    rec["r"][party] = rec["r"].get(party, 0) + ival(row[j])
+            recs.append(rec)
+        elif lab == "mandatos" and rec is not None:
+            for j in range(col["nulos"] + 1, len(hdr)):
+                m = ival(row[j]) if hdr[j] else None
+                if m:
+                    party = ESTRANG_PARTY.get(hdr[j], hdr[j])
+                    rec["m"][party] = rec["m"].get(party, 0) + m
+    return recs
+
+
 def load_file(fname):
     path = os.path.join(RAW, fname)
+    if "_VOT_RESID_ESTRANG" in fname:
+        return parse_estrang(path)
     if fname.endswith(".zip"):
         names = zipfile.ZipFile(path).namelist()
         if not any(n.lower().endswith(".txt") for n in names):
@@ -455,6 +497,9 @@ def build(eid, tipo, date, files, extra):
     # Nacional em falta -> somar distritos
     if not levels["nacional"] and levels["distrito"]:
         levels["nacional"]["nacional"] = sum_recs(levels["distrito"].values(), "Território Nacional")
+    # sem linha de total global mas com o estrangeiro à parte (AR 2002/2005): somar território nacional + estrangeiro
+    if not levels["total"] and levels["nacional"] and any("_VOT_RESID_ESTRANG" in f for f in files):
+        levels["total"]["total"] = sum_recs(list(levels["nacional"].values()) + list(levels["mundo"].values()), "Resultados Globais")
     # ficheiros sem mandatos (Europeias 1999): mandatos oficiais nacionais
     if extra.get("seats"):
         tgt = levels["nacional"].get("nacional") or levels["total"].get("total")
