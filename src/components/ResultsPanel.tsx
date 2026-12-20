@@ -19,6 +19,8 @@ type Props = {
   onElection: (id: string) => void;
   level: Level;
   setLevel: (l: Level) => void;
+  /** abre a lista de deputados (círculo = código do distrito, ou null para todos) */
+  onDeputados?: (circle: string | null) => void;
 };
 
 type Hist = { elections: string[]; t: Record<string, Record<string, [string, number, number | null]>> };
@@ -130,6 +132,11 @@ export default function ResultsPanel(p: Props) {
                       <span key={pi}><i style={{ background: sColor(seatParties[pi]) }} />{seatLabel(seatParties[pi])} <b>{n}</b></span>
                     ))}
                   </div>
+                  {el.type === "AR" && p.onDeputados && (!sel || sel.level === "distrito") && (
+                    <button className="btn btn-wide" onClick={() => p.onDeputados!(sel ? sel.code : null)}>
+                      Ver {sel ? `os ${seats.reduce((s, x) => s + x[1], 0)} deputados eleitos` : "deputados eleitos"} →
+                    </button>
+                  )}
                 </div>
               )}
 

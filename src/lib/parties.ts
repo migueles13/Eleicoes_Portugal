@@ -102,6 +102,9 @@ export function family(label: string): string {
   const parts = t.split(/[.\/\-+,;]|\bE\b/).filter(Boolean);
   const has = (x: string) => parts.includes(x);
   if (/GRUPO|CIDADA|INDEPEND|MOVIMENTO/.test(s)) return "IND";
+  // grupos parlamentares históricos
+  if (/^(PEV|MDP)/.test(t)) return "CDU";
+  if (t === "UEDS" || t === "ASDI") return "PS";
   if (has("PPD") || has("PSD") || t === "AD" || t.startsWith("AD") && t.length <= 4) return "PSD";
   if (t === "APU" || t === "FEPU" || t === "CDU" || has("PCP") || t.startsWith("PCP")) return "CDU";
   if (has("PS") || t === "FRS") return "PS";

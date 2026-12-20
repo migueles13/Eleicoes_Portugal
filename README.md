@@ -14,6 +14,8 @@ e outra com o calendário das **próximas eleições**.
 - O endereço (`#/AR-2025/concelho/concelho:131200`) guarda o estado, para partilhar links.
 - Funciona no telemóvel: o mapa ocupa o ecrã e a pesquisa e os resultados abrem em folhas que sobem de baixo.
 - Nas presidenciais, cada candidato aparece com fotografia (Wikimedia Commons, com créditos no painel).
+- Nas legislativas, o botão **Ver deputados eleitos** abre a lista dos deputados de cada eleição (1975–2025), com
+  fotografia, partido e círculo, filtros por partido e círculo e pesquisa por nome. Num distrito, abre já filtrada.
 
 ## Correr localmente
 
@@ -40,6 +42,7 @@ Os dados já processados estão em `public/data/` e vão no repositório; a past
 | Eleições anteriores a 1974 | Wikipédia (nível nacional; 1958 também por distrito) |
 | Calendário das próximas eleições | [CNE — Calendário](https://www.cne.pt/content/calendario) |
 | Mapa-mundo | [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth) |
+| Deputados eleitos e respetivas fotografias | [Assembleia da República — dados abertos](https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx) (`scripts/fetch_parlamento.py`, `build_deputados.py`, `fetch_fotos_deputados.py`) |
 | Fotos dos candidatos presidenciais e bandeira | [Wikimedia Commons](https://commons.wikimedia.org/) (licenças livres; `scripts/fetch_photos_pr.py`) |
 
 Notas:
@@ -62,4 +65,12 @@ Para uma eleição nova: acrescente o URL da folha da SGMAI a `scripts/mai_urls.
 `scripts/parse_mai.py` e corra os comandos acima. O parser deteta automaticamente os vários formatos usados pela
 SGMAI desde 1975. Resultados em tempo real na noite eleitoral ainda não estão ligados.
 
-Requisitos dos scripts: Python 3 com `pandas openpyxl xlrd shapely pyproj` e Node (mapshaper via `npx`).
+Depois de umas legislativas, quando o Parlamento publicar a nova legislatura nos dados abertos:
+
+```bash
+python scripts/fetch_parlamento.py        # descarrega a "Informação base" das legislaturas
+python scripts/build_deputados.py         # gera public/data/deputados/AR-AAAA.json
+python scripts/fetch_fotos_deputados.py   # miniaturas das fotos (retomável)
+```
+
+Requisitos dos scripts: Python 3 com `pandas openpyxl xlrd shapely pyproj pillow` e Node (mapshaper via `npx`).

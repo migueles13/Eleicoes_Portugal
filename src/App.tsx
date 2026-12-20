@@ -6,6 +6,7 @@ import Timeline from "./components/Timeline";
 import Upcoming from "./components/Upcoming";
 import HistoryPage from "./components/HistoryPage";
 import Legend from "./components/Legend";
+import DeputadosPage from "./components/DeputadosPage";
 import {
   loadIndex, loadElection, loadFreg, loadBaseGeo, loadFregGeo, loadWorld, fregGeoFor, sumRecs, winner, turnout,
   DISTRICTS, type BaseGeo, type Election, type ElectionMeta, type Geo, type Level, type Rec, fmtPct,
@@ -51,7 +52,7 @@ export const MOBILE_MAX = 1100;
 function readHash() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
   const [sl, sc] = (h[2] || "").split(":");
-  return { id: h[0] || "", level: (h[1] as Level) || "", sel: sc ? { level: sl as Level, code: sc } : null };
+  return { id: h[0] || "", level: (h[1] as Level) || "", sel: sc ? { level: sl as Level, code: sc } : null, deps: h.includes("deputados") };
 }
 
 export default function App() {
@@ -75,6 +76,8 @@ export default function App() {
   const mobile = vp.w <= MOBILE_MAX;
   // telemóvel: painéis como folhas inferiores, uma de cada vez
   const [sheet, setSheet] = useState<"nav" | "res" | null>(null);
+  // lista de deputados eleitos aberta (círculo filtrado ou todos)
+  const [deps, setDeps] = useState<{ circle: string | null } | null>(null);
 
   // arranque
   useEffect(() => {
@@ -91,6 +94,7 @@ export default function App() {
           if (h.level) setLevel(h.level);
           setSel(h.sel);
           if (h.sel) setFocus(h.sel.code);
+          setDeps(h.deps && m.type === "AR" ? { circle: h.sel?.level === "distrito" ? h.sel.code : null } : null);
         } else if (!h.id) {
           const last = [...idx].reverse().find((x) => x.type === "AR");
           if (last) setEid(last.id);
@@ -133,10 +137,10 @@ export default function App() {
   // hash para partilhar
   useEffect(() => {
     if (!eid) return;
-    const parts = [eid, level, sel ? sel.level + ":" + sel.code : ""].filter(Boolean);
+    const parts = [eid, level, sel ? sel.level + ":" + sel.code : "", deps ? "deputados" : ""].filter(Boolean);
     if (tab === "HIST" || tab === "NEXT") return;
     history.replaceState(null, "", "#/" + parts.join("/"));
-  }, [eid, level, sel, tab]);
+  }, [eid, level, sel, tab, deps]);
 
   // mapa concelho -> NUTS
   const concMeta = useMemo(() => {
@@ -234,6 +238,7 @@ export default function App() {
 
   const changeTab = (t: Tab) => {
     setTab(t);
+    setDeps(null);
     if (t === "HIST" || t === "NEXT") return;
     const list = index.filter((m) => tabOf(m) === t);
     // mantém o mesmo órgão autárquico, senão a mais recente
@@ -279,7 +284,7 @@ export default function App() {
       } else if (e.key === "ArrowLeft") {
         const n = [...tabElections.slice(0, i)].reverse().find(sameBody);
         if (n) setEid(n.id);
-      } else if (e.key === "Escape") selectTerritory(null);
+      } else if (e.key === "Escape") { if (deps) setDeps(null); else selectTerritory(null); }
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
@@ -298,7 +303,7 @@ export default function App() {
   const selName = sel ? nameOf(sel.level, sel.code) : "Portugal";
 
   return (
-    <div className={"app" + (mobile && sheet ? " sheet-open" : "")}>
+    <div className={"app" + (mobile && sheet ? " sheet-open" : "") + (deps && el?.type === "AR" ? " deps-open" : "")}>
       <div className="bg-grad" />
       {isMap && (
         <MapView
@@ -367,6 +372,7 @@ export default function App() {
             onElection={setEid}
             level={level}
             setLevel={setLevel}
+            onDeputados={(circle) => { setDeps({ circle }); setSheet(null); }}
           />}
           {mobile && (
             <div className="dock glass">
@@ -408,6 +414,17 @@ export default function App() {
         </>
       )}
 
+      {isMap && el && deps && el.type === "AR" && (
+        <DeputadosPage
+          el={el}
+          circle={deps.circle}
+          onCircle={(c) => {
+            setDeps({ circle: c });
+            if (c) { setLevel("distrito"); setSel({ level: "distrito", code: c }); setFocus(c); } else { setSel(null); setFocus(null); }
+          }}
+          onClose={() => setDeps(null)}
+        />
+      )}
       {tab === "NEXT" && <Upcoming index={index} />}
       {tab === "HIST" && <HistoryPage />}
 

@@ -317,3 +317,43 @@ a { color: var(--acc); text-decoration: none; }
   .gantt-l { width: 110px; font-size: 12px; }
 }
 @keyframes sheet-up { from { transform: translateY(40%); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+/* ---------- deputados eleitos ---------- */
+.btn-wide { width: 100%; margin-top: 12px; }
+.deps-open .panel, .deps-open .mode-ctl, .deps-open .legend, .deps-open .zoom-ctl, .deps-open .dock, .deps-open .map-wrap { display: none; }
+.deps-page { z-index: 8; padding-bottom: 110px; }
+.deps-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 22px 26px; flex-wrap: wrap; }
+.deps-head h1 { font-family: "Space Grotesk"; font-size: 36px; margin: 4px 0; letter-spacing: -0.02em; }
+.deps-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; position: sticky; top: 0; z-index: 2; }
+.deps-filters .search { margin: 0; flex: 1 1 240px; }
+.deps-filters select { height: 40px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; flex: 0 1 260px; }
+.deps-filters select option { background: #101520; }
+.deps-parties { padding: 0; flex-basis: 100%; }
+.deps-parties .chip { display: inline-flex; align-items: center; gap: 6px; }
+.deps-parties .chip b { font-weight: 700; opacity: 0.8; }
+.chip-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.deps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.dep-card { display: flex; gap: 12px; padding: 10px; color: inherit; border-radius: 14px; position: relative; overflow: hidden; transition: transform 0.15s, border-color 0.15s; }
+.dep-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+.dep-card:hover { transform: translateY(-2px); border-color: var(--line2); }
+.dep-photo { flex: none; width: 64px; height: 80px; border-radius: 10px; overflow: hidden; background: #1d2433; display: grid; place-items: center; color: #8b95a7; font-weight: 700; font-size: 20px; }
+.dep-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dep-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dep-name { font-weight: 700; font-size: 14.5px; }
+.dep-full { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dep-meta { display: flex; gap: 8px; align-items: center; font-size: 12px; margin-top: auto; flex-wrap: wrap; }
+.dep-party { padding: 1px 7px; border-radius: 6px; background: color-mix(in srgb, var(--c) 25%, transparent); color: #fff; font-weight: 600; }
+.dep-status { font-size: 11px; color: #fcd34d; }
+.deps-note { padding: 4px 6px 20px; line-height: 1.5; }
+@media (max-width: 1100px) {
+  .deps-page { padding-top: 112px; padding-bottom: 90px; }
+  .deps-open .timeline { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .deps-head { padding: 16px 18px; }
+  .deps-filters { position: static; }
+  .deps-head h1 { font-size: 28px; }
+  .deps-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dep-card { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+  .dep-photo { width: 84px; height: 105px; }
+  .dep-meta { justify-content: center; }
+  .dep-full { white-space: normal; }
+}
