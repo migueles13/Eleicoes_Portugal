@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { DISTRICTS, fmtDate, fmtInt, fmtPct, loadJSON, loadPhotosPR, photoKey, type Photo, turnout, validVotes, type Election, type ElectionMeta, type Level, type Rec } from "../lib/data";
 import { partyColor, partyLabel, partyGroup, groupLabel, family, FAMILY_NAMES, COLORS } from "../lib/parties";
-import { Bars, Hemicycle } from "./Bits";
+import { Avatar, Bars, Hemicycle } from "./Bits";
 import { parentOf, type Sel } from "../App";
 
 type Props = {
@@ -36,6 +36,16 @@ export default function ResultsPanel(p: Props) {
     if (el.type === "PR" && !photos) loadPhotosPR().then(setPhotos);
   }, [el.type, photos]);
   const prPhotos = el.type === "PR" ? photos || {} : undefined;
+  // presidentes de câmara (autárquicas 2013+)
+  const [pres, setPres] = useState<{ year: number; pres: Record<string, [string, string | null, string]> } | null>(null);
+  const [presPhotos, setPresPhotos] = useState<Record<string, Photo>>({});
+  useEffect(() => {
+    if (el.type !== "AL" || el.year < 2013) return;
+    if (pres?.year !== el.year) loadJSON(`autarcas/AL-${el.year}.json`).then(setPres).catch(() => setPres(null));
+    if (!Object.keys(presPhotos).length) loadJSON<Record<string, Photo>>("autarcas/fotos.json").then(setPresPhotos).catch(() => {});
+  }, [el.type, el.year]);
+  const mayor = el.type === "AL" && sel?.level === "concelho" && pres?.year === el.year ? pres.pres[sel.code] : undefined;
+  const mayorPhoto = mayor?.[1] ? presPhotos[mayor[1]] : undefined;
   useEffect(() => { loadJSON<Hist>("history.json").then(setHist); }, []);
   useEffect(() => setShowAll(false), [sel, el.id]);
 
@@ -123,6 +133,20 @@ export default function ResultsPanel(p: Props) {
                 <div style={{ width: fmtPct(turnout(rec) || 0, 2).replace(",", ".") }} />
               </div>
 
+              {mayor && (
+                <div className="card mayor" style={{ ["--c" as any]: partyColor(mayor[2]) }}>
+                  <Avatar label={mayor[0]} photo={mayorPhoto} size={76} />
+                  <div className="mayor-txt">
+                    <span className="mayor-k">Presidente da Câmara eleito</span>
+                    <b className="mayor-n">{mayor[0]}</b>
+                    <span className="mayor-p"><i style={{ background: partyColor(mayor[2]) }} />{partyLabel(mayor[2])}</span>
+                    <span className="muted small">
+                      {mayor[1] && <><a href={`https://pt.wikipedia.org/wiki/${encodeURIComponent(mayor[1].replace(/ /g, "_"))}`} target="_blank" rel="noreferrer">Wikipédia</a> · </>}
+                      {mayorPhoto ? <a href={mayorPhoto.source} target="_blank" rel="noreferrer" title={mayorPhoto.author}>foto {mayorPhoto.license}</a> : "1.º da lista mais votada"}
+                    </span>
+                  </div>
+                </div>
+              )}
               {el.type === "PE" && p.onDeputados && !sel && (
                 <button className="btn btn-wide" onClick={() => p.onDeputados!(null)}>Ver os eurodeputados eleitos →</button>
               )}

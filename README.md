@@ -16,6 +16,8 @@ e outra com o calendário das **próximas eleições**.
 - Nas presidenciais, cada candidato aparece com fotografia (Wikimedia Commons, com créditos no painel).
 - Nas legislativas, o botão **Ver deputados eleitos** abre a lista dos deputados de cada eleição (1975–2025), com
   fotografia, partido e círculo, filtros por partido e círculo e pesquisa por nome. Num distrito, abre já filtrada.
+- Nas autárquicas (2013–2025), ao escolher um concelho aparece o **presidente da câmara eleito** (o primeiro da lista
+  mais votada), com fotografia quando há uma livre na Wikimedia Commons.
 - Nas europeias, **Ver os eurodeputados eleitos** mostra os eurodeputados eleitos por Portugal (1987–2024), com foto.
 
 ## Correr localmente
@@ -45,6 +47,7 @@ Os dados já processados estão em `public/data/` e vão no repositório; a past
 | Mapa-mundo | [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth) |
 | Deputados eleitos e respetivas fotografias | [Assembleia da República — dados abertos](https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx) (`scripts/fetch_parlamento.py`, `build_deputados.py`, `fetch_fotos_deputados.py`) |
 | Eurodeputados eleitos e fotografias | [Parlamento Europeu — dados abertos](https://data.europarl.europa.eu/) (`scripts/build_eurodeputados.py`); fotos © União Europeia – Fonte: PE |
+| Presidentes de câmara (2013–2025) | Listas de candidatos a presidente de câmara da [Wikipédia PT](https://pt.wikipedia.org/), cruzadas com a lista vencedora dos resultados oficiais (`scripts/build_presidentes_camara.py`); fotos livres da Wikimedia Commons (`scripts/fetch_fotos_autarcas.py`) |
 | Fotos dos candidatos presidenciais e bandeira | [Wikimedia Commons](https://commons.wikimedia.org/) (licenças livres; `scripts/fetch_photos_pr.py`) |
 
 Notas:
@@ -74,6 +77,9 @@ python scripts/fetch_parlamento.py        # descarrega a "Informação base" das
 python scripts/build_deputados.py         # gera public/data/deputados/AR-AAAA.json
 python scripts/fetch_fotos_deputados.py   # miniaturas das fotos (retomável)
 ```
+
+Depois de umas autárquicas: acrescente a página da lista de candidatos a `PAGES` em `scripts/build_presidentes_camara.py`
+e corra-o, seguido de `scripts/fetch_fotos_autarcas.py`.
 
 Depois de umas europeias: acrescente a eleição a `TERMS` em `scripts/build_eurodeputados.py` e corra-o.
 
