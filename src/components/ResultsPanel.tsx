@@ -47,6 +47,13 @@ export default function ResultsPanel(p: Props) {
   const mayor = el.type === "AL" && sel?.level === "concelho" && pres?.year === el.year ? pres.pres[sel.code] : undefined;
   const mayorPhoto = mayor?.[1] ? presPhotos[mayor[1]] : undefined;
   useEffect(() => { loadJSON<Hist>("history.json").then(setHist); }, []);
+  // histórico das freguesias: um ficheiro por concelho, só quando é preciso
+  const fregConc = sel?.level === "freguesia" ? sel.code.slice(0, 4) : null;
+  const [fregHist, setFregHist] = useState<{ conc: string; t: Hist["t"] } | null>(null);
+  useEffect(() => {
+    if (!fregConc || fregHist?.conc === fregConc) return;
+    loadJSON<{ t: Hist["t"] }>(`hist_freg/${fregConc}.json`).then((d) => setFregHist({ conc: fregConc, t: d.t })).catch(() => {});
+  }, [fregConc]);
   useEffect(() => setShowAll(false), [sel, el.id]);
 
   const rec = sel ? p.rec : p.nationalRec;
@@ -88,12 +95,13 @@ export default function ResultsPanel(p: Props) {
   const showHemi = seats && (el.type !== "AL" || el.body !== "AF" || !sel);
 
   // evolução (mesmo tipo e órgão)
-  const histKey = !sel ? "PT" : sel.level === "distrito" || sel.level === "concelho" ? sel.code : null;
+  const histKey = !sel ? "PT" : sel.level === "distrito" || sel.level === "concelho" || sel.level === "freguesia" ? sel.code : null;
+  const histT = sel?.level === "freguesia" ? (fregHist?.conc === fregConc ? fregHist.t : null) : hist?.t;
   const sameKind = p.index.filter((m) => m.type === el.type && (m.body || "") === (el.body || "") && (!m.round || m.round === 1 || el.type !== "PR" || true));
-  const evo = hist && histKey && hist.t[histKey]
+  const evo = hist && histT && histKey && histT[histKey]
     ? sameKind.map((m) => {
         const k = hist.elections.indexOf(m.id);
-        const w = hist.t[histKey][String(k)];
+        const w = histT[histKey][String(k)];
         return { m, w };
       }).filter((x) => x.w)
     : [];
@@ -218,6 +226,9 @@ export default function ResultsPanel(p: Props) {
                 </svg>
                 <span className="muted small">Participação ao longo do tempo</span>
               </div>
+              {sel?.level === "freguesia" && sameKind.length > 0 && evo[0].m.year > sameKind[0].year && (
+                <div className="muted small evo-note">Com estes limites desde {evo[0].m.year} (reorganização das freguesias).</div>
+              )}
             </div>
           )}
 

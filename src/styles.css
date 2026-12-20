@@ -130,6 +130,7 @@ a { color: var(--acc); text-decoration: none; }
 .avatar { flex: none; border-radius: 50%; overflow: hidden; background: #1d2433; display: grid; place-items: center; color: #cfd6e2; font-weight: 700; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
 .credits { margin-top: 8px; }
+.evo-note { margin-top: 6px; }
 .card.mayor { display: flex; gap: 14px; align-items: center; border-left: 3px solid var(--c); }
 .card.mayor .avatar { box-shadow: 0 0 0 3px var(--c) !important; }
 .mayor-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
