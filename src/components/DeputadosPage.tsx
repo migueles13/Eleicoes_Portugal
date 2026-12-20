@@ -4,14 +4,14 @@ import { partyColor } from "../lib/parties";
 
 /** [id parlamento, nome parlamentar, nome completo, círculo, grupo parlamentar, estado] */
 type Dep = [number, string, string, string, string, number];
-type DepFile = { election: string; leg: string; legAntiga: string; inicio: string; circulos: Record<string, string>; deps: Dep[] };
+type DepFile = { election: string; leg: string; legAntiga: string; inicio: string; circulos: Record<string, string>; deps: Dep[]; kind?: "PE" };
 
-const LEG_NAME = (f: DepFile) => (f.leg === "Cons" ? "Assembleia Constituinte" : `${f.leg} Legislatura`);
+const LEG_NAME = (f: DepFile) => (f.kind === "PE" ? f.leg : f.leg === "Cons" ? "Assembleia Constituinte" : `${f.leg} Legislatura`);
 const CIRC_EXTRA: Record<string, string> = { "800000": "Europa", "900000": "Fora da Europa", "600000": "Emigração", "700000": "Outros círculos" };
 const circName = (f: DepFile, c: string) => DISTRICTS[c] || CIRC_EXTRA[c] || f.circulos[c] || c;
 const STATUS: Record<number, string> = { 1: "Mandato suspenso no início (ex.: membro do Governo)", 2: "Renunciou ou desistiu no início" };
 // nomes dos grupos parlamentares mais comuns
-const GP_NAME: Record<string, string> = { PCP: "PCP (CDU)", PEV: "PEV (CDU)", "CDS-PP": "CDS-PP", L: "Livre", CH: "Chega" };
+const GP_NAME: Record<string, string> = { PCP: "PCP (CDU)", PEV: "PEV (CDU)", "CDS-PP": "CDS-PP", L: "Livre", CH: "Chega", "PPD/PSD.CDS-PP": "Força Portugal (PSD/CDS)", AD: "AD (PSD/CDS)" };
 
 let fotosP: Promise<Set<number>> | null = null;
 const loadFotos = () => (fotosP ||= loadJSON<number[]>("deputados/fotos.json").then((a) => new Set(a)).catch(() => new Set<number>()));
@@ -44,6 +44,9 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
       .filter((d) => !nq || norm(d[1] + " " + d[2]).includes(nq))
       .sort((a, b) => (a[4] === b[4] ? a[1].localeCompare(b[1], "pt") : (parties.findIndex((p) => p[0] === a[4]) - parties.findIndex((p) => p[0] === b[4]))));
   }, [inCircle, party, q, parties]);
+  const pe = data?.kind === "PE";
+  const photoUrl = (id: number) => (pe ? `https://www.europarl.europa.eu/mepphoto/${id}.jpg` : fotos.has(id) ? `${import.meta.env.BASE_URL}img/dep/${id}.webp` : null);
+  const profileUrl = (id: number) => (pe ? `https://www.europarl.europa.eu/meps/pt/${id}` : `https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=${id}`);
   const circles = useMemo(() => (data ? Object.keys(data.circulos).sort((a, b) => circName(data, a).localeCompare(circName(data, b), "pt")) : []), [data]);
 
   return (
@@ -51,7 +54,7 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
       <div className="page-inner">
         <div className="glass deps-head">
           <div>
-            <div className="hero-k">Deputados eleitos</div>
+            <div className="hero-k">{pe ? "Eurodeputados eleitos" : "Deputados eleitos"}</div>
             <h1>{circle && data ? circName(data, circle) : "Portugal"}</h1>
             <div className="muted">
               {el.name} · {fmtDate(el.date)}
@@ -71,12 +74,12 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Pesquisar deputado…" />
                 {q && <button className="clear" onClick={() => setQ("")}>×</button>}
               </div>
-              <select value={circle || ""} onChange={(e) => onCircle(e.target.value || null)}>
+              {!pe && <select value={circle || ""} onChange={(e) => onCircle(e.target.value || null)}>
                 <option value="">Todos os círculos ({data.deps.length})</option>
                 {circles.map((c) => (
                   <option key={c} value={c}>{circName(data, c)} ({data.deps.filter((d) => d[3] === c).length})</option>
                 ))}
-              </select>
+              </select>}
               <div className="levels deps-parties">
                 <button className={"chip" + (!party ? " on" : "")} onClick={() => setParty(null)}>Todos <b>{inCircle.length}</b></button>
                 {parties.map(([g, n]) => (
@@ -90,10 +93,10 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
 
             <div className="deps-grid">
               {shown.map((d) => (
-                <a key={d[0]} className="dep-card glass" href={`https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=${d[0]}`} target="_blank" rel="noreferrer" title="Biografia no site do Parlamento" style={{ ["--c" as any]: partyColor(d[4]) }}>
+                <a key={d[0]} className="dep-card glass" href={profileUrl(d[0])} target="_blank" rel="noreferrer" title={pe ? "Perfil no site do Parlamento Europeu" : "Biografia no site do Parlamento"} style={{ ["--c" as any]: partyColor(d[4]) }}>
                   <div className="dep-photo">
-                    {fotos.has(d[0]) ? (
-                      <img src={`${import.meta.env.BASE_URL}img/dep/${d[0]}.webp`} alt="" loading="lazy" />
+                    {photoUrl(d[0]) ? (
+                      <img src={photoUrl(d[0])!} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = "none")} />
                     ) : (
                       <span>{d[1].split(" ").filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join("")}</span>
                     )}
@@ -103,7 +106,7 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
                     {d[2] && d[2] !== d[1] && <div className="dep-full">{d[2]}</div>}
                     <div className="dep-meta">
                       <span className="dep-party">{GP_NAME[d[4]] || d[4] || "—"}</span>
-                      <span className="muted">{circName(data, d[3])}</span>
+                      {!pe && <span className="muted">{circName(data, d[3])}</span>}
                     </div>
                     {STATUS[d[5]] && <div className="dep-status">{STATUS[d[5]]}</div>}
                   </div>
@@ -111,11 +114,19 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
               ))}
             </div>
             {shown.length === 0 && <div className="glass box muted">Nenhum deputado corresponde aos filtros.</div>}
+            {pe ? (
+              <div className="muted small deps-note">
+                Fonte: Parlamento Europeu — dados abertos (data.europarl.europa.eu); fotografias © União Europeia – Fonte: PE.
+                Mostram-se os eurodeputados eleitos por Portugal no início do mandato (não os substitutos que entraram depois),
+                com o partido nacional a que pertenciam nessa altura.
+              </div>
+            ) : (
             <div className="muted small deps-note">
               Fonte: Assembleia da República — dados abertos ("Informação base" de cada legislatura); fotografias do site do Parlamento.
               Mostram-se os deputados eleitos no início da legislatura (não os substitutos que entraram depois). Nas legislaturas
               anteriores a 1983 e em 1991 a lista pode ter alguns nomes em falta, porque os registos dessa época são incompletos.
             </div>
+            )}
           </>
         )}
       </div>

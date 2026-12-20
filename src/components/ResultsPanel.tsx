@@ -123,6 +123,9 @@ export default function ResultsPanel(p: Props) {
                 <div style={{ width: fmtPct(turnout(rec) || 0, 2).replace(",", ".") }} />
               </div>
 
+              {el.type === "PE" && p.onDeputados && !sel && (
+                <button className="btn btn-wide" onClick={() => p.onDeputados!(null)}>Ver os eurodeputados eleitos →</button>
+              )}
               {showHemi && seats && (
                 <div className="card">
                   <div className="card-h">{el.type === "AL" ? (seatParties !== el.parties ? "Mandatos por família política" : "Mandatos") : el.type === "PE" ? "Eurodeputados" : "Deputados eleitos"}</div>
@@ -137,6 +140,7 @@ export default function ResultsPanel(p: Props) {
                       Ver {sel ? `os ${seats.reduce((s, x) => s + x[1], 0)} deputados eleitos` : "deputados eleitos"} →
                     </button>
                   )}
+
                 </div>
               )}
 

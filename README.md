@@ -16,6 +16,7 @@ e outra com o calendário das **próximas eleições**.
 - Nas presidenciais, cada candidato aparece com fotografia (Wikimedia Commons, com créditos no painel).
 - Nas legislativas, o botão **Ver deputados eleitos** abre a lista dos deputados de cada eleição (1975–2025), com
   fotografia, partido e círculo, filtros por partido e círculo e pesquisa por nome. Num distrito, abre já filtrada.
+- Nas europeias, **Ver os eurodeputados eleitos** mostra os eurodeputados eleitos por Portugal (1987–2024), com foto.
 
 ## Correr localmente
 
@@ -43,6 +44,7 @@ Os dados já processados estão em `public/data/` e vão no repositório; a past
 | Calendário das próximas eleições | [CNE — Calendário](https://www.cne.pt/content/calendario) |
 | Mapa-mundo | [world-atlas](https://github.com/topojson/world-atlas) (Natural Earth) |
 | Deputados eleitos e respetivas fotografias | [Assembleia da República — dados abertos](https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx) (`scripts/fetch_parlamento.py`, `build_deputados.py`, `fetch_fotos_deputados.py`) |
+| Eurodeputados eleitos e fotografias | [Parlamento Europeu — dados abertos](https://data.europarl.europa.eu/) (`scripts/build_eurodeputados.py`); fotos © União Europeia – Fonte: PE |
 | Fotos dos candidatos presidenciais e bandeira | [Wikimedia Commons](https://commons.wikimedia.org/) (licenças livres; `scripts/fetch_photos_pr.py`) |
 
 Notas:
@@ -72,5 +74,7 @@ python scripts/fetch_parlamento.py        # descarrega a "Informação base" das
 python scripts/build_deputados.py         # gera public/data/deputados/AR-AAAA.json
 python scripts/fetch_fotos_deputados.py   # miniaturas das fotos (retomável)
 ```
+
+Depois de umas europeias: acrescente a eleição a `TERMS` em `scripts/build_eurodeputados.py` e corra-o.
 
 Requisitos dos scripts: Python 3 com `pandas openpyxl xlrd shapely pyproj pillow` e Node (mapshaper via `npx`).

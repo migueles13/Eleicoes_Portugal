@@ -94,7 +94,7 @@ export default function App() {
           if (h.level) setLevel(h.level);
           setSel(h.sel);
           if (h.sel) setFocus(h.sel.code);
-          setDeps(h.deps && m.type === "AR" ? { circle: h.sel?.level === "distrito" ? h.sel.code : null } : null);
+          setDeps(h.deps && (m.type === "AR" || m.type === "PE") ? { circle: h.sel?.level === "distrito" ? h.sel.code : null } : null);
         } else if (!h.id) {
           const last = [...idx].reverse().find((x) => x.type === "AR");
           if (last) setEid(last.id);
@@ -303,7 +303,7 @@ export default function App() {
   const selName = sel ? nameOf(sel.level, sel.code) : "Portugal";
 
   return (
-    <div className={"app" + (mobile && sheet ? " sheet-open" : "") + (deps && el?.type === "AR" ? " deps-open" : "")}>
+    <div className={"app" + (mobile && sheet ? " sheet-open" : "") + (deps && (el?.type === "AR" || el?.type === "PE") ? " deps-open" : "")}>
       <div className="bg-grad" />
       {isMap && (
         <MapView
@@ -414,7 +414,7 @@ export default function App() {
         </>
       )}
 
-      {isMap && el && deps && el.type === "AR" && (
+      {isMap && el && deps && (el.type === "AR" || el.type === "PE") && (
         <DeputadosPage
           el={el}
           circle={deps.circle}
