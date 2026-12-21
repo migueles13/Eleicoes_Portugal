@@ -47,7 +47,7 @@ nova e atualizar no fim de cada tarefa que mude o estado.
 - `data-raw/` não está no git (ficheiros originais grandes), mas existe nesta pasta.
 - Resultados oficiais SGMAI: `npm run data:download` (lista em `scripts/mai_urls.txt`) e `npm run data`
   (`parse_mai.py` + `build_history.py`). Cada eleição está em `REG` de `parse_mai.py`;
-  `extra={"seats": {...}}` força mandatos nacionais quando o ficheiro não os traz (PE-1999).
+  `extra={"seats": {...}}` força mandatos nacionais quando o ficheiro não os traz (PE-1999, PE-2004).
   Registo: `{n,i,v,b,u,r:[[partido,votos]],m:[[partido,mandatos]],p}`; freguesias em `<id>.freg.json`.
   Níveis: `total` (com estrangeiro), `nacional`, `mundo` (`600000` estrangeiro, `800000` Europa, `900000` Fora da
   Europa), `pais`, `distrito`, `concelho`.

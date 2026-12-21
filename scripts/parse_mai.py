@@ -58,7 +58,7 @@ REG = [
     ("PE-1989", "PE", "1989-06-18", ["PE89.zip"], {}),
     ("PE-1994", "PE", "1994-06-12", ["PE94.zip"], {}),
     ("PE-1999", "PE", "1999-06-13", ["PE99.zip"], {"seats": {"PS": 12, "PPD/PSD": 9, "PCP-PEV": 2, "CDS-PP": 2}}),
-    ("PE-2004", "PE", "2004-06-13", ["PE2004_RPais.xls"], {}),
+    ("PE-2004", "PE", "2004-06-13", ["PE2004_RPais.xls"], {"seats": {"PS": 12, "PPD/PSD.CDS-PP": 9, "PCP-PEV": 2, "B.E.": 1}}),
     ("PE-2009", "PE", "2009-06-07", ["PE2009_Globais.xls"], {}),
     ("PE-2014", "PE", "2014-05-25", ["PE2014_Globais.xls"], {}),
     ("PE-2019", "PE", "2019-05-26", ["PE2019_Globais.xlsx"], {}),
@@ -210,6 +210,13 @@ def parse_sheet(df):
     hdr = [norm(x) for x in df.iloc[h].tolist()]
     raw_hdr = [("" if pd.isna(x) else str(x).strip()) for x in df.iloc[h].tolist()]
     ncol = len(hdr)
+    # cabeçalho repetido a meio da folha (PE2009_Globais): só aí as colunas dos mandatos têm nome
+    for i in range(h + 1, len(df)):
+        row = [norm(x) for x in df.iloc[i].tolist()]
+        if any(c.startswith("codigo") for c in row):
+            for j, c in enumerate(row):
+                if hdr[j] == "" and c.startswith("mandat"):
+                    hdr[j] = c
 
     def first(pred, start=0, end=None):
         for j in range(start, end if end is not None else ncol):
@@ -382,6 +389,9 @@ def parse_fixed_820(zpath):
     return recs
 
 
+# a mesma sigla escrita de duas formas em folhas diferentes do mesmo ficheiro (AR2005_Nacional.xls)
+SAME_PARTY = {"PH": "P.H."}
+
 ESTRANG_PARTY = {"BE": "B.E.", "P.N.R.": "PNR", "PCP - PEV": "PCP-PEV"}
 
 
@@ -486,6 +496,11 @@ def build(eid, tipo, date, files, extra):
         if not os.path.exists(os.path.join(RAW, f)):
             print("  FALTA", f); return None
         recs += load_file(f)
+    for r in recs:
+        for d in ("r", "m", "p"):
+            for old, new in SAME_PARTY.items():
+                if old in r[d]:
+                    r[d][new] = r[d].get(new, 0) + r[d].pop(old)
     levels = {"total": {}, "nacional": {}, "mundo": {}, "pais": {}, "distrito": {}, "concelho": {}, "freguesia": {}}
     for r in recs:
         lvl, key = classify(r["code"])
@@ -500,7 +515,7 @@ def build(eid, tipo, date, files, extra):
     # sem linha de total global mas com o estrangeiro à parte (AR 2002/2005): somar território nacional + estrangeiro
     if not levels["total"] and levels["nacional"] and any("_VOT_RESID_ESTRANG" in f for f in files):
         levels["total"]["total"] = sum_recs(list(levels["nacional"].values()) + list(levels["mundo"].values()), "Resultados Globais")
-    # ficheiros sem mandatos (Europeias 1999): mandatos oficiais nacionais
+    # ficheiros sem mandatos (Europeias 1999 e 2004): mandatos oficiais nacionais
     if extra.get("seats"):
         tgt = levels["nacional"].get("nacional") or levels["total"].get("total")
         if tgt:
