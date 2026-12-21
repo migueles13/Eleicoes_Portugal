@@ -4,7 +4,7 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Onde está o projeto
 - Site publicado e a funcionar: https://migueles13.github.io/Eleicoes_Portugal/
-- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Aliança Portugal em 2014 e Madeira Primeiro em 2022".
+- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Emigração nas Legislativas de 1975 a 1991".
 - Cada push para `main` publica sozinho; os últimos deploys nas Actions passaram todos.
 
 ## O que já existe
@@ -17,6 +17,15 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - Versão para telemóvel (folhas que sobem de baixo).
 
 ## Últimas alterações (sessão de 20–21 de dezembro)
+- Legislativas de 1975 a 1991 com os círculos do estrangeiro: o país mostra 250/263/250/230 deputados. Fonte: Comissão
+  Nacional de Eleições (`data-raw/cne/`, lido por `parse_cne`). 1975 só existe em PDF digitalizado e foi transcrito à mão
+  (`CNE_1975`: Emigração, Macau e Moçambique). Todas as linhas somam os votantes (o leitor recusa as que não somem) e os
+  mandatos por partido são iguais aos totais da CNE.
+  - Gralhas da CNE corrigidas (`CNE_VOTES_FIX`, `CNE_SEATS_FIX`): UDP na Europa em 1979 (1391, não 2391), PRD fora da
+    Europa em 1985 (1131, não 1113) e um mandato a mais do PS fora da Europa em 1983.
+  - Em 1976 a CNE junta brancos e nulos: os da emigração (1574) contam como nulos.
+  - O total do site (SGMAI + emigração da CNE) difere um pouco do total nacional do mapa da CNE, porque os votos do
+    território nacional continuam a ser os da SGMAI.
 - Nomes da coligação PSD/CDS: "Aliança Portugal" nas Europeias de 2014 (`AP.`) e "Madeira Primeiro" na Madeira nas
   Legislativas de 2022 (`MP.`), confirmados nas páginas de contas do Tribunal Constitucional.
 - Legislativas de 2015: a coligação PSD/CDS aparece como "Portugal à Frente" (sigla `PAF.PPD/PSD.CDS-PP`; "PàF" na linha
@@ -41,15 +50,13 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - `0f97e3d` `CLAUDE.md` criado.
 
 ## Lacunas conhecidas (por ordem de impacto; nenhuma foi pedida ainda: o utilizador decide)
-1. **Legislativas de 1975 a 1991 sem os círculos do estrangeiro.** O país mostra 226/246/247/259 deputados em vez
-   de 230/250/263. Não há ficheiro em `data-raw/mai/`, mas a
-   CNE tem fonte oficial (ainda por descarregar e analisar), nas páginas `www.cne.pt/content/eleicoes-para-assembleia-da-republica-<ano>`:
-   folhas de cálculo em `/sites/default/files/dl/eleicoes/<ano>_ar/docs_geral/<ano>_ar_quadro_resultados.zip` (1976–1991) e
-   mapas oficiais do Diário da República em `/sites/default/files/dl/resultados_ar_<ano>.pdf` (1975: `resultados_ac_1975.pdf`).
+1. **Lista de deputados de 1975 a 1991 incompleta em alguns anos** (dados do Parlamento): 249 em 1975, 261 em 1976, 244 em
+   1979, 247 em 1980 e 229 em 1991, em vez de 250/263/250/250/230. Em 1975, a deputada do PS que aparece em
+   "Outros círculos" deve ser a de Moçambique. O mapa oficial da CNE (`resultados_ar_<ano>.pdf`) traz a relação dos eleitos.
 2. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
    (o separador Regionais foi retirado).
 
 ## Como verificar rapidamente que nada se estragou
 - `npx tsc -p .` e `npm run build` sem erros.
-- No browser: `#/AR-2025/distrito`, `#/AR-1995/distrito` e `#/AR-2002/distrito` (hemiciclo com 230), `#/AL-2025-CM/concelho`,
+- No browser: `#/AR-2025/distrito`, `#/AR-1975/distrito` (hemiciclo com 250), `#/AR-1995/distrito` e `#/AR-2002/distrito` (230), `#/AL-2025-CM/concelho`,
   `#/PE-2024/distrito`, `#/PE-2009/distrito` (22 eurodeputados), `#/AR-2025/mundo`. Abrir "Ver deputados eleitos" e voltar ao mapa: a consola fica sem erros.

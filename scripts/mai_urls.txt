@@ -94,3 +94,11 @@
 /pt/AdministracaoEleitoral/Resultadoseleitorais/Documents/AL2025/resultados_eleicoes_AUT25_AM.xlsx
 /pt/AdministracaoEleitoral/Resultadoseleitorais/Documents/AL2025/resultados_eleicoes_AUT25_CM.xlsx
 /pt/AdministracaoEleitoral/Resultadoseleitorais/Documents/PR-2026/PR_2026_Globais.xlsx
+https://www.cne.pt/sites/default/files/dl/eleicoes/1976_ar/docs_geral/1976_ar_quadro_resultados.zip
+https://www.cne.pt/sites/default/files/dl/eleicoes/1979_ar/docs_geral/1979_ar_quadro_resultados.zip
+https://www.cne.pt/sites/default/files/dl/eleicoes/1980_ar/docs_geral/1980_ar_quadro_resultados.zip
+https://www.cne.pt/sites/default/files/dl/eleicoes/1983_ar/docs_geral/1983_ar_quadro_resultados.zip
+https://www.cne.pt/sites/default/files/dl/eleicoes/1985_ar/docs_geral/1985_ar_quadro_resultados.zip
+https://www.cne.pt/sites/default/files/dl/eleicoes/1987_ar/docs_geral/1987_ar_quadro_resultados.zip
+https://www.cne.pt/sites/default/files/dl/eleicoes/1991_ar/docs_geral/1991_ar_quadro_resultados.zip
+https://www.cne.pt/sites/default/files/dl/resultados_ac_1975.pdf

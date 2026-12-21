@@ -23,14 +23,16 @@ OUT = os.path.join(ROOT, "public", "data", "elections")
 PROVISORIO = "Votos do escrutínio provisório: podem diferir ligeiramente dos definitivos."
 
 REG = [
-    ("AR-1975", "AR", "1975-04-25", ["AC1975.xls"], {"name": "Assembleia Constituinte 1975"}),
-    ("AR-1976", "AR", "1976-04-25", ["AR1976.xls"], {}),
-    ("AR-1979", "AR", "1979-12-02", ["AR1979.xls"], {}),
-    ("AR-1980", "AR", "1980-10-05", ["AR1980.xls"], {}),
-    ("AR-1983", "AR", "1983-04-25", ["AR1983.xls"], {}),
-    ("AR-1985", "AR", "1985-10-06", ["AR1985.xls"], {}),
-    ("AR-1987", "AR", "1987-07-19", ["AR1987.xls"], {}),
-    ("AR-1991", "AR", "1991-10-06", ["AR1991.xls"], {}),
+    ("AR-1975", "AR", "1975-04-25", ["AC1975.xls"], {
+        "name": "Assembleia Constituinte 1975", "extra_recs": "CNE_1975",
+        "note": "O total do país inclui os círculos da Emigração, de Macau e de Moçambique."}),
+    ("AR-1976", "AR", "1976-04-25", ["AR1976.xls", "1976_ar_quadro_resultados.zip"], {}),
+    ("AR-1979", "AR", "1979-12-02", ["AR1979.xls", "1979_ar_quadro_resultados.zip"], {}),
+    ("AR-1980", "AR", "1980-10-05", ["AR1980.xls", "1980_ar_quadro_resultados.zip"], {}),
+    ("AR-1983", "AR", "1983-04-25", ["AR1983.xls", "1983_ar_quadro_resultados.zip"], {}),
+    ("AR-1985", "AR", "1985-10-06", ["AR1985.xls", "1985_ar_quadro_resultados.zip"], {}),
+    ("AR-1987", "AR", "1987-07-19", ["AR1987.xls", "1987_ar_quadro_resultados.zip"], {}),
+    ("AR-1991", "AR", "1991-10-06", ["AR1991.xls", "1991_ar_quadro_resultados.zip"], {}),
     ("AR-1995", "AR", "1995-10-01", ["AR1995.xls", "AR1995_VOT_RESID_ESTRANG.xls"], {}),
     ("AR-1999", "AR", "1999-10-10", ["AR1999.xls", "AR1999_VOT_RESID_ESTRANG.xls"], {}),
     ("AR-2002", "AR", "2002-03-17", ["AR2002.xls", "AR2002_VOT_RESID_ESTRANG.xls"], {}),
@@ -182,6 +184,8 @@ def classify(code):
         return ("nacional", "nacional")
     if code in ("600000",):
         return ("mundo", "600000")  # Estrangeiro
+    if code in ("700000", "710000"):
+        return ("mundo", code)      # Macau / Moçambique (só em 1975)
     if code in ("800000", "900000"):
         return ("mundo", code)      # Europa / Fora da Europa
     if code[0] in "89":
@@ -462,7 +466,72 @@ def parse_estrang(path):
     return recs
 
 
+# ---------------------------------------------------------------------------
+# Emigração 1975-1991: a SGMAI não a publica; vem da Comissão Nacional de Eleições (data-raw/cne/)
+# ---------------------------------------------------------------------------
+CNE_PARTY = {"PSD": "PPD/PSD", "PCP/PEV": "PCP-PEV", "PC(R)": "PCR", "PCP (M-L)": "PCPML", "UDP/PSR": "UDPSR",
+             "POUS/PST": "POUS", "UDA/PDA": "PDA", "PDC-MIRN/PDP-FN": "PDC"}
+# Gralhas dos quadros da CNE, corrigidas porque só assim a linha soma os votantes, a coluna soma o total nacional
+# e a percentagem impressa bate certo: (ano, círculo, partido) -> votos
+CNE_VOTES_FIX = {("1979", "800000", "UDP"): (2391, 1391), ("1985", "900000", "PRD"): (1113, 1131)}
+# 1983, Fora da Europa: o quadro dá também 1 mandato ao PS; a relação de eleitos do Diário da República não
+CNE_SEATS_FIX = {("1983", "900000", "PS")}
+
+# 1975 só existe em PDF digitalizado (resultados_ac_1975.pdf); transcrito à mão, cada linha soma os votantes
+CNE_1975 = [
+    {"code": "600000", "n": "Emigração", "i": 21910, "v": 18385, "b": 273, "u": 0, "p": {}, "m": {"PPD": 1},
+     "r": {"PS": 6327, "PPD": 8385, "CDS": 846, "MDP": 2025, "FEC": 485, "PPM": 44}},
+    {"code": "700000", "n": "Macau", "i": 3437, "v": 2876, "b": 224, "u": 0, "p": {}, "m": {"ADIM": 1},
+     "r": {"ADIM": 1622, "CDM": 1030}},
+    {"code": "710000", "n": "Moçambique", "i": 17739, "v": 6080, "b": 3584, "u": 0, "p": {}, "m": {"PS": 1},
+     "r": {"PS": 2496}},
+]
+
+
+def parse_cne(fname):
+    """Quadro de resultados da CNE (AR 1976-1991): linha 3 com os partidos, linha 4 com Número/Percentagem/Md,
+    e uma linha por círculo. Só interessam a Europa e Fora da Europa."""
+    year = fname[:4]
+    z = zipfile.ZipFile(os.path.join(RAW, "..", "cne", fname))
+    name = next(n for n in z.namelist() if n.lower().endswith(".xlsx"))
+    vals = pd.read_excel(io.BytesIO(z.read(name)), header=None, dtype=object).values
+    heads = [(j, str(x).strip()) for j, x in enumerate(vals[3]) if not pd.isna(x)]
+    recs = []
+    for row in vals[5:]:
+        circ = norm(row[2])
+        if circ not in ("europa", "fora da europa"):
+            continue
+        code = "800000" if circ == "europa" else "900000"
+        rec = {"code": code, "n": "Europa" if circ == "europa" else "Fora da Europa",
+               "i": None, "v": None, "b": None, "u": None, "r": {}, "m": {}, "p": {}}
+        for k, (j, h) in enumerate(heads):
+            nh, v = norm(h), ival(row[j])
+            if nh.startswith("circulos") or nh.startswith("numero total"):
+                continue
+            field = {"inscritos": "i", "votantes": "v", "votos brancos": "b", "votos nulos": "u", "brancos e nulos": "u"}.get(nh)
+            if field:
+                rec[field] = v
+                continue
+            if v is None:
+                continue
+            party = CNE_PARTY.get(h, h)
+            wrong, right = CNE_VOTES_FIX.get((year, code, party), (None, None))
+            rec["r"][party] = right if v == wrong else v
+            end = heads[k + 1][0] if k + 1 < len(heads) else len(row)
+            md = next((c for c in range(j + 1, end) if norm(vals[4][c]) == "md"), None)
+            m = ival(row[md]) if md is not None else None
+            if m and (year, code, party) not in CNE_SEATS_FIX:
+                rec["m"][party] = m
+        soma = sum(rec["r"].values()) + (rec["b"] or 0) + (rec["u"] or 0)
+        if soma != rec["v"] or sum(rec["m"].values()) != 2:
+            raise ValueError(f"{fname} {code}: soma {soma} != votantes {rec['v']} ou mandatos {rec['m']}")
+        recs.append(rec)
+    return recs
+
+
 def load_file(fname):
+    if fname.endswith("_ar_quadro_resultados.zip"):
+        return parse_cne(fname)
     path = os.path.join(RAW, fname)
     if "_VOT_RESID_ESTRANG" in fname:
         return parse_estrang_1995(path) if "1995" in fname else parse_estrang(path)
@@ -526,9 +595,12 @@ def sum_recs(recs, name):
 def build(eid, tipo, date, files, extra):
     recs = []
     for f in files:
-        if not os.path.exists(os.path.join(RAW, f)):
+        folder = os.path.join(RAW, "..", "cne") if f.endswith("_ar_quadro_resultados.zip") else RAW
+        if not os.path.exists(os.path.join(folder, f)):
             print("  FALTA", f); return None
         recs += load_file(f)
+    if extra.get("extra_recs"):
+        recs += [dict(r) for r in globals()[extra["extra_recs"]]]
     # troca de siglas mantendo a ordem das colunas: é ela que desempata partidos com os mesmos votos
     rename = {**SAME_PARTY, **extra.get("rename", {})}
     for r in recs:
@@ -550,8 +622,8 @@ def build(eid, tipo, date, files, extra):
     # Nacional em falta -> somar distritos
     if not levels["nacional"] and levels["distrito"]:
         levels["nacional"]["nacional"] = sum_recs(levels["distrito"].values(), "Território Nacional")
-    # sem linha de total global mas com o estrangeiro à parte (AR 1995 a 2005): somar território nacional + estrangeiro
-    if not levels["total"] and levels["nacional"] and any("_VOT_RESID_ESTRANG" in f for f in files):
+    # sem linha de total global mas com o estrangeiro à parte (AR 1975 a 2005): somar território nacional + estrangeiro
+    if tipo == "AR" and not levels["total"] and levels["nacional"] and levels["mundo"]:
         levels["total"]["total"] = sum_recs(list(levels["nacional"].values()) + list(levels["mundo"].values()), "Resultados Globais")
     # ficheiros sem mandatos (Europeias 1999 e 2004): mandatos oficiais nacionais
     if extra.get("seats"):

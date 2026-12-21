@@ -233,7 +233,7 @@ export default function ResultsPanel(p: Props) {
           )}
 
           <div className="source muted small">
-            Fonte: SGMAI — Administração Eleitoral (resultados oficiais). Geometrias: DGT — CAOP.
+            Fonte: SGMAI — Administração Eleitoral (resultados oficiais).{el.type === "AR" && el.year <= 1991 && " Emigração: Comissão Nacional de Eleições (mapa oficial)."} Geometrias: DGT — CAOP.
             {prPhotos && (
               <details className="credits">
                 <summary>Fotos: Wikimedia Commons (créditos)</summary>

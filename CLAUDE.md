@@ -51,11 +51,12 @@ nova e atualizar no fim de cada tarefa que mude o estado.
   `extra={"rename": {...}}` troca siglas numa eleição (Força Portugal em PE-2004, Portugal à Frente em AR-2015).
   Registo: `{n,i,v,b,u,r:[[partido,votos]],m:[[partido,mandatos]],p}`; freguesias em `<id>.freg.json`.
   Níveis: `total` (com estrangeiro), `nacional`, `mundo` (`600000` estrangeiro, `800000` Europa, `900000` Fora da
-  Europa), `pais`, `distrito`, `concelho`.
+  Europa; em 1975 `700000` Macau e `710000` Moçambique), `pais`, `distrito`, `concelho`.
 - `parse_sheet` lê dois formatos: com colunas `Sigla N`/`Votos N`/`Mand N` (ou siglas sem cabeçalho antes de
   `votos`) e "largo" (um partido por coluna, mandatos em `mandatos…` ou `mand` logo a seguir).
   Formatos especiais: PE 1987–1994 em `.txt` (`parse_pe_txt`), PE 1999 em largura fixa (`parse_fixed_820`),
-  estrangeiro AR 1999/2002/2005 (`parse_estrang`, folha TOTAL) e 1995 (`parse_estrang_1995`); códigos de freguesia com letras (ex.: `0302FA`) são válidos.
+  estrangeiro AR 1999/2002/2005 (`parse_estrang`, folha TOTAL) e 1995 (`parse_estrang_1995`),
+  estrangeiro AR 1975–1991 da CNE (`parse_cne`, `CNE_1975`; ficheiros em `data-raw/cne/`); códigos de freguesia com letras (ex.: `0302FA`) são válidos.
 - Geometria: `npm run geo` (CAOP 2012/2024/2025 da DGT; CAOP 2025 do GeoPackage, via `gpkg2geojson.py`).
 - Deputados AR: `fetch_parlamento.py`, `build_deputados.py`, `fetch_fotos_deputados.py` → `public/data/deputados/AR-*.json`.
 - Eurodeputados: `build_eurodeputados.py`. Presidentes de câmara: `build_presidentes_camara.py` + `fetch_fotos_autarcas.py`.
