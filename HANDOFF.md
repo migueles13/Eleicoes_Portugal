@@ -4,7 +4,7 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Onde está o projeto
 - Site publicado e a funcionar: https://migueles13.github.io/Eleicoes_Portugal/
-- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Portugal à Frente em 2015 e aviso de escrutínio provisório".
+- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Aliança Portugal em 2014 e Madeira Primeiro em 2022".
 - Cada push para `main` publica sozinho; os últimos deploys nas Actions passaram todos.
 
 ## O que já existe
@@ -17,6 +17,8 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - Versão para telemóvel (folhas que sobem de baixo).
 
 ## Últimas alterações (sessão de 20–21 de dezembro)
+- Nomes da coligação PSD/CDS: "Aliança Portugal" nas Europeias de 2014 (`AP.`) e "Madeira Primeiro" na Madeira nas
+  Legislativas de 2022 (`MP.`), confirmados nas páginas de contas do Tribunal Constitucional.
 - Legislativas de 2015: a coligação PSD/CDS aparece como "Portugal à Frente" (sigla `PAF.PPD/PSD.CDS-PP`; "PàF" na linha
   do tempo).
 - Europeias de 2004 e 2009: o painel avisa que os votos são do escrutínio provisório (`note` no `REG`), como dizem os
@@ -40,11 +42,11 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Lacunas conhecidas (por ordem de impacto; nenhuma foi pedida ainda: o utilizador decide)
 1. **Legislativas de 1975 a 1991 sem os círculos do estrangeiro.** O país mostra 226/246/247/259 deputados em vez
-   de 230/250/263. Não há ficheiro em `data-raw/mai/`: é preciso encontrar outra fonte.
-2. **Mais dois casos do nome da coligação PSD/CDS**, que ainda aparecem como "AD (PSD/CDS)": Europeias de 2014
-   ("Aliança Portugal", todo o país) e Legislativas de 2022 (só na Madeira, "Madeira Primeiro"). Confirmar os nomes e
-   usar `rename`, como em 2004 e 2015.
-3. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
+   de 230/250/263. Não há ficheiro em `data-raw/mai/`, mas a
+   CNE tem fonte oficial (ainda por descarregar e analisar), nas páginas `www.cne.pt/content/eleicoes-para-assembleia-da-republica-<ano>`:
+   folhas de cálculo em `/sites/default/files/dl/eleicoes/<ano>_ar/docs_geral/<ano>_ar_quadro_resultados.zip` (1976–1991) e
+   mapas oficiais do Diário da República em `/sites/default/files/dl/resultados_ar_<ano>.pdf` (1975: `resultados_ac_1975.pdf`).
+2. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
    (o separador Regionais foi retirado).
 
 ## Como verificar rapidamente que nada se estragou

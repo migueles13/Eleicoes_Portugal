@@ -39,7 +39,9 @@ REG = [
     ("AR-2011", "AR", "2011-06-05", ["AR_2011_Globais.xls"], {}),
     ("AR-2015", "AR", "2015-10-04", ["AR_2015_Globais.xls"], {"rename": {"PPD/PSD.CDS-PP": "PAF.PPD/PSD.CDS-PP"}}),
     ("AR-2019", "AR", "2019-10-06", ["AR_2019_Globais.xlsx"], {}),
-    ("AR-2022", "AR", "2022-01-30", ["AR_2022_Globais_REPEU.xlsx"], {"note": "Inclui a repetição do círculo da Europa (março de 2022)."}),
+    ("AR-2022", "AR", "2022-01-30", ["AR_2022_Globais_REPEU.xlsx"], {
+        "rename": {"PPD/PSD.CDS-PP": "MP.PPD/PSD.CDS-PP"},  # só concorreu na Madeira
+        "note": "Inclui a repetição do círculo da Europa (março de 2022)."}),
     ("AR-2024", "AR", "2024-03-10", ["AR_2024_Globais.xlsx"], {}),
     ("AR-2025", "AR", "2025-05-18", ["AR_2025_Globais.xlsx"], {}),
 
@@ -67,7 +69,7 @@ REG = [
         "note": PROVISORIO,
         "seats": {"PS": 12, "FP.PPD/PSD.CDS-PP": 9, "PCP-PEV": 2, "B.E.": 1}}),
     ("PE-2009", "PE", "2009-06-07", ["PE2009_Globais.xls"], {"note": PROVISORIO}),
-    ("PE-2014", "PE", "2014-05-25", ["PE2014_Globais.xls"], {}),
+    ("PE-2014", "PE", "2014-05-25", ["PE2014_Globais.xls"], {"rename": {"PPD/PSD.CDS-PP": "AP.PPD/PSD.CDS-PP"}}),
     ("PE-2019", "PE", "2019-05-26", ["PE2019_Globais.xlsx"], {}),
     ("PE-2024", "PE", "2024-06-09", ["PE2024_Globais.xlsx"], {}),
 
