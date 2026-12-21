@@ -1427,6 +1427,7 @@
   "date": "2004-06-13",
   "year": 2004,
   "name": "Europeias 2004",
+  "note": "Votos do escrutínio provisório: podem diferir ligeiramente dos definitivos.",
   "hasFreg": true,
   "counts": {
    "distrito": 20,
@@ -1627,6 +1628,7 @@
   "date": "2009-06-07",
   "year": 2009,
   "name": "Europeias 2009",
+  "note": "Votos do escrutínio provisório: podem diferir ligeiramente dos definitivos.",
   "hasFreg": true,
   "counts": {
    "distrito": 20,
@@ -2038,7 +2040,7 @@
   },
   "top": [
    [
-    "PPD/PSD.CDS-PP",
+    "PAF.PPD/PSD.CDS-PP",
     1981459
    ],
    [

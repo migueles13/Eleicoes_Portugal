@@ -19,6 +19,9 @@ OUT = os.path.join(ROOT, "public", "data", "elections")
 # tipos: AR legislativas, PR presidenciais, PE europeias, AL autárquicas,
 #        ALRAM regionais Madeira, ALRAA regionais Açores
 # ---------------------------------------------------------------------------
+# os ficheiros da SGMAI destas eleições dizem "Escrutínio provisório"
+PROVISORIO = "Votos do escrutínio provisório: podem diferir ligeiramente dos definitivos."
+
 REG = [
     ("AR-1975", "AR", "1975-04-25", ["AC1975.xls"], {"name": "Assembleia Constituinte 1975"}),
     ("AR-1976", "AR", "1976-04-25", ["AR1976.xls"], {}),
@@ -34,7 +37,7 @@ REG = [
     ("AR-2005", "AR", "2005-02-20", ["AR2005_Nacional.xls", "AR2005_VOT_RESID_ESTRANG.xls"], {}),
     ("AR-2009", "AR", "2009-09-27", ["AR2009_Globais.xls"], {}),
     ("AR-2011", "AR", "2011-06-05", ["AR_2011_Globais.xls"], {}),
-    ("AR-2015", "AR", "2015-10-04", ["AR_2015_Globais.xls"], {}),
+    ("AR-2015", "AR", "2015-10-04", ["AR_2015_Globais.xls"], {"rename": {"PPD/PSD.CDS-PP": "PAF.PPD/PSD.CDS-PP"}}),
     ("AR-2019", "AR", "2019-10-06", ["AR_2019_Globais.xlsx"], {}),
     ("AR-2022", "AR", "2022-01-30", ["AR_2022_Globais_REPEU.xlsx"], {"note": "Inclui a repetição do círculo da Europa (março de 2022)."}),
     ("AR-2024", "AR", "2024-03-10", ["AR_2024_Globais.xlsx"], {}),
@@ -61,8 +64,9 @@ REG = [
     ("PE-2004", "PE", "2004-06-13", ["PE2004_RPais.xls"], {
         # a coligação PSD/CDS chamou-se Força Portugal: sigla própria para não aparecer como "AD"
         "rename": {"PPD/PSD.CDS-PP": "FP.PPD/PSD.CDS-PP"},
+        "note": PROVISORIO,
         "seats": {"PS": 12, "FP.PPD/PSD.CDS-PP": 9, "PCP-PEV": 2, "B.E.": 1}}),
-    ("PE-2009", "PE", "2009-06-07", ["PE2009_Globais.xls"], {}),
+    ("PE-2009", "PE", "2009-06-07", ["PE2009_Globais.xls"], {"note": PROVISORIO}),
     ("PE-2014", "PE", "2014-05-25", ["PE2014_Globais.xls"], {}),
     ("PE-2019", "PE", "2019-05-26", ["PE2019_Globais.xlsx"], {}),
     ("PE-2024", "PE", "2024-06-09", ["PE2024_Globais.xlsx"], {}),

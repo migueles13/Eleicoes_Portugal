@@ -12,6 +12,8 @@ const BODIES = [
 ];
 
 function shortLead(l: string) {
+  if (l.startsWith("PAF.")) return "PàF";
+  if (l.startsWith("FP.")) return "FP";
   const f = family(l);
   if (f === "PSD") return /CDS|^AD$/.test(l) ? "AD" : "PSD";
   if (FAMILY_NAMES[f] && f !== "OTHER" && f !== "IND" && f.length <= 6) return f === "CDU" && /APU|FEPU/.test(l) ? l : f;

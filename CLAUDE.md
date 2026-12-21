@@ -48,7 +48,7 @@ nova e atualizar no fim de cada tarefa que mude o estado.
 - Resultados oficiais SGMAI: `npm run data:download` (lista em `scripts/mai_urls.txt`) e `npm run data`
   (`parse_mai.py` + `build_history.py`). Cada eleição está em `REG` de `parse_mai.py`;
   `extra={"seats": {...}}` força mandatos nacionais quando o ficheiro não os traz (PE-1999, PE-2004);
-  `extra={"rename": {...}}` troca siglas numa eleição (ex.: Força Portugal em PE-2004).
+  `extra={"rename": {...}}` troca siglas numa eleição (Força Portugal em PE-2004, Portugal à Frente em AR-2015).
   Registo: `{n,i,v,b,u,r:[[partido,votos]],m:[[partido,mandatos]],p}`; freguesias em `<id>.freg.json`.
   Níveis: `total` (com estrangeiro), `nacional`, `mundo` (`600000` estrangeiro, `800000` Europa, `900000` Fora da
   Europa), `pais`, `distrito`, `concelho`.

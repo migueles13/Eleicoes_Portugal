@@ -4,7 +4,7 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Onde está o projeto
 - Site publicado e a funcionar: https://migueles13.github.io/Eleicoes_Portugal/
-- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Emigração nas Legislativas de 1995 e 1999".
+- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Portugal à Frente em 2015 e aviso de escrutínio provisório".
 - Cada push para `main` publica sozinho; os últimos deploys nas Actions passaram todos.
 
 ## O que já existe
@@ -17,6 +17,10 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - Versão para telemóvel (folhas que sobem de baixo).
 
 ## Últimas alterações (sessão de 20–21 de dezembro)
+- Legislativas de 2015: a coligação PSD/CDS aparece como "Portugal à Frente" (sigla `PAF.PPD/PSD.CDS-PP`; "PàF" na linha
+  do tempo).
+- Europeias de 2004 e 2009: o painel avisa que os votos são do escrutínio provisório (`note` no `REG`), como dizem os
+  ficheiros da SGMAI.
 - Legislativas de 1995 e 1999 com os círculos da Europa e de Fora da Europa: o país mostra 230 deputados e o total com
   estrangeiro. 1995 tem leitor próprio (`parse_estrang_1995`); 1999 usa o `parse_estrang`. Em cada círculo, votos +
   brancos + nulos = votantes.
@@ -37,11 +41,10 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 ## Lacunas conhecidas (por ordem de impacto; nenhuma foi pedida ainda: o utilizador decide)
 1. **Legislativas de 1975 a 1991 sem os círculos do estrangeiro.** O país mostra 226/246/247/259 deputados em vez
    de 230/250/263. Não há ficheiro em `data-raw/mai/`: é preciso encontrar outra fonte.
-2. **Nome da coligação PSD/CDS nas Legislativas de 2015.** Aparece como "AD", mas chamava-se "Portugal à Frente".
-   Resolve-se com `rename`, como em 2004 (atenção ao agrupamento com as listas dos Açores/Madeira em `partyGroup`).
-3. **Europeias de 2004 e 2009 com escrutínio provisório.** Os ficheiros da SGMAI dizem "Escrutínio provisório": os
-   votos podem diferir ligeiramente dos definitivos. O site ainda não o indica.
-4. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
+2. **Mais dois casos do nome da coligação PSD/CDS**, que ainda aparecem como "AD (PSD/CDS)": Europeias de 2014
+   ("Aliança Portugal", todo o país) e Legislativas de 2022 (só na Madeira, "Madeira Primeiro"). Confirmar os nomes e
+   usar `rename`, como em 2004 e 2015.
+3. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
    (o separador Regionais foi retirado).
 
 ## Como verificar rapidamente que nada se estragou
