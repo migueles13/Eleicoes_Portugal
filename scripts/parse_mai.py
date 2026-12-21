@@ -28,8 +28,8 @@ REG = [
     ("AR-1985", "AR", "1985-10-06", ["AR1985.xls"], {}),
     ("AR-1987", "AR", "1987-07-19", ["AR1987.xls"], {}),
     ("AR-1991", "AR", "1991-10-06", ["AR1991.xls"], {}),
-    ("AR-1995", "AR", "1995-10-01", ["AR1995.xls"], {}),
-    ("AR-1999", "AR", "1999-10-10", ["AR1999.xls"], {}),
+    ("AR-1995", "AR", "1995-10-01", ["AR1995.xls", "AR1995_VOT_RESID_ESTRANG.xls"], {}),
+    ("AR-1999", "AR", "1999-10-10", ["AR1999.xls", "AR1999_VOT_RESID_ESTRANG.xls"], {}),
     ("AR-2002", "AR", "2002-03-17", ["AR2002.xls", "AR2002_VOT_RESID_ESTRANG.xls"], {}),
     ("AR-2005", "AR", "2005-02-20", ["AR2005_Nacional.xls", "AR2005_VOT_RESID_ESTRANG.xls"], {}),
     ("AR-2009", "AR", "2009-09-27", ["AR2009_Globais.xls"], {}),
@@ -58,7 +58,10 @@ REG = [
     ("PE-1989", "PE", "1989-06-18", ["PE89.zip"], {}),
     ("PE-1994", "PE", "1994-06-12", ["PE94.zip"], {}),
     ("PE-1999", "PE", "1999-06-13", ["PE99.zip"], {"seats": {"PS": 12, "PPD/PSD": 9, "PCP-PEV": 2, "CDS-PP": 2}}),
-    ("PE-2004", "PE", "2004-06-13", ["PE2004_RPais.xls"], {"seats": {"PS": 12, "PPD/PSD.CDS-PP": 9, "PCP-PEV": 2, "B.E.": 1}}),
+    ("PE-2004", "PE", "2004-06-13", ["PE2004_RPais.xls"], {
+        # a coligação PSD/CDS chamou-se Força Portugal: sigla própria para não aparecer como "AD"
+        "rename": {"PPD/PSD.CDS-PP": "FP.PPD/PSD.CDS-PP"},
+        "seats": {"PS": 12, "FP.PPD/PSD.CDS-PP": 9, "PCP-PEV": 2, "B.E.": 1}}),
     ("PE-2009", "PE", "2009-06-07", ["PE2009_Globais.xls"], {}),
     ("PE-2014", "PE", "2014-05-25", ["PE2014_Globais.xls"], {}),
     ("PE-2019", "PE", "2019-05-26", ["PE2019_Globais.xlsx"], {}),
@@ -392,11 +395,35 @@ def parse_fixed_820(zpath):
 # a mesma sigla escrita de duas formas em folhas diferentes do mesmo ficheiro (AR2005_Nacional.xls)
 SAME_PARTY = {"PH": "P.H."}
 
-ESTRANG_PARTY = {"BE": "B.E.", "P.N.R.": "PNR", "PCP - PEV": "PCP-PEV"}
+ESTRANG_PARTY = {"BE": "B.E.", "P.N.R.": "PNR", "PCP - PEV": "PCP-PEV", "PCP/PEV": "PCP-PEV"}
+
+
+def parse_estrang_1995(path):
+    """Residentes no estrangeiro em 1995: folha sem cabeçalho, uma linha por território. Colunas: círculo
+    (1 Europa, 2 Fora da Europa), continente, país, consulado, nome, inscritos, votantes, %, brancos, %, nulos, %
+    e depois grupos de (sigla, votos, %, mandatos). Só interessam as linhas dos dois círculos."""
+    recs = []
+    for row in pd.read_excel(path, 0, header=None, dtype=object).values:
+        circ, rest = str(row[0]).strip(), [str(x).strip() for x in row[1:4]]
+        if circ not in ("1", "2") or rest != ["0", "00", "00"]:
+            continue
+        rec = {"code": "800000" if circ == "1" else "900000", "n": "Europa" if circ == "1" else "Fora da Europa",
+               "i": ival(row[5]), "v": ival(row[6]), "b": ival(row[8]), "u": ival(row[10]), "r": {}, "m": {}, "p": {}}
+        for j in range(12, len(row) - 1, 4):
+            v = ival(row[j + 1])
+            if pd.isna(row[j]) or not str(row[j]).strip() or v is None:
+                continue
+            party = ESTRANG_PARTY.get(str(row[j]).strip(), str(row[j]).strip())
+            rec["r"][party] = v
+            m = ival(row[j + 3]) if j + 3 < len(row) else None
+            if m:
+                rec["m"][party] = m
+        recs.append(rec)
+    return recs
 
 
 def parse_estrang(path):
-    """Votos dos residentes no estrangeiro (AR 2002/2005): folha TOTAL com um bloco por círculo
+    """Votos dos residentes no estrangeiro (AR 1999/2002/2005): folha TOTAL com um bloco por círculo
     ("Círculo da Europa" / "Círculo de Fora da Europa"): cabeçalho, linha "Total" e linha "Mandatos"."""
     df = pd.read_excel(path, "TOTAL", header=None, dtype=object)
     vals = df.values
@@ -432,7 +459,7 @@ def parse_estrang(path):
 def load_file(fname):
     path = os.path.join(RAW, fname)
     if "_VOT_RESID_ESTRANG" in fname:
-        return parse_estrang(path)
+        return parse_estrang_1995(path) if "1995" in fname else parse_estrang(path)
     if fname.endswith(".zip"):
         names = zipfile.ZipFile(path).namelist()
         if not any(n.lower().endswith(".txt") for n in names):
@@ -496,11 +523,16 @@ def build(eid, tipo, date, files, extra):
         if not os.path.exists(os.path.join(RAW, f)):
             print("  FALTA", f); return None
         recs += load_file(f)
+    # troca de siglas mantendo a ordem das colunas: é ela que desempata partidos com os mesmos votos
+    rename = {**SAME_PARTY, **extra.get("rename", {})}
     for r in recs:
         for d in ("r", "m", "p"):
-            for old, new in SAME_PARTY.items():
-                if old in r[d]:
-                    r[d][new] = r[d].get(new, 0) + r[d].pop(old)
+            if any(p in rename for p in r[d]):
+                out = {}
+                for p, v in r[d].items():
+                    p = rename.get(p, p)
+                    out[p] = out.get(p, 0) + v
+                r[d] = out
     levels = {"total": {}, "nacional": {}, "mundo": {}, "pais": {}, "distrito": {}, "concelho": {}, "freguesia": {}}
     for r in recs:
         lvl, key = classify(r["code"])
@@ -512,7 +544,7 @@ def build(eid, tipo, date, files, extra):
     # Nacional em falta -> somar distritos
     if not levels["nacional"] and levels["distrito"]:
         levels["nacional"]["nacional"] = sum_recs(levels["distrito"].values(), "Território Nacional")
-    # sem linha de total global mas com o estrangeiro à parte (AR 2002/2005): somar território nacional + estrangeiro
+    # sem linha de total global mas com o estrangeiro à parte (AR 1995 a 2005): somar território nacional + estrangeiro
     if not levels["total"] and levels["nacional"] and any("_VOT_RESID_ESTRANG" in f for f in files):
         levels["total"]["total"] = sum_recs(list(levels["nacional"].values()) + list(levels["mundo"].values()), "Resultados Globais")
     # ficheiros sem mandatos (Europeias 1999 e 2004): mandatos oficiais nacionais

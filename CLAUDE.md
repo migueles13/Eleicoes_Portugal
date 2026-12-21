@@ -47,14 +47,15 @@ nova e atualizar no fim de cada tarefa que mude o estado.
 - `data-raw/` não está no git (ficheiros originais grandes), mas existe nesta pasta.
 - Resultados oficiais SGMAI: `npm run data:download` (lista em `scripts/mai_urls.txt`) e `npm run data`
   (`parse_mai.py` + `build_history.py`). Cada eleição está em `REG` de `parse_mai.py`;
-  `extra={"seats": {...}}` força mandatos nacionais quando o ficheiro não os traz (PE-1999, PE-2004).
+  `extra={"seats": {...}}` força mandatos nacionais quando o ficheiro não os traz (PE-1999, PE-2004);
+  `extra={"rename": {...}}` troca siglas numa eleição (ex.: Força Portugal em PE-2004).
   Registo: `{n,i,v,b,u,r:[[partido,votos]],m:[[partido,mandatos]],p}`; freguesias em `<id>.freg.json`.
   Níveis: `total` (com estrangeiro), `nacional`, `mundo` (`600000` estrangeiro, `800000` Europa, `900000` Fora da
   Europa), `pais`, `distrito`, `concelho`.
 - `parse_sheet` lê dois formatos: com colunas `Sigla N`/`Votos N`/`Mand N` (ou siglas sem cabeçalho antes de
   `votos`) e "largo" (um partido por coluna, mandatos em `mandatos…` ou `mand` logo a seguir).
   Formatos especiais: PE 1987–1994 em `.txt` (`parse_pe_txt`), PE 1999 em largura fixa (`parse_fixed_820`),
-  estrangeiro AR 2002/2005 (`parse_estrang`, folha TOTAL); códigos de freguesia com letras (ex.: `0302FA`) são válidos.
+  estrangeiro AR 1999/2002/2005 (`parse_estrang`, folha TOTAL) e 1995 (`parse_estrang_1995`); códigos de freguesia com letras (ex.: `0302FA`) são válidos.
 - Geometria: `npm run geo` (CAOP 2012/2024/2025 da DGT; CAOP 2025 do GeoPackage, via `gpkg2geojson.py`).
 - Deputados AR: `fetch_parlamento.py`, `build_deputados.py`, `fetch_fotos_deputados.py` → `public/data/deputados/AR-*.json`.
 - Eurodeputados: `build_eurodeputados.py`. Presidentes de câmara: `build_presidentes_camara.py` + `fetch_fotos_autarcas.py`.

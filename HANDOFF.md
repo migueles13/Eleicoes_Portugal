@@ -4,7 +4,7 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Onde está o projeto
 - Site publicado e a funcionar: https://migueles13.github.io/Eleicoes_Portugal/
-- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Mandatos nas Europeias de 2004 e 2009".
+- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Emigração nas Legislativas de 1995 e 1999".
 - Cada push para `main` publica sozinho; os últimos deploys nas Actions passaram todos.
 
 ## O que já existe
@@ -17,6 +17,11 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - Versão para telemóvel (folhas que sobem de baixo).
 
 ## Últimas alterações (sessão de 20–21 de dezembro)
+- Legislativas de 1995 e 1999 com os círculos da Europa e de Fora da Europa: o país mostra 230 deputados e o total com
+  estrangeiro. 1995 tem leitor próprio (`parse_estrang_1995`); 1999 usa o `parse_estrang`. Em cada círculo, votos +
+  brancos + nulos = votantes.
+- Europeias de 2004: a coligação PSD/CDS aparece como "Força Portugal" (sigla `FP.PPD/PSD.CDS-PP`, opção `rename` do `REG`).
+  Atenção: a ordem dos partidos no registo desempata freguesias com votos iguais; trocar siglas tem de a manter.
 - Europeias de 2004 e 2009 com mandatos (hemiciclo e botão dos eurodeputados no país). Em 2009 estavam no ficheiro,
   mas só com nome num segundo cabeçalho a meio da folha, que o `parse_sheet` agora aproveita. Em 2004 o ficheiro não
   os traz: usa `extra={"seats": ...}`, confirmado pelo método de Hondt e pela lista de eurodeputados.
@@ -30,12 +35,10 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - `0f97e3d` `CLAUDE.md` criado.
 
 ## Lacunas conhecidas (por ordem de impacto; nenhuma foi pedida ainda: o utilizador decide)
-1. **Legislativas de 1975 a 1999 sem os círculos do estrangeiro.** O país mostra 226/246/247/259 deputados em vez
-   de 230/250/263. `AR1995_VOT_RESID_ESTRANG.xls` e `AR1999_VOT_RESID_ESTRANG.xls` já estão em `data-raw/mai/`:
-   o `parse_estrang` tem de ser adaptado (1995: uma linha por território com a sigla antes dos votos; 1999: a folha
-   TOTAL é parecida com 2002, e as outras estão separadas por continente). Para 1975–1991 é preciso encontrar outra fonte.
-2. **Nome da coligação PSD/CDS.** O painel chama-lhe sempre "AD (PSD/CDS)" (`src/lib/parties.ts`), mas nas Europeias
-   de 2004 chamava-se "Força Portugal", nome que a página dos eurodeputados já usa.
+1. **Legislativas de 1975 a 1991 sem os círculos do estrangeiro.** O país mostra 226/246/247/259 deputados em vez
+   de 230/250/263. Não há ficheiro em `data-raw/mai/`: é preciso encontrar outra fonte.
+2. **Nome da coligação PSD/CDS nas Legislativas de 2015.** Aparece como "AD", mas chamava-se "Portugal à Frente".
+   Resolve-se com `rename`, como em 2004 (atenção ao agrupamento com as listas dos Açores/Madeira em `partyGroup`).
 3. **Europeias de 2004 e 2009 com escrutínio provisório.** Os ficheiros da SGMAI dizem "Escrutínio provisório": os
    votos podem diferir ligeiramente dos definitivos. O site ainda não o indica.
 4. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
@@ -43,5 +46,5 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Como verificar rapidamente que nada se estragou
 - `npx tsc -p .` e `npm run build` sem erros.
-- No browser: `#/AR-2025/distrito`, `#/AR-2002/distrito` (hemiciclo com 230), `#/AL-2025-CM/concelho`,
+- No browser: `#/AR-2025/distrito`, `#/AR-1995/distrito` e `#/AR-2002/distrito` (hemiciclo com 230), `#/AL-2025-CM/concelho`,
   `#/PE-2024/distrito`, `#/PE-2009/distrito` (22 eurodeputados), `#/AR-2025/mundo`. Abrir "Ver deputados eleitos" e voltar ao mapa: a consola fica sem erros.

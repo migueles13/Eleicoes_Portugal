@@ -137,6 +137,7 @@ export function partyColor(label: string): string {
 
 const PRETTY: Record<string, string> = {
   "PPD/PSD.CDS-PP": "AD (PSD/CDS)",
+  "FP.PPD/PSD.CDS-PP": "Força Portugal (PSD/CDS)", // Europeias de 2004
   "PPD/PSD.CDS-PP.PPM": "AD (PSD/CDS/PPM)",
   "PPD/PSD.CDS.PPM": "AD (PSD/CDS/PPM)",
   "PPD/PSD": "PSD",
