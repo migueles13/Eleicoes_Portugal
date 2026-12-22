@@ -1,0 +1,1997 @@
+# Deputados eleitos de 1975 a 1991: relação oficial da Comissão Nacional de Eleições (Diário da República/do Governo).
+# Fonte: data-raw/cne/resultados_a?_<ano>.pdf (digitalizados; lidos por OCR e conferidos: cada lista tem o número oficial de mandatos).
+# Formato: ano;círculo;lista;id no Parlamento (0 = sem registo no Parlamento);nome completo (grafia do Parlamento quando há registo)
+# 1991, Braga, PS: o Diário traz "Fernando Ribeiro Martins"; é Fernando Ribeiro Moniz, eleito e suspenso segundo o Parlamento.
+1975;010000;PPD;3874;Sebastião Dias Marques
+1975;010000;PPD;4800;José Manuel Afonso Gomes de Almeida
+1975;010000;PPD;79;José Ângelo Ferreira Correia
+1975;010000;PPD;2942;Arnaldo Ângelo de Brito Lhamas
+1975;010000;PPD;3741;António Júlio Correia Teixeira da Silva
+1975;010000;PPD;4743;Carlos Alberto Branco de Seiça Neves
+1975;010000;PPD;3732;Antídio das Neves Costa
+1975;010000;PS;234;Carlos Manuel Natividade da Costa Candal
+1975;010000;PS;3053;Mario Manuel Cal Brandão
+1975;010000;PS;3722;Alcides Strecht Monteiro
+1975;010000;PS;4826;Manuel Ferreira dos Santos Pato
+1975;010000;PS;4798;José Fernando Silva Lopes
+1975;010000;CDS;4864;Silvério Martins da Silva
+1975;010000;CDS;3549;Maria José Paulo Sampaio
+1975;020000;PCP;3102;Francisco Miguel Duarte
+1975;020000;PCP;4779;João António Honrado
+1975;020000;PCP;3769;Fernanda Peleja Patrício
+1975;020000;PS;318;Antonio Poppe Lopes Cardoso
+1975;020000;PS;4858;Raquel Júdice de Oliveira Howell Franco
+1975;020000;PS;3308;Luís Abílio da Conceição Cacito
+1975;030000;PPD;3510;Jorge Manuel Moura Loureiro Miranda
+1975;030000;PPD;4760;Fernando Alberto Matos Ribeiro da Silva
+1975;030000;PPD;2982;Fernando José Sequeira Roriz
+1975;030000;PPD;3643;Armando António Correia
+1975;030000;PPD;4849;Nívea Adelaide Pereira e Cruz
+1975;030000;PPD;4746;Carlos Francisco Cerejeira Pereira Bacelar
+1975;030000;PPD;3644;João Baptista Machado
+1975;030000;CDS;3594;Adelino Manuel Lopes Amaro da Costa
+1975;030000;CDS;4770;Francisco Luis de Sá Malheiro
+1975;030000;CDS;4830;Manuel José Gonçalves Soares
+1975;030000;PS;3691;Armando Filipe Cerejeira Pereira Bacelar
+1975;030000;PS;4771;Francisco Xavier Sampaio Tinoco de Faria
+1975;030000;PS;4715;António Alberto Correia Mota Prego de Faria
+1975;030000;PS;4704;Adelino Augusto Miranda de Andrade
+1975;030000;PS;1032;Jerónimo da Silva Pereira
+1975;040000;PPD;0;Jorge de Carvalho Sá Borges
+1975;040000;PPD;105;Manuel da Costa Andrade
+1975;040000;PPD;4728;António Maria Lopes Ruano
+1975;040000;PS;615;Raul Assunçao Pimenta Rego
+1975;050000;PS;4829;Manuel João Vieira
+1975;050000;PS;663;Alfredo Pinto da Silva
+1975;050000;PS;4812;Júlio Pereira dos Reis
+1975;050000;PS;4845;Mário de Deus Branco
+1975;050000;PS;4769;Francisco Carlos Ferreira
+1975;050000;PPD;4709;Alfredo Joaquim da Silva Morgado
+1975;050000;PPD;128;Pedro Manuel Cruz Roseta
+1975;060000;PS;3656;Henrique Teixeira Queiroz de Barros
+1975;060000;PS;235;Manuel Alegre Melo Duarte
+1975;060000;PS;150;António Carlos Ribeiro Campos
+1975;060000;PS;3518;António Duarte Arnaut
+1975;060000;PS;3520;Vítor Manuel Brás
+1975;060000;PS;3522;Manuel Francisco da Costa
+1975;060000;PS;4784;Joaquim Antero Romero Magalhães
+1975;060000;PPD;3273;Carlos Alberto da Mota Pinto
+1975;060000;PPD;19;Antonio Moreira Barbosa De Melo
+1975;060000;PPD;4819;Luis Fernando Argel de Melo e Silva Biscaia
+1975;060000;PPD;3884;João António Martelo de Oliveira
+1975;060000;PCP;4763;Fernando Augusto da Silva Blanqui Teixeira
+1975;070000;PCP;3613;Dinis Fernandes Miranda
+1975;070000;PCP;1066;Manuel Mendes Nobre de Gusmão
+1975;070000;PS;3220;Pedro Amadeu de Albuquerque Santos Coelho
+1975;070000;PS;3529;Etelvina Lopes de Almeida
+1975;070000;PS;4789;Joaquim Laranjeira Penderlico
+1975;080000;PS;196;Luís Filipe Nascimento Madeira
+1975;080000;PS;4757;Emídio Pedro Águedo Serrano
+1975;080000;PS;2933;António José Sanches Esteves
+1975;080000;PS;678;Eurico Manuel das Neves Henriques Mendes
+1975;080000;PS;3328;Eurico Faustino Correia
+1975;080000;PS;4827;Manuel Ferreira Monteiro
+1975;080000;PPD;2965;Cristóvão Guerreiro Norte
+1975;080000;PCP;2948;Carlos Alfredo de Brito
+1975;080000;MDP;3659;Luís Manuel Alves de Campos Catarino
+1975;090000;CDS;3567;Emílio Leitão Paulo
+1975;090000;PPD;3276;José António Valério do Couto
+1975;090000;PPD;3742;António Júlio Simões de Aguiar
+1975;090000;PPD;4846;Mário José Pimentel Saraiva Salvado
+1975;090000;PS;4783;João Pedro Miller de Lemos Guerra
+1975;090000;PS;4840;Maria Helena Carvalho dos Santos Oliveira Lopes
+1975;100000;PPD;3821;José Ferreira Júnior
+1975;100000;PPD;4866;Tomás Duarte da Câmara Oliveira Dias
+1975;100000;PPD;4703;Abílio de Freitas Lourenço
+1975;100000;PPD;1383;José Gonçalves Sapinho
+1975;100000;PPD;3799;João Manuel Ferreira
+1975;100000;PS;3180;Joaquim Jorge de Pinho Campinos
+1975;100000;PS;3739;António Jorge de Oliveira Aires Rodrigues
+1975;100000;PS;3342;Luís Maria Kalidas Costa Barreto
+1975;100000;PS;3080;Vasco da Gama Lopes Fernandes
+1975;100000;PS;4714;Amilcar de Pinho
+1975;100000;CDS;3570;Francisco Manuel Lopes Vieira Oliveira Dias
+1975;110000;PS;3177;Mário Alberto Nobre Lopes Soares
+1975;110000;PS;0;José Maria Barbosa de Magalhães Godinho
+1975;110000;PS;3055;Mário Augusto Sottomayor Leal Cardia
+1975;110000;PS;3186;Francisco Manuel Monteiro Marcelo Curto
+1975;110000;PS;3724;Alfredo Fernando de Carvalho
+1975;110000;PS;3778;Florival da Silva Nobre
+1975;110000;PS;3862;Mário António da Mota Mesquita
+1975;110000;PS;1467;Jose Manuel Medeiros Ferreira
+1975;110000;PS;3883;Maria Teresa do Vale de Matos Madeira Vidigal
+1975;110000;PS;142;Alberto Arons Braga Carvalho
+1975;110000;PS;4712;Amarino Peralta Sabino
+1975;110000;PS;3527;Aquilino Ribeiro Machado
+1975;110000;PS;4744;Carlos Alberto Leitão Marques
+1975;110000;PS;3337;João Joaquim Gomes
+1975;110000;PS;3810;José Alberto Menano Cardoso do Amaral
+1975;110000;PS;3181;Teófilo Carvalho dos Santos
+1975;110000;PS;4792;José Alfredo Pimenta de Sousa Monteiro
+1975;110000;PS;3755;Carlos Alberto Andrade Neves
+1975;110000;PS;4867;Vasco Francisco do Rosário Moniz
+1975;110000;PS;3031;Luís Geordano dos Santos Covas
+1975;110000;PS;3761;Carmelinda Maria dos Santos Pereira
+1975;110000;PS;144;Alberto Manuel Avelino
+1975;110000;PS;4790;Jorge Henrique das Dores Ramos
+1975;110000;PS;2995;Francisco Igrejas Caeiro
+1975;110000;PS;3677;Gualter Viriato Nunes Basílio
+1975;110000;PS;4734;Armando Assunção Soares
+1975;110000;PS;3694;Nuno Maria Monteiro Godinho de Matos
+1975;110000;PS;4844;Mário de Castro Pina Correia
+1975;110000;PS;205;Rui Antonio Ferreira Cunha
+1975;110000;PCP;2916;Álvaro Barreirinhas Cunhal
+1975;110000;PCP;3064;Octávio Floriano Rodrigues Pato
+1975;110000;PCP;3130;Jaime dos Santos Serra
+1975;110000;PCP;3813;José Alves Tavares Magro
+1975;110000;PCP;3378;Georgette D' Oliveira Ferreira
+1975;110000;PCP;3176;Maria Alda Barbosa Nogueira
+1975;110000;PCP;3829;José Pedro Correia Soares
+1975;110000;PCP;4705;Adriano Lopes da Fonseca
+1975;110000;PCP;210;Jerónimo Carvalho de Sousa
+1975;110000;PCP;4759;Eugénio de Jesus Domingues
+1975;110000;PCP;4810;José Pinheiro Lopes de Almeida
+1975;110000;PPD;4788;Joaquim Jorge de Magalhães Saraiva da Mota
+1975;110000;PPD;3158;Francisco José Pereira Pinto Balsemão
+1975;110000;PPD;3278;Nuno Aires Rodrigues dos Santos
+1975;110000;PPD;3751;Artur Videira Pinto da Cunha Leal
+1975;110000;PPD;4807;José Manuel Nogueira Ramos
+1975;110000;PPD;4833;Marcelo Nuno Duarte Rebelo de Sousa
+1975;110000;PPD;4708;Alfredo António de Sousa
+1975;110000;PPD;1154;Maria Helena do Rego da Costa Salema Roseta
+1975;110000;PPD;3864;Mário Fernando de Campos Pinto
+1975;110000;CDS;588;Diogo Pinto de Freitas do Amaral
+1975;110000;CDS;3879;Victor António Augusto Nunes de Sá Machado
+1975;110000;CDS;1740;Basílio Adolfo de Mendonça Horta da Franca
+1975;110000;MDP;0;Francisco José Cruz Pereira de Moura
+1975;110000;MDP;3175;José Manuel Marques do Carmo Mendes Tengarrinha
+1975;110000;UDP;0;João Carneiro de Moura Pulido Valente
+1975;120000;PS;193;Júlio Francisco Miranda Calha
+1975;120000;PS;4753;Domingos do Carmo Pires Pereira
+1975;120000;PS;3793;João do Rosário Barrento Henriques
+1975;120000;PCP;3134;António Joaquim Gervásio
+1975;130000;PS;2935;António Cândido Miranda de Macedo
+1975;130000;PS;3509;Francisco de Almeida Salgado Zenha
+1975;130000;PS;4865;Sophia de Mello Breyner Andersen de Sousa Tavares
+1975;130000;PS;3017;José Luís do Amaral Nunes
+1975;130000;PS;160;Carlos Cardoso Lage
+1975;130000;PS;3530;Rui Manuel Polónio de Sampaio
+1975;130000;PS;804;Alberto Augusto Martins da Silva Andrade
+1975;130000;PS;3850;Manuel Joaquim Paiva Pereira Pires
+1975;130000;PS;3536;Maria Emília de Melo Moreira da Silva
+1975;130000;PS;4724;António José de Sousa Pereira
+1975;130000;PS;4863;Rui Maria Malheiro de Távora de Castro Feijó
+1975;130000;PS;4823;Manuel de Brito de Figueiredo Canijo
+1975;130000;PS;4814;Laura da Conceição Barraché Cardoso
+1975;130000;PS;3351;Manuel de Sousa Ramos
+1975;130000;PS;3534;Adelino Teixeira de Carvalho
+1975;130000;PS;3348;Bento Elísio de Azevedo
+1975;130000;PS;3768;Eurico Telmo de Campos
+1975;130000;PS;0;António Fernandes Areias
+1975;130000;PPD;3478;Francisco Manuel Lumbrales de Sá Carneiro
+1975;130000;PPD;2114;Emídio Guerreiro
+1975;130000;PPD;4848;Miguel Luís Kolback Veiga
+1975;130000;PPD;4739;Artur Morgado Ferreira dos Santos Silva
+1975;130000;PPD;3204;Amélia Cavaleiro Monteiro Andrade de Azevedo
+1975;130000;PPD;3867;Olívio da Silva França
+1975;130000;PPD;3203;José Augusto Baptista Lopes e Seabra
+1975;130000;PPD;3288;José Bento Gonçalves
+1975;130000;PPD;0;Vasco Navarro da Graça Moura
+1975;130000;PPD;4785;Joaquim Coelho dos Santos
+1975;130000;PPD;3766;Eduardo José Vieira
+1975;130000;PPD;4822;Manuel Coelho Moreira
+1975;130000;CDS;4828;Manuel Januário Soares Ferreira Rosa
+1975;130000;CDS;4721;António Francisco de Almeida
+1975;130000;CDS;4832;Manuel Raimuindo Ferreira dos Santos Pires de Morais
+1975;130000;PCP;3201;Ângelo Matos Mendes Veloso
+1975;130000;PCP;4795;José Carlos
+1975;130000;MDP;4825;Manuel Domingos de Sousa Pereira
+1975;140000;PS;1349;Antonio Fernando Marques Ribeiro Reis
+1975;140000;PS;494;José Manuel Niza Antunes Mendes
+1975;140000;PS;3852;Manuel Pereira Dias
+1975;140000;PS;4862;Rui Manuel Mendonça Cordeiro
+1975;140000;PS;4857;Pedro Manuel Natal da Luz
+1975;140000;PS;4813;Ladislau Teles Botas
+1975;140000;PS;3837;Luís Patrício Rosado Gonçalves
+1975;140000;PS;4870;Vitorino Vieira Dias
+1975;140000;PPD;3805;Joaquim da Silva Lourenço
+1975;140000;PPD;3358;José António Nunes Furtado Fernandes
+1975;140000;PPD;94;Leonardo Eugenio Ribeiro de Almeida
+1975;140000;PCP;0;Pedro dos Santos Soares
+1975;140000;PCP;4726;António Malaquias Abalada
+1975;150000;PCP;3222;António Dias Lourenço da Silva
+1975;150000;PCP;3728;Américo Lázaro Leal
+1975;150000;PCP;213;José Manuel Maia Nunes de Almeida
+1975;150000;PCP;4716;António Branco Marcos dos Santos
+1975;150000;PCP;3790;Hermenegilda Rosa Camolas Pacheco Pereira
+1975;150000;PCP;4806;José Manuel Marques Figueiredo
+1975;150000;PCP;4765;Fernando dos Santos Pais
+1975;150000;MDP;4711;Álvaro Ribeiro Monteiro
+1975;150000;PS;4732;António Pereira Rodrigues
+1975;150000;PS;1711;Alberto Marques Antunes
+1975;150000;PS;4766;Fernando José Capelo Mendes
+1975;150000;PS;4706;Afonso do Carmo
+1975;150000;PS;506;Manuel da Mata de Cáceres
+1975;150000;PS;508;Artur Cortez Pereira dos Santos
+1975;150000;PS;4835;Maria da Assunção Viegas Vitorino
+1975;150000;PPD;4755;Eduardo Bastos Albarran
+1975;160000;PPD;4722;António Joaquim da Silva Amado Leite de Castro
+1975;160000;PPD;4702;Abel Augusto de Almeida Carneiro
+1975;160000;PPD;21;Antonio Roleira Marinho
+1975;160000;PS;233;Alberto Marques de Oliveira e Silva
+1975;160000;PS;3043;Manuel Alfredo Tito de Morais
+1975;160000;CDS;4731;António Pedreira de Castro Norton de Matos
+1975;170000;PPD;2957;Carlos Mattos Chaves de Macedo
+1975;170000;PPD;3239;Amândio Anes de Azevedo
+1975;170000;PPD;3771;Fernando Adriano Pinto
+1975;170000;PPD;4852;Orlandino de Abreu Teixeira Varejão
+1975;170000;PS;4817;Luís da Silva Lopes Roseira
+1975;170000;PS;4725;António José Gomes Teles Grilo
+1975;180000;PPD;49;Fernando Monteiro do Amaral
+1975;180000;PPD;4799;José Francisco Lopes
+1975;180000;PPD;3756;Carlos Alberto Coelho Sousa
+1975;180000;PPD;4869;Victor Manuel Freire Boga
+1975;180000;PPD;4834;Maria Augusta da Silva Simões
+1975;180000;PPD;4851;Nuno Guimarães Taveira da Gama
+1975;180000;PS;3547;João Alfredo Félix Vieira Lima
+1975;180000;PS;3726;Álvaro Monteiro
+1975;180000;CDS;3758;Carlos Galvão de Melo
+1975;180000;CDS;4730;António Pais Pereira
+1975;400000;PPD;4803;José Manuel da Costa Bettencourt
+1975;400000;PPD;3446;Ruben José de Almeida Martins Raposo
+1975;400000;PPD;2986;Germano da Silva Domingos
+1975;400000;PPD;390;João Bosco Soares Mota Amaral
+1975;400000;PPD;3729;Américo Natalino Pereira de Viveiros
+1975;400000;PS;173;Jaime José Matos da Gama
+1975;300000;PPD;3814;José António Camacho
+1975;300000;PPD;4756;Emanuel Nascimento dos Santos Rodrigues
+1975;300000;PPD;3858;Maria Élia Mendes Brito Câmara
+1975;300000;PPD;4796;José Carlos Rodrigues
+1975;300000;PPD;4717;António Cândido Jácome de Castro Varela
+1975;300000;PS;3733;António Alberto Monteiro de Aguiar
+1975;700000;ADIM;4752;Diamantino de Oliveira Ferreira
+1975;710000;PS;4861;Rosa Maria Antunes Rainho
+1975;600000;PPD;3637;José Theodoro de Jesus da Silva
+1976;010000;PPD;3874;Sebastião Dias Marques
+1976;010000;PPD;85;José Júlio Carvalho Ribeiro
+1976;010000;PPD;79;José Ângelo Ferreira Correia
+1976;010000;PPD;2942;Arnaldo Ângelo de Brito Lhamas
+1976;010000;PPD;3841;Manuel Cunha Rodrigues
+1976;010000;PPD;3741;António Júlio Correia Teixeira da Silva
+1976;010000;PS;234;Carlos Manuel Natividade da Costa Candal
+1976;010000;PS;3722;Alcides Strecht Monteiro
+1976;010000;PS;3053;Mario Manuel Cal Brandão
+1976;010000;PS;3870;Reinaldo Jorge Vital Rodrigues
+1976;010000;PS;3505;Avelino Ferreira Loureiro Zenha
+1976;010000;CDS;3879;Victor António Augusto Nunes de Sá Machado
+1976;010000;CDS;3549;Maria José Paulo Sampaio
+1976;010000;CDS;843;José Luís Rebocho de Albuquerque Christo
+1976;010000;CDS;3725;Álvaro Dias de Sousa Ribeiro
+1976;020000;PCP;3102;Francisco Miguel Duarte
+1976;020000;PCP;3614;José Manuel da Costa Carreira Marques
+1976;020000;PCP;3843;Manuel do Rosário Moita
+1976;020000;PCP;3769;Fernanda Peleja Patrício
+1976;020000;PS;318;Antonio Poppe Lopes Cardoso
+1976;020000;PS;3308;Luís Abílio da Conceição Cacito
+1976;030000;PS;615;Raul Assunçao Pimenta Rego
+1976;030000;PS;3691;Armando Filipe Cerejeira Pereira Bacelar
+1976;030000;PS;657;Joaquim de Oliveira Rodrigues
+1976;030000;PS;1568;Francisco Soares Mesquita Machado
+1976;030000;PS;1032;Jerónimo da Silva Pereira
+1976;030000;PS;3808;Jorge Augusto Barroso Coutinho
+1976;030000;PPD;3510;Jorge Manuel Moura Loureiro Miranda
+1976;030000;PPD;258;Antonio Joaquim Bastos Marques Mendes
+1976;030000;PPD;2982;Fernando José Sequeira Roriz
+1976;030000;PPD;3878;Vasco Valentim Baptista de Carvalho
+1976;030000;PPD;3513;Francisco Braga Barroso
+1976;030000;CDS;1740;Basílio Adolfo de Mendonça Horta da Franca
+1976;030000;CDS;3114;Henrique José Cardoso de Menezes Pereira de Moraes
+1976;030000;CDS;3557;João José Magalhães Ferreira Pulido de Almeida
+1976;030000;CDS;1584;José Duarte de Almeida Ribeiro e Castro
+1976;040000;CDS;3871;Rui Fausto Fernandes Marrana
+1976;040000;CDS;3835;Luís Esteves Ramires
+1976;040000;PPD;105;Manuel da Costa Andrade
+1976;040000;PPD;3734;António Augusto Gonçalves
+1976;040000;PS;3543;António Francisco Barroso de Sousa Gomes
+1976;050000;PS;3651;Albano Pereira da Cunha Pina
+1976;050000;PS;628;António Manuel de Oliveira Guterres
+1976;050000;PS;663;Alfredo Pinto da Silva
+1976;050000;CDS;3784;Francisco Manuel Farromba Vilela
+1976;050000;CDS;3791;João Carlos Filomeno Malhó da Fonseca
+1976;050000;PPD;128;Pedro Manuel Cruz Roseta
+1976;050000;PPD;3828;José Manuel Ribeiro Sérvulo Correia
+1976;060000;PS;235;Manuel Alegre Melo Duarte
+1976;060000;PS;150;António Carlos Ribeiro Campos
+1976;060000;PS;3522;Manuel Francisco da Costa
+1976;060000;PS;286;Joaquim Manuel Barros de Sousa
+1976;060000;PS;3518;António Duarte Arnaut
+1976;060000;PS;671;António Jorge Moreira Portugal
+1976;060000;PPD;19;Antonio Moreira Barbosa De Melo
+1976;060000;PPD;3884;João António Martelo de Oliveira
+1976;060000;PPD;3880;Victor Hugo Mendes dos Santos
+1976;060000;PPD;3785;Gabriel Ribeiro da Frada
+1976;060000;CDS;3432;João Lopes Porto
+1976;060000;PCP;3222;António Dias Lourenço da Silva
+1976;070000;PCP;1066;Manuel Mendes Nobre de Gusmão
+1976;070000;PCP;3135;Custódio Jacinto Gingão
+1976;070000;PCP;3869;Raúl Luís Rodrigues
+1976;070000;PCP;3827;José Manuel Paiva Jara
+1976;070000;PS;3744;António Machado Rodrigues
+1976;070000;PS;3529;Etelvina Lopes de Almeida
+1976;080000;PS;196;Luís Filipe Nascimento Madeira
+1976;080000;PS;3220;Pedro Amadeu de Albuquerque Santos Coelho
+1976;080000;PS;2933;António José Sanches Esteves
+1976;080000;PS;3524;Fernando Reis Luís
+1976;080000;PS;3780;Francisco António Marcos Barrocosa
+1976;080000;PS;678;Eurico Manuel das Neves Henriques Mendes
+1976;080000;PPD;3275;José Adriano Gago Vitorino
+1976;080000;PPD;2965;Cristóvão Guerreiro Norte
+1976;080000;PCP;3025;José Rodrigues Vitoriano
+1976;090000;CDS;3567;Emílio Leitão Paulo
+1976;090000;CDS;3661;Carlos Alberto Faria de Almeida
+1976;090000;PPD;4821;Manuel Cardoso Vilhena de Carvalho
+1976;090000;PPD;3742;António Júlio Simões de Aguiar
+1976;090000;PS;164;Eduardo Ribeiro Pereira
+1976;090000;PS;3735;António Barros dos Santos
+1976;100000;PPD;3821;José Ferreira Júnior
+1976;100000;PPD;1383;José Gonçalves Sapinho
+1976;100000;PPD;261;Fernando Jose da Costa
+1976;100000;PPD;3799;João Manuel Ferreira
+1976;100000;PS;3080;Vasco da Gama Lopes Fernandes
+1976;100000;PS;3183;Walter Ruivo Pinto Gomes Rosa
+1976;100000;PS;3259;Rodolfo Alexandrino Suzano Crespo
+1976;100000;PS;3877;Telmo Ferreira Neto
+1976;100000;CDS;3570;Francisco Manuel Lopes Vieira Oliveira Dias
+1976;100000;CDS;3601;Rui Eduardo Ferreira Rodrigues Pena
+1976;100000;PCP;3156;Joaquim Gomes dos Santos
+1976;110000;PS;3177;Mário Alberto Nobre Lopes Soares
+1976;110000;PS;3055;Mário Augusto Sottomayor Leal Cardia
+1976;110000;PS;3186;Francisco Manuel Monteiro Marcelo Curto
+1976;110000;PS;3336;Joaquim José Catanho de Menezes
+1976;110000;PS;1467;Jose Manuel Medeiros Ferreira
+1976;110000;PS;142;Alberto Arons Braga Carvalho
+1976;110000;PS;3862;Mário António da Mota Mesquita
+1976;110000;PS;3842;Manuel do Carmo Mendes
+1976;110000;PS;3764;Delmiro Manuel de Sousa Carreira
+1976;110000;PS;3528;Sérgio Augusto Nunes Simões
+1976;110000;PS;3337;João Joaquim Gomes
+1976;110000;PS;3083;Vítor Manuel Ribeiro Constâncio
+1976;110000;PS;2972;Edmundo Pedro
+1976;110000;PS;3527;Aquilino Ribeiro Machado
+1976;110000;PS;3818;José de Melo Torres Campos
+1976;110000;PS;3760;Carlos Manuel da Costa Moreira
+1976;110000;PS;3778;Florival da Silva Nobre
+1976;110000;PS;3776;Fernando Tavares Loureiro
+1976;110000;PS;3694;Nuno Maria Monteiro Godinho de Matos
+1976;110000;PS;3755;Carlos Alberto Andrade Neves
+1976;110000;PS;3789;Herlânder dos Santos Estrela
+1976;110000;PS;3761;Carmelinda Maria dos Santos Pereira
+1976;110000;PS;3802;João Soares Louro
+1976;110000;PS;3782;Francisco de Assis de Mendonça Lino Neto
+1976;110000;PS;190;Jose Maximiano Albuquerque Almeida Leitão
+1976;110000;PCP;2916;Álvaro Barreirinhas Cunhal
+1976;110000;PCP;2948;Carlos Alfredo de Brito
+1976;110000;PCP;3378;Georgette D' Oliveira Ferreira
+1976;110000;PCP;3813;José Alves Tavares Magro
+1976;110000;PCP;210;Jerónimo Carvalho de Sousa
+1976;110000;PCP;1521;Vital Martins Moreira
+1976;110000;PCP;3876;Severiano Pedro Falcão
+1976;110000;PCP;3847;Manuel Gonçalves
+1976;110000;PCP;3619;Carlos Hahnemann Saavedra de Aboim Inglez
+1976;110000;PCP;3176;Maria Alda Barbosa Nogueira
+1976;110000;PCP;3829;José Pedro Correia Soares
+1976;110000;PCP;3377;Álvaro Augusto Veiga de Oliveira
+1976;110000;PCP;3881;Victor Manuel Benito da Silva
+1976;110000;PCP;236;Carlos Alberto Valle Gomes Carvalhas
+1976;110000;PPD;4788;Joaquim Jorge de Magalhães Saraiva da Mota
+1976;110000;PPD;3751;Artur Videira Pinto da Cunha Leal
+1976;110000;PPD;3278;Nuno Aires Rodrigues dos Santos
+1976;110000;PPD;1154;Maria Helena do Rego da Costa Salema Roseta
+1976;110000;PPD;3864;Mário Fernando de Campos Pinto
+1976;110000;PPD;2906;Afonso de Sousa Freire de Moura Guedes
+1976;110000;PPD;3526;António Luciano Pacheco de Sousa Franco
+1976;110000;PPD;3338;António Jorge Duarte Rebelo de Sousa
+1976;110000;PPD;3479;José Manuel Meneres Sampaio Pimentel
+1976;110000;PPD;3482;Luís Fernando Cardoso Nandim de Carvalho
+1976;110000;CDS;588;Diogo Pinto de Freitas do Amaral
+1976;110000;CDS;3573;Emídio Ferrão da Costa Pinheiro
+1976;110000;CDS;1217;Nuno Krus Abecasis
+1976;110000;CDS;229;Narana Sinai Coissoro
+1976;110000;CDS;3561;Carlos Martins Robalo
+1976;110000;CDS;3429;Victor Afonso Pinto da Cruz
+1976;110000;CDS;3190;José Vicente de Jesus de Carvalho Cardoso
+1976;110000;CDS;3667;José Manuel Macedo Pereira
+1976;110000;UDP;460;Acácio Manuel Frias Barreiros
+1976;120000;PS;193;Júlio Francisco Miranda Calha
+1976;120000;PS;3836;Luís Manuel Cidade Pereira de Moura
+1976;120000;PS;3740;António José Pinheiro da Silva
+1976;120000;PCP;3865;Nicolau de Ascensão Madeira Dias Ferreira
+1976;130000;PS;2935;António Cândido Miranda de Macedo
+1976;130000;PS;3509;Francisco de Almeida Salgado Zenha
+1976;130000;PS;3017;José Luís do Amaral Nunes
+1976;130000;PS;160;Carlos Cardoso Lage
+1976;130000;PS;3850;Manuel Joaquim Paiva Pereira Pires
+1976;130000;PS;3690;Emílio Rui da Veiga Peixoto Vilar
+1976;130000;PS;804;Alberto Augusto Martins da Silva Andrade
+1976;130000;PS;3536;Maria Emília de Melo Moreira da Silva
+1976;130000;PS;3504;José Gomes Fernandes
+1976;130000;PS;3531;António Fernandes da Fonseca
+1976;130000;PS;3348;Bento Elísio de Azevedo
+1976;130000;PS;3720;Agostinho Martins do Vale
+1976;130000;PS;3851;Manuel Lencastre Menezes de Sousa Figueiredo
+1976;130000;PS;3774;Fernando Jaime Pereira de Almeida
+1976;130000;PS;3532;Joaquim de Sousa Gomes Carneiro
+1976;130000;PS;3346;Beatriz Magalhães de Almeida Cal Brandão
+1976;130000;PS;3534;Adelino Teixeira de Carvalho
+1976;130000;PS;486;José Cândido Rodrigues Pimenta
+1976;130000;PPD;3478;Francisco Manuel Lumbrales de Sá Carneiro
+1976;130000;PPD;3867;Olívio da Silva França
+1976;130000;PPD;313;Mário Júlio Montalvão Machado
+1976;130000;PPD;3721;Albino Aroso Ramos
+1976;130000;PPD;3288;José Bento Gonçalves
+1976;130000;PPD;3204;Amélia Cavaleiro Monteiro Andrade de Azevedo
+1976;130000;PPD;3026;António Augusto Lacerda de Queiroz
+1976;130000;PPD;2944;Francisco Barbosa da Costa
+1976;130000;PPD;3849;Manuel Joaquim Moreira Moutinho
+1976;130000;PPD;3766;Eduardo José Vieira
+1976;130000;PPD;3750;Arcanjo Nunes Luís
+1976;130000;CDS;3594;Adelino Manuel Lopes Amaro da Costa
+1976;130000;CDS;3588;Luís Aníbal de Sá de Azevedo Coutinho
+1976;130000;CDS;3608;Ruy Garcia de Oliveira
+1976;130000;CDS;3723;Alcino Cardoso
+1976;130000;CDS;1429;Francisco Antonio Lucas Pires
+1976;130000;CDS;3882;Walter Francisco Burmester Cudell
+1976;130000;PCP;2954;Carlos Campos Rodrigues da Costa
+1976;130000;PCP;3201;Ângelo Matos Mendes Veloso
+1976;130000;PCP;3385;Lino Carvalho de Lima
+1976;140000;PS;1349;Antonio Fernando Marques Ribeiro Reis
+1976;140000;PS;3327;Maria de Jesus Simões Barroso Soares
+1976;140000;PS;3698;Manuel Branco Ferreira Lima
+1976;140000;PS;3699;José Maria Parente Mendes Godinho
+1976;140000;PS;3852;Manuel Pereira Dias
+1976;140000;PS;494;José Manuel Niza Antunes Mendes
+1976;140000;PPD;3805;Joaquim da Silva Lourenço
+1976;140000;PPD;3358;José António Nunes Furtado Fernandes
+1976;140000;PPD;3823;José Joaquim Lima Monteiro de Andrade
+1976;140000;CDS;3597;António Jacinto Martins Canaverde
+1976;140000;CDS;3817;José Cunha Simões
+1976;140000;PCP;3064;Octávio Floriano Rodrigues Pato
+1976;140000;PCP;3697;Vítor Henrique Louro de Sá
+1976;150000;PCP;3130;Jaime dos Santos Serra
+1976;150000;PCP;3728;Américo Lázaro Leal
+1976;150000;PCP;555;Domingos Abrantes Ferreira
+1976;150000;PCP;213;José Manuel Maia Nunes de Almeida
+1976;150000;PCP;3790;Hermenegilda Rosa Camolas Pacheco Pereira
+1976;150000;PCP;3632;Fernando de Almeida Sousa Marques
+1976;150000;PCP;3631;Ercília Carreira Pimenta Talhadas
+1976;150000;PCP;3845;Manuel Duarte Gomes
+1976;150000;PCP;3745;António Marques Matos Juzarte
+1976;150000;PS;3739;António Jorge de Oliveira Aires Rodrigues
+1976;150000;PS;3539;Herculano Rodrigues Pires
+1976;150000;PS;1711;Alberto Marques Antunes
+1976;150000;PS;3724;Alfredo Fernando de Carvalho
+1976;150000;PS;3230;António Manuel Maldonado Gonelha
+1976;150000;PS;3824;José Justiniano Taboada Bráz Pinto
+1976;150000;PS;506;Manuel da Mata de Cáceres
+1976;150000;PPD;134;Rui Manuel Parente Chancerelle de Machete
+1976;160000;PPD;371;Americo Sequeira
+1976;160000;PPD;3830;José Rui Sousa Fernandes
+1976;160000;PPD;3727;Amantino Marques Pereira de Lemos
+1976;160000;CDS;3194;Eugénio Maria Nunes Anacoreta Correia
+1976;160000;CDS;3237;João Gomes Abreu Lima
+1976;160000;PS;233;Alberto Marques de Oliveira e Silva
+1976;160000;PS;3043;Manuel Alfredo Tito de Morais
+1976;170000;PPD;3239;Amândio Anes de Azevedo
+1976;170000;PPD;3771;Fernando Adriano Pinto
+1976;170000;PPD;3709;Manuel Henriques Pires Fontoura
+1976;170000;PPD;3738;António Joaquim Veríssimo
+1976;170000;PS;2927;António Miguel Morais Barreto
+1976;170000;PS;522;Antonio Chaves Medeiros
+1976;170000;CDS;3440;Alexandre Correia de Carvalho Reigoto
+1976;180000;CDS;3758;Carlos Galvão de Melo
+1976;180000;CDS;3442;Manuel António de Almeida Azevedo Vasconcelos
+1976;180000;CDS;3249;João da Silva Mendes Morgado
+1976;180000;CDS;3731;Ângelo Alberto Ribas da Silva Vieira
+1976;180000;PPD;3809;Jorge de Figueiredo Dias
+1976;180000;PPD;3807;Joaquim Guerra de Oliveira Alfaia
+1976;180000;PPD;3244;Álvaro Barros Marques Figueiredo
+1976;180000;PPD;3794;João Gabriel Soeiro de Carvalho
+1976;180000;PS;3726;Álvaro Monteiro
+1976;180000;PS;3245;Armando dos Santos Lopes
+1976;180000;PS;3873;Rui Paulo do Vale Valadares
+1976;400000;PPD;3446;Ruben José de Almeida Martins Raposo
+1976;400000;PPD;3854;Manuel Sérgio Garcia Vila-lobos Menezes
+1976;400000;PPD;390;João Bosco Soares Mota Amaral
+1976;400000;PPD;3729;Américo Natalino Pereira de Viveiros
+1976;400000;PS;3815;José Borges Nunes
+1976;400000;PS;173;Jaime José Matos da Gama
+1976;300000;PPD;3814;José António Camacho
+1976;300000;PPD;3545;António Egídio Fernandes Loja
+1976;300000;PPD;3787;Henrique Manuel de Pontes Leça
+1976;300000;PPD;3258;Nicolau Gregório de Freitas
+1976;300000;CDS;3826;José Manuel Cabral Fernandes
+1976;300000;PS;3180;Joaquim Jorge de Pinho Campinos
+1976;800000;PPD;3797;João Lucílio Cacela Leitão
+1976;800000;PS;3547;João Alfredo Félix Vieira Lima
+1976;900000;CDS;3749;António Simões Costa
+1976;900000;PPD;3637;José Theodoro de Jesus da Silva
+1979;010000;AD;79;José Ângelo Ferreira Correia
+1979;010000;AD;3601;Rui Eduardo Ferreira Rodrigues Pena
+1979;010000;AD;3266;Mário Martins Adegas
+1979;010000;AD;3638;Armando Adão e Silva
+1979;010000;AD;1584;José Duarte de Almeida Ribeiro e Castro
+1979;010000;AD;3087;Manuel Maria Portugal da Fonseca
+1979;010000;AD;3639;António Ferreira Pereira de Melo
+1979;010000;AD;3640;Fernando Raimundo Rodrigues
+1979;010000;AD;3078;Valdemar Cardoso Alves
+1979;010000;PS;234;Carlos Manuel Natividade da Costa Candal
+1979;010000;PS;3505;Avelino Ferreira Loureiro Zenha
+1979;010000;PS;649;Amadeu da Silva Cruz
+1979;010000;PS;3305;Alberto Rodrigues Ferreira Camboa
+1979;010000;PS;3642;Manuel Joaquim de Melo Pires Tavares Santos
+1979;010000;APU;1521;Vital Martins Moreira
+1979;020000;APU;3613;Dinis Fernandes Miranda
+1979;020000;APU;3102;Francisco Miguel Duarte
+1979;020000;APU;3614;José Manuel da Costa Carreira Marques
+1979;020000;PS;2924;António Manuel Chambica de Azevedo Gomes
+1979;020000;AD;3458;António Duarte e Duarte Chagas
+1979;030000;AD;2957;Carlos Mattos Chaves de Macedo
+1979;030000;AD;1740;Basílio Adolfo de Mendonça Horta da Franca
+1979;030000;AD;3643;Armando António Correia
+1979;030000;AD;3114;Henrique José Cardoso de Menezes Pereira de Moraes
+1979;030000;AD;3460;Carlos Manuel Pereira de Pinho
+1979;030000;AD;3557;João José Magalhães Ferreira Pulido de Almeida
+1979;030000;AD;3644;João Baptista Machado
+1979;030000;AD;3403;Domingos da Silva Pereira
+1979;030000;AD;2982;Fernando José Sequeira Roriz
+1979;030000;PS;3509;Francisco de Almeida Salgado Zenha
+1979;030000;PS;615;Raul Assunçao Pimenta Rego
+1979;030000;PS;1568;Francisco Soares Mesquita Machado
+1979;030000;PS;3310;Frederico Augusto Fonseca Händel de Oliveira
+1979;030000;PS;3107;Agostinho de Jesus Domingues
+1979;030000;APU;3615;Joaquim Victor Baptista Gomes de Sá
+1979;040000;AD;3453;Eleutério Manuel Alves
+1979;040000;AD;3432;João Lopes Porto
+1979;040000;AD;3116;Casimiro António Pires
+1979;040000;PS;3514;Manuel José Bragança Tender
+1979;050000;AD;128;Pedro Manuel Cruz Roseta
+1979;050000;AD;3561;Carlos Martins Robalo
+1979;050000;AD;276;Mário Dias Lopes
+1979;050000;AD;3562;Luis Carlos Calheiros Veloso de Sampaio
+1979;050000;PS;3651;Albano Pereira da Cunha Pina
+1979;050000;PS;628;António Manuel de Oliveira Guterres
+1979;060000;AD;3054;Mário Ferreira Bastos Raposo
+1979;060000;AD;1429;Francisco Antonio Lucas Pires
+1979;060000;AD;3040;Manuel Pereira
+1979;060000;AD;3652;Joaquim Marques Gaspar Mendes
+1979;060000;AD;3653;Maria Manuela Simões Saraiva
+1979;060000;AD;1477;Jaime Adalberto Simoes Ramos
+1979;060000;PS;3656;Henrique Teixeira Queiroz de Barros
+1979;060000;PS;3518;António Duarte Arnaut
+1979;060000;PS;235;Manuel Alegre Melo Duarte
+1979;060000;PS;150;António Carlos Ribeiro Campos
+1979;060000;PS;3519;Fernando Luís de Almeida Torres Marinho
+1979;060000;APU;3616;Jorge do Carmo da Silva Leite
+1979;070000;APU;3134;António Joaquim Gervásio
+1979;070000;APU;1353;José Ernesto Ildefonso Leão D' Oliveira
+1979;070000;APU;3618;Josefina Maria Andrade
+1979;070000;AD;3465;Francisco José de Sousa Tavares
+1979;070000;PS;3522;Manuel Francisco da Costa
+1979;080000;AD;3275;José Adriano Gago Vitorino
+1979;080000;AD;2965;Cristóvão Guerreiro Norte
+1979;080000;AD;72;Joaquim Manuel Cabrita Neto
+1979;080000;AD;3658;Artur Fernandes
+1979;080000;PS;196;Luís Filipe Nascimento Madeira
+1979;080000;PS;2933;António José Sanches Esteves
+1979;080000;PS;3200;Luís Silvério Gonçalves Saias
+1979;080000;APU;3025;José Rodrigues Vitoriano
+1979;080000;APU;3659;Luís Manuel Alves de Campos Catarino
+1979;090000;AD;3420;Luís Eduardo da Silva Barbosa
+1979;090000;AD;118;Marília Dulce Coelho Pires Morgado Raimundo
+1979;090000;AD;3661;Carlos Alberto Faria de Almeida
+1979;090000;AD;2943;José Assunção Marques
+1979;090000;PS;147;Antonio Almeida Santos
+1979;100000;AD;140;Vítor Pereira Crespo
+1979;100000;AD;3570;Francisco Manuel Lopes Vieira Oliveira Dias
+1979;100000;AD;261;Fernando Jose da Costa
+1979;100000;AD;3215;António José Baptista Cardoso e Cunha
+1979;100000;AD;3553;Luís Filipe Ottolini Bebiano Coimbra
+1979;100000;AD;3069;Reinaldo Alberto Ramos Gomes
+1979;100000;AD;3662;Rui Manuel Lemos Garcia da Fonseca
+1979;100000;PS;3230;António Manuel Maldonado Gonelha
+1979;100000;PS;3179;Rui Fernando Pereira Mateus
+1979;100000;PS;3525;Guilherme Gomes dos Santos
+1979;100000;APU;3156;Joaquim Gomes dos Santos
+1979;110000;AD;3478;Francisco Manuel Lumbrales de Sá Carneiro
+1979;110000;AD;588;Diogo Pinto de Freitas do Amaral
+1979;110000;AD;3199;Gonçalo Pereira Ribeiro Telles
+1979;110000;AD;1467;Jose Manuel Medeiros Ferreira
+1979;110000;AD;3426;Pedro António José Brecourt Pestana Vasconcelos
+1979;110000;AD;3278;Nuno Aires Rodrigues dos Santos
+1979;110000;AD;1217;Nuno Krus Abecasis
+1979;110000;AD;26;Arménio dos Santos
+1979;110000;AD;3190;José Vicente de Jesus de Carvalho Cardoso
+1979;110000;AD;3479;José Manuel Meneres Sampaio Pimentel
+1979;110000;AD;229;Narana Sinai Coissoro
+1979;110000;AD;3473;António Alberto Correia Cabecinha
+1979;110000;AD;3597;António Jacinto Martins Canaverde
+1979;110000;AD;2906;Afonso de Sousa Freire de Moura Guedes
+1979;110000;AD;3567;Emílio Leitão Paulo
+1979;110000;AD;237;Fernando Manuel Alves Cardoso Ferreira
+1979;110000;AD;3598;José Eduardo Fernandes de Sanches Osório
+1979;110000;AD;3481;Maria Adelaide Santos de Almeida e Paiva
+1979;110000;AD;3060;Natália de Oliveira Correia
+1979;110000;AD;3574;Francisco Gonçalves Cavaleiro de Ferreira
+1979;110000;AD;3474;António Pinto Basto Patrício Gouveia
+1979;110000;AD;589;Luís Filipe Paes Beiroco
+1979;110000;AD;3059;Henrique Alberto Freitas do Nascimento Rodrigues
+1979;110000;AD;3429;Victor Afonso Pinto da Cruz
+1979;110000;APU;2916;Álvaro Barreirinhas Cunhal
+1979;110000;APU;3064;Octávio Floriano Rodrigues Pato
+1979;110000;APU;2948;Carlos Alfredo de Brito
+1979;110000;APU;3175;José Manuel Marques do Carmo Mendes Tengarrinha
+1979;110000;APU;3619;Carlos Hahnemann Saavedra de Aboim Inglez
+1979;110000;APU;3377;Álvaro Augusto Veiga de Oliveira
+1979;110000;APU;210;Jerónimo Carvalho de Sousa
+1979;110000;APU;3176;Maria Alda Barbosa Nogueira
+1979;110000;APU;236;Carlos Alberto Valle Gomes Carvalhas
+1979;110000;APU;2126;Zita Maria Seabra Roseiro
+1979;110000;APU;3672;António Marques Pedrosa
+1979;110000;APU;3620;Helder Simão Pinheiro
+1979;110000;APU;3621;Rosa Maria Reis Alves Brandão Represas
+1979;110000;APU;3007;Jorge Manuel Abreu de Lemos
+1979;110000;APU;211;João Antonio Gonçalves Amaral
+1979;110000;APU;3673;José António Veríssimo Silva
+1979;110000;PS;3177;Mário Alberto Nobre Lopes Soares
+1979;110000;PS;3181;Teófilo Carvalho dos Santos
+1979;110000;PS;3083;Vítor Manuel Ribeiro Constâncio
+1979;110000;PS;458;Jorge Fernando Branco de Sampaio
+1979;110000;PS;142;Alberto Arons Braga Carvalho
+1979;110000;PS;3337;João Joaquim Gomes
+1979;110000;PS;3186;Francisco Manuel Monteiro Marcelo Curto
+1979;110000;PS;3336;Joaquim José Catanho de Menezes
+1979;110000;PS;701;Maria Teresa Vieira Bastos Ramos Ambrósio
+1979;110000;PS;3259;Rodolfo Alexandrino Suzano Crespo
+1979;110000;PS;3527;Aquilino Ribeiro Machado
+1979;110000;PS;2972;Edmundo Pedro
+1979;110000;PS;190;Jose Maximiano Albuquerque Almeida Leitão
+1979;110000;PS;3677;Gualter Viriato Nunes Basílio
+1979;110000;PS;2995;Francisco Igrejas Caeiro
+1979;110000;UDP;220;Mário António Baptista Tomé
+1979;120000;AD;3019;José Manuel Rodrigues Casqueiro
+1979;120000;AD;3193;João Luís Malato Correia
+1979;120000;PS;193;Júlio Francisco Miranda Calha
+1979;120000;APU;3191;Joaquim António Miranda da Silva
+1979;130000;AD;3158;Francisco José Pereira Pinto Balsemão
+1979;130000;AD;3594;Adelino Manuel Lopes Amaro da Costa
+1979;130000;AD;313;Mário Júlio Montalvão Machado
+1979;130000;AD;3204;Amélia Cavaleiro Monteiro Andrade de Azevedo
+1979;130000;AD;3588;Luís Aníbal de Sá de Azevedo Coutinho
+1979;130000;AD;3288;José Bento Gonçalves
+1979;130000;AD;3026;António Augusto Lacerda de Queiroz
+1979;130000;AD;3194;Eugénio Maria Nunes Anacoreta Correia
+1979;130000;AD;3681;António José Ribeiro Carneiro
+1979;130000;AD;3586;Adriano Vasco da Fonseca Rodrigues
+1979;130000;AD;3682;António José dos Santos Moreira da Silva
+1979;130000;AD;3489;Manuel António Lopes Ribeiro
+1979;130000;AD;3434;Adalberto Manuel da Fonseca Neiva de Oliveira
+1979;130000;AD;1249;Manuel António Araújo dos Santos
+1979;130000;AD;3683;Pelágio Eurico de Assunção Matos Lopes de Madureira
+1979;130000;AD;3435;Américo Maria Coelho Gomes de Sá
+1979;130000;AD;3485;Américo Abreu Dias
+1979;130000;AD;3074;Rui Alberto Barradas do Amaral
+1979;130000;PS;2935;António Cândido Miranda de Macedo
+1979;130000;PS;3327;Maria de Jesus Simões Barroso Soares
+1979;130000;PS;3690;Emílio Rui da Veiga Peixoto Vilar
+1979;130000;PS;3017;José Luís do Amaral Nunes
+1979;130000;PS;160;Carlos Cardoso Lage
+1979;130000;PS;3504;José Gomes Fernandes
+1979;130000;PS;198;Manuel Antonio dos Santos
+1979;130000;PS;3531;António Fernandes da Fonseca
+1979;130000;PS;3536;Maria Emília de Melo Moreira da Silva
+1979;130000;PS;3532;Joaquim de Sousa Gomes Carneiro
+1979;130000;PS;3691;Armando Filipe Cerejeira Pereira Bacelar
+1979;130000;PS;3346;Beatriz Magalhães de Almeida Cal Brandão
+1979;130000;PS;3348;Bento Elísio de Azevedo
+1979;130000;PS;3534;Adelino Teixeira de Carvalho
+1979;130000;APU;2954;Carlos Campos Rodrigues da Costa
+1979;130000;APU;3201;Ângelo Matos Mendes Veloso
+1979;130000;APU;807;António da Silva Mota
+1979;130000;APU;568;Raúl Fernandes de Morais e Castro
+1979;130000;APU;3385;Lino Carvalho de Lima
+1979;130000;APU;569;Maria Ilda da Costa Figueiredo
+1979;140000;AD;94;Leonardo Eugenio Ribeiro de Almeida
+1979;140000;AD;3264;Augusto Martins Ferreira do Amaral
+1979;140000;AD;3694;Nuno Maria Monteiro Godinho de Matos
+1979;140000;AD;3695;Manuel Baeta Neves
+1979;140000;AD;3696;José Manuel Cochofel Pereira da Silva
+1979;140000;AD;3223;Henrique Manuel Soares Cruz
+1979;140000;PS;1349;Antonio Fernando Marques Ribeiro Reis
+1979;140000;PS;3698;Manuel Branco Ferreira Lima
+1979;140000;PS;494;José Manuel Niza Antunes Mendes
+1979;140000;APU;3222;António Dias Lourenço da Silva
+1979;140000;APU;3697;Vítor Henrique Louro de Sá
+1979;140000;APU;2915;Alvaro Favas Brasileiro
+1979;150000;APU;3130;Jaime dos Santos Serra
+1979;150000;APU;555;Domingos Abrantes Ferreira
+1979;150000;APU;213;José Manuel Maia Nunes de Almeida
+1979;150000;APU;3631;Ercília Carreira Pimenta Talhadas
+1979;150000;APU;3632;Fernando de Almeida Sousa Marques
+1979;150000;APU;3702;José Manuel Aranha Figueiredo
+1979;150000;APU;3390;Carlos Alberto do Carmo da Costa Espadinha
+1979;150000;APU;3703;Fernando Freitas Rodrigues
+1979;150000;APU;3704;Marino Baptista de Vasconcelos Barbosa Vicente
+1979;150000;AD;1154;Maria Helena do Rego da Costa Salema Roseta
+1979;150000;AD;3700;Miguel Camolas Pacheco
+1979;150000;AD;3573;Emídio Ferrão da Costa Pinheiro
+1979;150000;AD;3701;José Henrique Cardoso
+1979;150000;PS;3539;Herculano Rodrigues Pires
+1979;150000;PS;164;Eduardo Ribeiro Pereira
+1979;150000;PS;1711;Alberto Marques Antunes
+1979;150000;PS;459;João Cardona Gomes Cravinho
+1979;160000;AD;3494;Júlio de Lemos de Castro Caldas
+1979;160000;AD;3237;João Gomes Abreu Lima
+1979;160000;AD;3234;José da Silva Domingos
+1979;160000;AD;3556;Henrique José Barrilaro Fernandes Ruas
+1979;160000;PS;3043;Manuel Alfredo Tito de Morais
+1979;160000;PS;3708;Vítor Manuel Gomes Vasques
+1979;170000;AD;3239;Amândio Anes de Azevedo
+1979;170000;AD;2967;Daniel Abílio Ferreira Bastos
+1979;170000;AD;3440;Alexandre Correia de Carvalho Reigoto
+1979;170000;AD;3709;Manuel Henriques Pires Fontoura
+1979;170000;PS;3710;Júlio Augusto Morais de Montalvão Machado
+1979;170000;PS;522;Antonio Chaves Medeiros
+1979;180000;AD;49;Fernando Monteiro do Amaral
+1979;180000;AD;3608;Ruy Garcia de Oliveira
+1979;180000;AD;3263;António José Borges Gonçalves de Carvalho
+1979;180000;AD;3442;Manuel António de Almeida Azevedo Vasconcelos
+1979;180000;AD;3244;Álvaro Barros Marques Figueiredo
+1979;180000;AD;3249;João da Silva Mendes Morgado
+1979;180000;AD;97;Luís António Martins
+1979;180000;AD;3711;Eduardo Leal Loureiro
+1979;180000;PS;3543;António Francisco Barroso de Sousa Gomes
+1979;180000;PS;3245;Armando dos Santos Lopes
+1979;400000;PSD;390;João Bosco Soares Mota Amaral
+1979;400000;PSD;2986;Germano da Silva Domingos
+1979;400000;PSD;2937;António Maria de Ornelas Ourique Mendes
+1979;400000;PS;173;Jaime José Matos da Gama
+1979;400000;PS;3713;Francisco Cardoso Pereira de Oliveira
+1979;300000;PSD;3714;José Maria da Silva
+1979;300000;PSD;3715;Alcino Cabral Barreto
+1979;300000;PSD;3258;Nicolau Gregório de Freitas
+1979;300000;PSD;37;Cecília Pita Catarino
+1979;300000;PS;3544;António José Vieira de Freitas
+1979;800000;AD;3637;José Theodoro de Jesus da Silva
+1979;800000;PS;3547;João Alfredo Félix Vieira Lima
+1979;900000;AD;18;António Maria Pereira
+1979;900000;AD;1341;José Augusto Gama
+1980;010000;AD;79;José Ângelo Ferreira Correia
+1980;010000;AD;3548;Mário Gaioso Henriques
+1980;010000;AD;3266;Mário Martins Adegas
+1980;010000;AD;3087;Manuel Maria Portugal da Fonseca
+1980;010000;AD;225;José Girão Pereira
+1980;010000;AD;3553;Luís Filipe Ottolini Bebiano Coimbra
+1980;010000;AD;3549;Maria José Paulo Sampaio
+1980;010000;AD;3078;Valdemar Cardoso Alves
+1980;010000;AD;3267;Alberto Augusto Faria dos Santos
+1980;010000;AD;4;Adérito Manuel Soares Campos
+1980;010000;FRS;234;Carlos Manuel Natividade da Costa Candal
+1980;010000;FRS;3504;José Gomes Fernandes
+1980;010000;FRS;200;Maria Teresa Doria Santa Clara Gomes
+1980;010000;FRS;3505;Avelino Ferreira Loureiro Zenha
+1980;010000;APU;1521;Vital Martins Moreira
+1980;020000;APU;3613;Dinis Fernandes Miranda
+1980;020000;APU;3102;Francisco Miguel Duarte
+1980;020000;APU;3614;José Manuel da Costa Carreira Marques
+1980;020000;AD;3458;António Duarte e Duarte Chagas
+1980;020000;FRS;3508;Manuel Trindade Reis
+1980;030000;AD;2957;Carlos Mattos Chaves de Macedo
+1980;030000;AD;1740;Basílio Adolfo de Mendonça Horta da Franca
+1980;030000;AD;2982;Fernando José Sequeira Roriz
+1980;030000;AD;3113;José Luís da Cruz Vilaça
+1980;030000;AD;3460;Carlos Manuel Pereira de Pinho
+1980;030000;AD;3402;Armando Domingos Lima Ribeiro de Oliveira
+1980;030000;AD;3556;Henrique José Barrilaro Fernandes Ruas
+1980;030000;AD;3114;Henrique José Cardoso de Menezes Pereira de Moraes
+1980;030000;AD;269;José Mário de Lemos Damião
+1980;030000;FRS;3509;Francisco de Almeida Salgado Zenha
+1980;030000;FRS;615;Raul Assunçao Pimenta Rego
+1980;030000;FRS;3510;Jorge Manuel Moura Loureiro Miranda
+1980;030000;FRS;3511;Parcídio Matos Summavielle Soares
+1980;030000;FRS;1568;Francisco Soares Mesquita Machado
+1980;030000;APU;3615;Joaquim Victor Baptista Gomes de Sá
+1980;040000;AD;3116;Casimiro António Pires
+1980;040000;AD;223;Adriano Jose Alves Moreira
+1980;040000;AD;3453;Eleutério Manuel Alves
+1980;040000;FRS;3514;Manuel José Bragança Tender
+1980;050000;AD;128;Pedro Manuel Cruz Roseta
+1980;050000;AD;3561;Carlos Martins Robalo
+1980;050000;AD;276;Mário Dias Lopes
+1980;050000;AD;3562;Luis Carlos Calheiros Veloso de Sampaio
+1980;050000;FRS;628;António Manuel de Oliveira Guterres
+1980;050000;FRS;663;Alfredo Pinto da Silva
+1980;060000;AD;3054;Mário Ferreira Bastos Raposo
+1980;060000;AD;1429;Francisco Antonio Lucas Pires
+1980;060000;AD;3040;Manuel Pereira
+1980;060000;AD;105;Manuel da Costa Andrade
+1980;060000;AD;1477;Jaime Adalberto Simoes Ramos
+1980;060000;AD;3464;Mário Marques Ferreira Maduro
+1980;060000;FRS;3518;António Duarte Arnaut
+1980;060000;FRS;235;Manuel Alegre Melo Duarte
+1980;060000;FRS;150;António Carlos Ribeiro Campos
+1980;060000;FRS;3519;Fernando Luís de Almeida Torres Marinho
+1980;060000;FRS;3520;Vítor Manuel Brás
+1980;060000;APU;3616;Jorge do Carmo da Silva Leite
+1980;070000;APU;3134;António Joaquim Gervásio
+1980;070000;APU;1353;José Ernesto Ildefonso Leão D' Oliveira
+1980;070000;APU;3135;Custódio Jacinto Gingão
+1980;070000;AD;3465;Francisco José de Sousa Tavares
+1980;070000;FRS;3522;Manuel Francisco da Costa
+1980;080000;AD;3275;José Adriano Gago Vitorino
+1980;080000;AD;2965;Cristóvão Guerreiro Norte
+1980;080000;AD;72;Joaquim Manuel Cabrita Neto
+1980;080000;AD;1698;José Miguel Nunes Anacoreta Correia
+1980;080000;FRS;196;Luís Filipe Nascimento Madeira
+1980;080000;FRS;2933;António José Sanches Esteves
+1980;080000;FRS;3523;Júlio Filipe de Almeida Carrapato
+1980;080000;FRS;3329;António César Gouveia de Oliveira
+1980;080000;APU;2948;Carlos Alfredo de Brito
+1980;090000;AD;3420;Luís Eduardo da Silva Barbosa
+1980;090000;AD;118;Marília Dulce Coelho Pires Morgado Raimundo
+1980;090000;AD;3567;Emílio Leitão Paulo
+1980;090000;AD;3469;Fernando Manuel Cardote Barbosa Mesquita
+1980;090000;FRS;1711;Alberto Marques Antunes
+1980;100000;AD;140;Vítor Pereira Crespo
+1980;100000;AD;3570;Francisco Manuel Lopes Vieira Oliveira Dias
+1980;100000;AD;3215;António José Baptista Cardoso e Cunha
+1980;100000;AD;261;Fernando Jose da Costa
+1980;100000;AD;3151;Francisco Manuel de Menezes Falcão
+1980;100000;AD;3069;Reinaldo Alberto Ramos Gomes
+1980;100000;AD;81;José Augusto Santos da Silva Marques
+1980;100000;FRS;3230;António Manuel Maldonado Gonelha
+1980;100000;FRS;3182;Alfredo José Sómera Simões Barroso
+1980;100000;FRS;3525;Guilherme Gomes dos Santos
+1980;100000;APU;3156;Joaquim Gomes dos Santos
+1980;110000;AD;3478;Francisco Manuel Lumbrales de Sá Carneiro
+1980;110000;AD;588;Diogo Pinto de Freitas do Amaral
+1980;110000;AD;3199;Gonçalo Pereira Ribeiro Telles
+1980;110000;AD;1584;José Duarte de Almeida Ribeiro e Castro
+1980;110000;AD;312;Anibal Antonio Cavaco Silva
+1980;110000;AD;3426;Pedro António José Brecourt Pestana Vasconcelos
+1980;110000;AD;3278;Nuno Aires Rodrigues dos Santos
+1980;110000;AD;3424;João António de Morais Silva Leitão
+1980;110000;AD;314;Antonio D'orey Capucho
+1980;110000;AD;1217;Nuno Krus Abecasis
+1980;110000;AD;3479;José Manuel Meneres Sampaio Pimentel
+1980;110000;AD;3190;José Vicente de Jesus de Carvalho Cardoso
+1980;110000;AD;3264;Augusto Martins Ferreira do Amaral
+1980;110000;AD;229;Narana Sinai Coissoro
+1980;110000;AD;3473;António Alberto Correia Cabecinha
+1980;110000;AD;589;Luís Filipe Paes Beiroco
+1980;110000;AD;26;Arménio dos Santos
+1980;110000;AD;3425;Alfredo Albano de Castro Azevedo Soares
+1980;110000;AD;2906;Afonso de Sousa Freire de Moura Guedes
+1980;110000;AD;3060;Natália de Oliveira Correia
+1980;110000;AD;3581;Maria Teresa Paulo Sampaio da Costa Macedo
+1980;110000;AD;3059;Henrique Alberto Freitas do Nascimento Rodrigues
+1980;110000;AD;3573;Emídio Ferrão da Costa Pinheiro
+1980;110000;AD;3481;Maria Adelaide Santos de Almeida e Paiva
+1980;110000;AD;3474;António Pinto Basto Patrício Gouveia
+1980;110000;FRS;3177;Mário Alberto Nobre Lopes Soares
+1980;110000;FRS;3526;António Luciano Pacheco de Sousa Franco
+1980;110000;FRS;318;Antonio Poppe Lopes Cardoso
+1980;110000;FRS;3181;Teófilo Carvalho dos Santos
+1980;110000;FRS;3043;Manuel Alfredo Tito de Morais
+1980;110000;FRS;3083;Vítor Manuel Ribeiro Constâncio
+1980;110000;FRS;458;Jorge Fernando Branco de Sampaio
+1980;110000;FRS;3179;Rui Fernando Pereira Mateus
+1980;110000;FRS;142;Alberto Arons Braga Carvalho
+1980;110000;FRS;3527;Aquilino Ribeiro Machado
+1980;110000;FRS;3186;Francisco Manuel Monteiro Marcelo Curto
+1980;110000;FRS;3336;Joaquim José Catanho de Menezes
+1980;110000;FRS;701;Maria Teresa Vieira Bastos Ramos Ambrósio
+1980;110000;FRS;459;João Cardona Gomes Cravinho
+1980;110000;FRS;1602;Luís Manuel dos Santos Silva Patrão
+1980;110000;FRS;3184;António Gonçalves Janeiro
+1980;110000;FRS;4821;Manuel Cardoso Vilhena de Carvalho
+1980;110000;APU;2916;Álvaro Barreirinhas Cunhal
+1980;110000;APU;3175;José Manuel Marques do Carmo Mendes Tengarrinha
+1980;110000;APU;3064;Octávio Floriano Rodrigues Pato
+1980;110000;APU;2923;António Anselmo Aníbal
+1980;110000;APU;3619;Carlos Hahnemann Saavedra de Aboim Inglez
+1980;110000;APU;3377;Álvaro Augusto Veiga de Oliveira
+1980;110000;APU;210;Jerónimo Carvalho de Sousa
+1980;110000;APU;3176;Maria Alda Barbosa Nogueira
+1980;110000;APU;3381;José Luís Judas
+1980;110000;APU;3380;Manuel Correia Lopes
+1980;110000;APU;3378;Georgette D' Oliveira Ferreira
+1980;110000;APU;2126;Zita Maria Seabra Roseiro
+1980;110000;APU;3620;Helder Simão Pinheiro
+1980;110000;UDP;220;Mário António Baptista Tomé
+1980;120000;AD;3019;José Manuel Rodrigues Casqueiro
+1980;120000;AD;3483;José Manuel Pinheiro Barradas
+1980;120000;FRS;193;Júlio Francisco Miranda Calha
+1980;120000;APU;3191;Joaquim António Miranda da Silva
+1980;130000;AD;3158;Francisco José Pereira Pinto Balsemão
+1980;130000;AD;3594;Adelino Manuel Lopes Amaro da Costa
+1980;130000;AD;313;Mário Júlio Montalvão Machado
+1980;130000;AD;3204;Amélia Cavaleiro Monteiro Andrade de Azevedo
+1980;130000;AD;3432;João Lopes Porto
+1980;130000;AD;3074;Rui Alberto Barradas do Amaral
+1980;130000;AD;338;Alípio Barrosa Pereira Dias
+1980;130000;AD;3588;Luís Aníbal de Sá de Azevedo Coutinho
+1980;130000;AD;3026;António Augusto Lacerda de Queiroz
+1980;130000;AD;3194;Eugénio Maria Nunes Anacoreta Correia
+1980;130000;AD;1695;Manuel Ferreira Martins
+1980;130000;AD;3288;José Bento Gonçalves
+1980;130000;AD;3586;Adriano Vasco da Fonseca Rodrigues
+1980;130000;AD;108;Manuel Maria Moreira
+1980;130000;AD;1249;Manuel António Araújo dos Santos
+1980;130000;AD;3434;Adalberto Manuel da Fonseca Neiva de Oliveira
+1980;130000;AD;3485;Américo Abreu Dias
+1980;130000;AD;3595;António Cardoso Moniz
+1980;130000;AD;3486;António Vilar Ribeiro
+1980;130000;FRS;2935;António Cândido Miranda de Macedo
+1980;130000;FRS;3053;Mario Manuel Cal Brandão
+1980;130000;FRS;147;Antonio Almeida Santos
+1980;130000;FRS;3017;José Luís do Amaral Nunes
+1980;130000;FRS;160;Carlos Cardoso Lage
+1980;130000;FRS;198;Manuel Antonio dos Santos
+1980;130000;FRS;3200;Luís Silvério Gonçalves Saias
+1980;130000;FRS;3530;Rui Manuel Polónio de Sampaio
+1980;130000;FRS;3531;António Fernandes da Fonseca
+1980;130000;FRS;3532;Joaquim de Sousa Gomes Carneiro
+1980;130000;FRS;3533;António Emílio Teixeira Lopes
+1980;130000;FRS;3534;Adelino Teixeira de Carvalho
+1980;130000;FRS;3348;Bento Elísio de Azevedo
+1980;130000;FRS;1260;Fernando Manuel Santos Gomes
+1980;130000;APU;2954;Carlos Campos Rodrigues da Costa
+1980;130000;APU;3201;Ângelo Matos Mendes Veloso
+1980;130000;APU;3628;Armando Artur Teixeira da Silva
+1980;130000;APU;568;Raúl Fernandes de Morais e Castro
+1980;130000;APU;807;António da Silva Mota
+1980;140000;AD;94;Leonardo Eugenio Ribeiro de Almeida
+1980;140000;AD;3597;António Jacinto Martins Canaverde
+1980;140000;AD;50;Fernando dos Reis Condesso
+1980;140000;AD;3223;Henrique Manuel Soares Cruz
+1980;140000;AD;3490;José Augusto Almeida de Oliveira Baptista
+1980;140000;AD;3598;José Eduardo Fernandes de Sanches Osório
+1980;140000;FRS;1349;Antonio Fernando Marques Ribeiro Reis
+1980;140000;FRS;4788;Joaquim Jorge de Magalhães Saraiva da Mota
+1980;140000;FRS;494;José Manuel Niza Antunes Mendes
+1980;140000;FRS;3538;Fausto Sacramento Marques
+1980;140000;APU;3222;António Dias Lourenço da Silva
+1980;140000;APU;3066;Raimundo do Céu Cabral
+1980;150000;APU;555;Domingos Abrantes Ferreira
+1980;150000;APU;3025;José Rodrigues Vitoriano
+1980;150000;APU;213;José Manuel Maia Nunes de Almeida
+1980;150000;APU;3631;Ercília Carreira Pimenta Talhadas
+1980;150000;APU;3632;Fernando de Almeida Sousa Marques
+1980;150000;APU;3390;Carlos Alberto do Carmo da Costa Espadinha
+1980;150000;APU;217;Manuel Rogério de Sousa Brito
+1980;150000;APU;3225;Jorge Manuel Lampreia Patrício
+1980;150000;APU;219;Maria Odete Santos
+1980;150000;FRS;3539;Herculano Rodrigues Pires
+1980;150000;FRS;164;Eduardo Ribeiro Pereira
+1980;150000;FRS;3540;Luís Manuel César Nunes de Almeida
+1980;150000;FRS;506;Manuel da Mata de Cáceres
+1980;150000;AD;1154;Maria Helena do Rego da Costa Salema Roseta
+1980;150000;AD;237;Fernando Manuel Alves Cardoso Ferreira
+1980;150000;AD;3601;Rui Eduardo Ferreira Rodrigues Pena
+1980;150000;AD;3492;Virgílio António Pinto Nunes
+1980;160000;AD;3494;Júlio de Lemos de Castro Caldas
+1980;160000;AD;3237;João Gomes Abreu Lima
+1980;160000;AD;3234;José da Silva Domingos
+1980;160000;AD;3604;Daniel Fernandes Domingues
+1980;160000;AD;21;Antonio Roleira Marinho
+1980;160000;FRS;233;Alberto Marques de Oliveira e Silva
+1980;170000;AD;3239;Amândio Anes de Azevedo
+1980;170000;AD;2967;Daniel Abílio Ferreira Bastos
+1980;170000;AD;3440;Alexandre Correia de Carvalho Reigoto
+1980;170000;AD;3496;Maria da Glória Rodrigues Duarte
+1980;170000;AD;3497;Joaquim Pinto
+1980;170000;FRS;2924;António Manuel Chambica de Azevedo Gomes
+1980;180000;AD;9;Alvaro Roque Pinho Bissaia Barreto
+1980;180000;AD;3608;Ruy Garcia de Oliveira
+1980;180000;AD;3263;António José Borges Gonçalves de Carvalho
+1980;180000;AD;3442;Manuel António de Almeida Azevedo Vasconcelos
+1980;180000;AD;3244;Álvaro Barros Marques Figueiredo
+1980;180000;AD;3249;João da Silva Mendes Morgado
+1980;180000;AD;97;Luís António Martins
+1980;180000;AD;3443;Alberto Henriques Coimbra
+1980;180000;FRS;3543;António Francisco Barroso de Sousa Gomes
+1980;180000;FRS;3245;Armando dos Santos Lopes
+1980;400000;PSD;390;João Bosco Soares Mota Amaral
+1980;400000;PSD;2937;António Maria de Ornelas Ourique Mendes
+1980;400000;PSD;3498;João Vasco da Luz Botelho de Paiva
+1980;400000;PSD;3079;José de Vargas Bulcão
+1980;400000;PS;173;Jaime José Matos da Gama
+1980;300000;PSD;397;Manuel Filipe Correia de Jesus
+1980;300000;PSD;3258;Nicolau Gregório de Freitas
+1980;300000;PSD;37;Cecília Pita Catarino
+1980;300000;PSD;3502;João Manuel Coutinho Sá Fernandes
+1980;300000;PS;3544;António José Vieira de Freitas
+1980;800000;AD;3482;Luís Fernando Cardoso Nandim de Carvalho
+1980;800000;PS;3547;João Alfredo Félix Vieira Lima
+1980;900000;AD;117;Maria Manuela Aguiar Dias Moreira
+1980;900000;AD;1341;José Augusto Gama
+1983;010000;PS;3089;António Frederico Vieira de Moura
+1983;010000;PS;184;José Barbosa Mota
+1983;010000;PS;3305;Alberto Rodrigues Ferreira Camboa
+1983;010000;PS;204;Rosa Maria da Silva Bastos da Horta Albernaz
+1983;010000;PS;3090;José de Almeida Valente
+1983;010000;PS;175;Joao Eduardo Coelho Ferraz de Abreu
+1983;010000;PSD;79;José Ângelo Ferreira Correia
+1983;010000;PSD;3266;Mário Martins Adegas
+1983;010000;PSD;3087;Manuel Maria Portugal da Fonseca
+1983;010000;PSD;3267;Alberto Augusto Faria dos Santos
+1983;010000;PSD;4;Adérito Manuel Soares Campos
+1983;010000;PSD;3268;João Evangelista Rocha de Almeida
+1983;010000;CDS;225;José Girão Pereira
+1983;010000;CDS;3399;António José de Castro Bagão Felix
+1983;010000;APU;2126;Zita Maria Seabra Roseiro
+1983;020000;APU;1339;José Batista Mestre Soeiro
+1983;020000;APU;3102;Francisco Miguel Duarte
+1983;020000;APU;3103;Belchior Alves Pereira
+1983;020000;PS;3307;Manuel Joaquim Rodrigues Masseno
+1983;020000;PS;3308;Luís Abílio da Conceição Cacito
+1983;030000;PS;615;Raul Assunçao Pimenta Rego
+1983;030000;PS;1568;Francisco Soares Mesquita Machado
+1983;030000;PS;3310;Frederico Augusto Fonseca Händel de Oliveira
+1983;030000;PS;151;Antonio Domingues de Azevedo
+1983;030000;PS;3107;Agostinho de Jesus Domingues
+1983;030000;PS;3311;Jorge Manuel Guimarães Quinta
+1983;030000;PS;3312;Gaspar Miranda Teixeira
+1983;030000;PSD;3270;João Maurício Fernando Salgueiro
+1983;030000;PSD;258;Antonio Joaquim Bastos Marques Mendes
+1983;030000;PSD;269;José Mário de Lemos Damião
+1983;030000;PSD;259;Amandio Santa Cruz Domingues Basto Oliveira
+1983;030000;PSD;2926;António Sérgio Barbosa de Azevedo
+1983;030000;CDS;1740;Basílio Adolfo de Mendonça Horta da Franca
+1983;030000;CDS;226;José Luis Nogueira de Brito
+1983;030000;CDS;3402;Armando Domingos Lima Ribeiro de Oliveira
+1983;030000;APU;990;António Joaquim de Azevedo Ferreira Lopes
+1983;040000;PSD;3116;Casimiro António Pires
+1983;040000;PSD;40;Domingos Duarte Lima
+1983;040000;PS;3118;Amadeu Augusto Pires
+1983;040000;CDS;3119;Hernâni Torres Moutinho
+1983;050000;PS;3315;José Maria Roque Lino
+1983;050000;PS;3316;José Martins Pires
+1983;050000;PS;3317;Fernando Fradinho Lopes
+1983;050000;PSD;54;Francisco Antunes da Silva
+1983;050000;PSD;275;César Augusto Vila Franca
+1983;050000;CDS;3415;João Carlos Dias Monteiro Coutinho de Lencastre
+1983;060000;PS;235;Manuel Alegre Melo Duarte
+1983;060000;PS;150;António Carlos Ribeiro Campos
+1983;060000;PS;666;Carlos Alberto Raposo de Santana Maia
+1983;060000;PS;3319;José da Cunha e Sá
+1983;060000;PS;3320;Henrique Aureliano Vieira Gomes
+1983;060000;PS;3321;Dinis Manuel Pedro Alves
+1983;060000;PSD;3273;Carlos Alberto da Mota Pinto
+1983;060000;PSD;3040;Manuel Pereira
+1983;060000;PSD;105;Manuel da Costa Andrade
+1983;060000;APU;3130;Jaime dos Santos Serra
+1983;060000;CDS;3113;José Luís da Cruz Vilaça
+1983;070000;APU;546;António Manuel dos Santos Murteira
+1983;070000;APU;3135;Custódio Jacinto Gingão
+1983;070000;APU;3082;António José Monteiro Vidigal Amaro
+1983;070000;PS;3325;Paulo Manuel de Barros Barral
+1983;070000;PSD;3274;Mariana Santos Calhau Perdigão
+1983;080000;PS;3327;Maria de Jesus Simões Barroso Soares
+1983;080000;PS;3200;Luís Silvério Gonçalves Saias
+1983;080000;PS;3328;Eurico Faustino Correia
+1983;080000;PS;3329;António César Gouveia de Oliveira
+1983;080000;PS;3330;Carlos Luiz Filipe Gracias
+1983;080000;PSD;3275;José Adriano Gago Vitorino
+1983;080000;PSD;2965;Cristóvão Guerreiro Norte
+1983;080000;APU;2948;Carlos Alfredo de Brito
+1983;080000;APU;3142;Maria Margarida Carmo Tengarrinha Campos Costa
+1983;090000;PS;3147;José Veiga Simão
+1983;090000;PS;141;Abílio Aleixo Curto
+1983;090000;PSD;118;Marília Dulce Coelho Pires Morgado Raimundo
+1983;090000;PSD;3276;José António Valério do Couto
+1983;090000;CDS;3420;Luís Eduardo da Silva Barbosa
+1983;100000;PSD;140;Vítor Pereira Crespo
+1983;100000;PSD;81;José Augusto Santos da Silva Marques
+1983;100000;PSD;3069;Reinaldo Alberto Ramos Gomes
+1983;100000;PSD;261;Fernando Jose da Costa
+1983;100000;PS;3333;Almerindo da Silva Marques
+1983;100000;PS;3155;Leonel de Sousa Fadigas
+1983;100000;PS;3334;João de Almeida Eliseu
+1983;100000;PS;3335;Hermínio Martins de Oliveira
+1983;100000;CDS;1698;José Miguel Nunes Anacoreta Correia
+1983;100000;CDS;3151;Francisco Manuel de Menezes Falcão
+1983;100000;APU;3156;Joaquim Gomes dos Santos
+1983;110000;PS;3177;Mário Alberto Nobre Lopes Soares
+1983;110000;PS;3043;Manuel Alfredo Tito de Morais
+1983;110000;PS;173;Jaime José Matos da Gama
+1983;110000;PS;318;Antonio Poppe Lopes Cardoso
+1983;110000;PS;3183;Walter Ruivo Pinto Gomes Rosa
+1983;110000;PS;3179;Rui Fernando Pereira Mateus
+1983;110000;PS;4788;Joaquim Jorge de Magalhães Saraiva da Mota
+1983;110000;PS;3055;Mário Augusto Sottomayor Leal Cardia
+1983;110000;PS;505;Jose Manuel Torres Couto
+1983;110000;PS;3181;Teófilo Carvalho dos Santos
+1983;110000;PS;3336;Joaquim José Catanho de Menezes
+1983;110000;PS;3184;António Gonçalves Janeiro
+1983;110000;PS;3182;Alfredo José Sómera Simões Barroso
+1983;110000;PS;3186;Francisco Manuel Monteiro Marcelo Curto
+1983;110000;PS;144;Alberto Manuel Avelino
+1983;110000;PS;2924;António Manuel Chambica de Azevedo Gomes
+1983;110000;PS;3338;António Jorge Duarte Rebelo de Sousa
+1983;110000;PS;3337;João Joaquim Gomes
+1983;110000;PS;3259;Rodolfo Alexandrino Suzano Crespo
+1983;110000;PS;3339;Maria Margarida Ferreira Marques
+1983;110000;PS;172;Helena de Melo Torres Marques
+1983;110000;APU;2916;Álvaro Barreirinhas Cunhal
+1983;110000;APU;3175;José Manuel Marques do Carmo Mendes Tengarrinha
+1983;110000;APU;3064;Octávio Floriano Rodrigues Pato
+1983;110000;APU;2923;António Anselmo Aníbal
+1983;110000;APU;3377;Álvaro Augusto Veiga de Oliveira
+1983;110000;APU;210;Jerónimo Carvalho de Sousa
+1983;110000;APU;3176;Maria Alda Barbosa Nogueira
+1983;110000;APU;236;Carlos Alberto Valle Gomes Carvalhas
+1983;110000;APU;3378;Georgette D' Oliveira Ferreira
+1983;110000;APU;3379;António José de Almeida Silva Graça
+1983;110000;APU;3178;Maria Odete de Jesus Filipe
+1983;110000;APU;3007;Jorge Manuel Abreu de Lemos
+1983;110000;APU;211;João Antonio Gonçalves Amaral
+1983;110000;APU;3380;Manuel Correia Lopes
+1983;110000;APU;3381;José Luís Judas
+1983;110000;PSD;3278;Nuno Aires Rodrigues dos Santos
+1983;110000;PSD;314;Antonio D'orey Capucho
+1983;110000;PSD;315;Pedro Miguel Santana Lopes
+1983;110000;PSD;2906;Afonso de Sousa Freire de Moura Guedes
+1983;110000;PSD;316;Rui Manuel de Sousa Almeida Mendes
+1983;110000;PSD;26;Arménio dos Santos
+1983;110000;PSD;629;Pedro Augusto Cunha Pinto
+1983;110000;PSD;3159;Rui Manuel de Oliveira Costa
+1983;110000;PSD;48;Fernando Jose Russo Roque Correia Afonso
+1983;110000;PSD;203;Rogério da Conceição Serafim Martins
+1983;110000;PSD;3279;Maria Margarida do Rego da Costa Salema Moura Ribeiro
+1983;110000;PSD;3280;Leonel Santa Rita Pires
+1983;110000;PSD;114;Maria Leonor Couceiro Pizarro Beleza de Mendonça Tavares
+1983;110000;CDS;1429;Francisco Antonio Lucas Pires
+1983;110000;CDS;3424;João António de Morais Silva Leitão
+1983;110000;CDS;1217;Nuno Krus Abecasis
+1983;110000;CDS;3425;Alfredo Albano de Castro Azevedo Soares
+1983;110000;CDS;229;Narana Sinai Coissoro
+1983;110000;CDS;3248;António José Tomás Gomes de Pinho
+1983;110000;CDS;589;Luís Filipe Paes Beiroco
+1983;120000;PS;193;Júlio Francisco Miranda Calha
+1983;120000;PS;3192;Gil da Conceição Palmeiro Romão
+1983;120000;APU;3191;Joaquim António Miranda da Silva
+1983;120000;PSD;3193;João Luís Malato Correia
+1983;130000;PS;2935;António Cândido Miranda de Macedo
+1983;130000;PS;3053;Mario Manuel Cal Brandão
+1983;130000;PS;147;Antonio Almeida Santos
+1983;130000;PS;3017;José Luís do Amaral Nunes
+1983;130000;PS;160;Carlos Cardoso Lage
+1983;130000;PS;1260;Fernando Manuel Santos Gomes
+1983;130000;PS;191;José Narciso Rodrigues de Miranda
+1983;130000;PS;3085;João Rosado Correia
+1983;130000;PS;202;Raúl Fernando Sousela da Costa Brito
+1983;130000;PS;166;Eurico Jose Palheiros de Carvalho Figueiredo
+1983;130000;PS;1205;Antonio Manuel Carvalho Ferreira Vitorino
+1983;130000;PS;187;José Manuel Lello Ribeiro de Almeida
+1983;130000;PS;3346;Beatriz Magalhães de Almeida Cal Brandão
+1983;130000;PS;4821;Manuel Cardoso Vilhena de Carvalho
+1983;130000;PS;3348;Bento Elísio de Azevedo
+1983;130000;PS;3349;Francisco Lima Monteiro
+1983;130000;PS;3350;Manuel Laranjeira Vaz
+1983;130000;PS;168;Fernando Alberto Pereira de Sousa
+1983;130000;PSD;313;Mário Júlio Montalvão Machado
+1983;130000;PSD;3204;Amélia Cavaleiro Monteiro Andrade de Azevedo
+1983;130000;PSD;3203;José Augusto Baptista Lopes e Seabra
+1983;130000;PSD;338;Alípio Barrosa Pereira Dias
+1983;130000;PSD;3074;Rui Alberto Barradas do Amaral
+1983;130000;PSD;108;Manuel Maria Moreira
+1983;130000;PSD;2065;Agostinho Correia Branquinho
+1983;130000;PSD;1695;Manuel Ferreira Martins
+1983;130000;PSD;3288;José Bento Gonçalves
+1983;130000;PSD;1249;Manuel António Araújo dos Santos
+1983;130000;APU;2954;Carlos Campos Rodrigues da Costa
+1983;130000;APU;3201;Ângelo Matos Mendes Veloso
+1983;130000;APU;3385;Lino Carvalho de Lima
+1983;130000;APU;568;Raúl Fernandes de Morais e Castro
+1983;130000;APU;807;António da Silva Mota
+1983;130000;CDS;223;Adriano Jose Alves Moreira
+1983;130000;CDS;337;Jose Vieira de Carvalho
+1983;130000;CDS;930;Joaquim Rocha dos Santos
+1983;130000;CDS;3432;João Lopes Porto
+1983;130000;CDS;3194;Eugénio Maria Nunes Anacoreta Correia
+1983;140000;PS;494;José Manuel Niza Antunes Mendes
+1983;140000;PS;179;Jorge Lacão Costa
+1983;140000;PS;3221;José dos Santos Gonçalves Frazão
+1983;140000;PS;1404;Silvino Manuel Gomes Sequeira
+1983;140000;PS;3358;José António Nunes Furtado Fernandes
+1983;140000;PSD;94;Leonardo Eugenio Ribeiro de Almeida
+1983;140000;PSD;50;Fernando dos Reis Condesso
+1983;140000;PSD;3216;Abílio Gaspar Rodrigues
+1983;140000;APU;3222;António Dias Lourenço da Silva
+1983;140000;APU;3066;Raimundo do Céu Cabral
+1983;140000;APU;2915;Alvaro Favas Brasileiro
+1983;140000;CDS;3223;Henrique Manuel Soares Cruz
+1983;150000;APU;555;Domingos Abrantes Ferreira
+1983;150000;APU;3025;José Rodrigues Vitoriano
+1983;150000;APU;213;José Manuel Maia Nunes de Almeida
+1983;150000;APU;219;Maria Odete Santos
+1983;150000;APU;217;Manuel Rogério de Sousa Brito
+1983;150000;APU;212;João Cerveira Corregedor Fonseca
+1983;150000;APU;3390;Carlos Alberto do Carmo da Costa Espadinha
+1983;150000;APU;3225;Jorge Manuel Lampreia Patrício
+1983;150000;PS;164;Eduardo Ribeiro Pereira
+1983;150000;PS;3230;António Manuel Maldonado Gonelha
+1983;150000;PS;506;Manuel da Mata de Cáceres
+1983;150000;PS;3231;Victor Hugo de Jesus Sequeira
+1983;150000;PS;507;Joel Eduardo Neves Hasse Ferreira
+1983;150000;PS;145;Américo Albino da Silva Salteiro
+1983;150000;PSD;237;Fernando Manuel Alves Cardoso Ferreira
+1983;150000;PSD;71;Joaquim Eduardo Gomes
+1983;150000;CDS;3438;Henrique Paulo das Neves Soudo
+1983;160000;PSD;3234;José da Silva Domingos
+1983;160000;PSD;21;Antonio Roleira Marinho
+1983;160000;PSD;3294;Gaspar de Castro Pacheco
+1983;160000;PS;3364;José Joaquim Pita Guerreiro
+1983;160000;PS;3365;Manuel Filipe Pessoa Santos Loureiro
+1983;160000;CDS;3237;João Gomes Abreu Lima
+1983;170000;PSD;3239;Amândio Anes de Azevedo
+1983;170000;PSD;2967;Daniel Abílio Ferreira Bastos
+1983;170000;PSD;3002;João Maria Ferreira Teixeira
+1983;170000;PS;3242;José Augusto Fillol Guimarães
+1983;170000;PS;3368;Carlos Augusto Coelho Pires
+1983;170000;CDS;3439;Tomás Rebelo Espírito Santo
+1983;180000;PSD;49;Fernando Monteiro do Amaral
+1983;180000;PSD;3296;João Pedro de Barros
+1983;180000;PSD;97;Luís António Martins
+1983;180000;PSD;77;José de Almeida Cesário
+1983;180000;PS;3245;Armando dos Santos Lopes
+1983;180000;PS;3246;António da Costa
+1983;180000;PS;3369;Rui Joaquim Cabral Cardoso das Neves
+1983;180000;PS;3247;Francisco Augusto Sá Morais Rodrigues
+1983;180000;CDS;3441;José António de Morais Sarmento Moniz
+1983;180000;CDS;3442;Manuel António de Almeida Azevedo Vasconcelos
+1983;400000;PSD;390;João Bosco Soares Mota Amaral
+1983;400000;PSD;3298;Raul Gomes dos Santos
+1983;400000;PSD;2937;António Maria de Ornelas Ourique Mendes
+1983;400000;PS;3371;Avelino Feliciano Martins Rodrigues
+1983;400000;PS;3070;Ricardo Manuel Rodrigues de Barros
+1983;300000;PSD;3301;Jorge Nélio Praxedas Ferraz Mendonça
+1983;300000;PSD;397;Manuel Filipe Correia de Jesus
+1983;300000;PSD;1948;Virgílio Higino Gonçalves Pereira
+1983;300000;PSD;37;Cecília Pita Catarino
+1983;300000;PS;619;Emanuel Vasconcelos Jardim Fernandes
+1983;800000;PS;3240;António Antero Coimbra Martins
+1983;800000;PSD;3302;José Luís de Figueiredo Lopes
+1983;900000;PSD;117;Maria Manuela Aguiar Dias Moreira
+1983;900000;CDS;1341;José Augusto Gama
+1985;010000;PSD;79;José Ângelo Ferreira Correia
+1985;010000;PSD;3019;José Manuel Rodrigues Casqueiro
+1985;010000;PSD;2942;Arnaldo Ângelo de Brito Lhamas
+1985;010000;PSD;4;Adérito Manuel Soares Campos
+1985;010000;PSD;3087;Manuel Maria Portugal da Fonseca
+1985;010000;PSD;3088;Joaquim da Silva Martins
+1985;010000;PS;234;Carlos Manuel Natividade da Costa Candal
+1985;010000;PS;175;Joao Eduardo Coelho Ferraz de Abreu
+1985;010000;PS;3089;António Frederico Vieira de Moura
+1985;010000;PS;184;José Barbosa Mota
+1985;010000;PRD;3091;Aníbal José da Costa Campos
+1985;010000;PRD;3092;Rui de Sá e Cunha
+1985;010000;APU;2126;Zita Maria Seabra Roseiro
+1985;010000;CDS;3097;António Vasco de Mello Silva César de Menezes
+1985;010000;CDS;225;José Girão Pereira
+1985;020000;APU;2946;Bernardina Lúcia Sebastião
+1985;020000;APU;3102;Francisco Miguel Duarte
+1985;020000;APU;3103;Belchior Alves Pereira
+1985;020000;PS;172;Helena de Melo Torres Marques
+1985;020000;PSD;9;Alvaro Roque Pinho Bissaia Barreto
+1985;030000;PSD;256;Eurico Silva Teixeira de Melo
+1985;030000;PSD;258;Antonio Joaquim Bastos Marques Mendes
+1985;030000;PSD;2976;Fernando Dias de Carvalho Conceição
+1985;030000;PSD;3105;Joaquim Carneiro de Barros Domingues
+1985;030000;PSD;2926;António Sérgio Barbosa de Azevedo
+1985;030000;PSD;138;Virgílio de Oliveira Carneiro
+1985;030000;PS;615;Raul Assunçao Pimenta Rego
+1985;030000;PS;1205;Antonio Manuel Carvalho Ferreira Vitorino
+1985;030000;PS;418;António Magalhães da Silva
+1985;030000;PS;3107;Agostinho de Jesus Domingues
+1985;030000;PRD;3108;António José Fernandes
+1985;030000;PRD;3109;Sérgio Machado dos Santos
+1985;030000;PRD;3260;Eurico Lemos Pires
+1985;030000;CDS;226;José Luis Nogueira de Brito
+1985;030000;CDS;3113;José Luís da Cruz Vilaça
+1985;030000;APU;990;António Joaquim de Azevedo Ferreira Lopes
+1985;040000;PSD;3116;Casimiro António Pires
+1985;040000;PSD;40;Domingos Duarte Lima
+1985;040000;PS;3118;Amadeu Augusto Pires
+1985;040000;CDS;3119;Hernâni Torres Moutinho
+1985;050000;PSD;140;Vítor Pereira Crespo
+1985;050000;PSD;93;Jose Pereira Lopes
+1985;050000;PSD;54;Francisco Antunes da Silva
+1985;050000;PRD;3261;Fernando Dias de Carvalho
+1985;050000;PRD;3122;António José Marques Mendes
+1985;050000;PS;628;António Manuel de Oliveira Guterres
+1985;060000;PSD;333;Joaquim Fernando Nogueira
+1985;060000;PSD;300;Manuel Joaquim Dias Loureiro
+1985;060000;PSD;3040;Manuel Pereira
+1985;060000;PSD;105;Manuel da Costa Andrade
+1985;060000;PS;235;Manuel Alegre Melo Duarte
+1985;060000;PS;150;António Carlos Ribeiro Campos
+1985;060000;PS;666;Carlos Alberto Raposo de Santana Maia
+1985;060000;PRD;3127;Arménio Ramos de Carvalho
+1985;060000;PRD;3128;Carlos Artur Trindade Sá Furtado
+1985;060000;APU;3130;Jaime dos Santos Serra
+1985;060000;CDS;228;Manuel Tomas Cortez Rodrigues Queiro
+1985;070000;APU;3134;António Joaquim Gervásio
+1985;070000;APU;3135;Custódio Jacinto Gingão
+1985;070000;PSD;288;Luís António Damásio Capoulas
+1985;070000;PRD;3136;Joaquim Carmelo Lobo
+1985;070000;PS;2927;António Miguel Morais Barreto
+1985;080000;PSD;314;Antonio D'orey Capucho
+1985;080000;PSD;249;José Mendes Bota
+1985;080000;PSD;72;Joaquim Manuel Cabrita Neto
+1985;080000;PS;196;Luís Filipe Nascimento Madeira
+1985;080000;PS;2933;António José Sanches Esteves
+1985;080000;PRD;3139;António Magalhães Barros Feu
+1985;080000;PRD;3140;João Barros Madeira
+1985;080000;APU;2948;Carlos Alfredo de Brito
+1985;080000;APU;3142;Maria Margarida Carmo Tengarrinha Campos Costa
+1985;090000;PSD;118;Marília Dulce Coelho Pires Morgado Raimundo
+1985;090000;PSD;3144;Arménio Jerónimo Martins Matias
+1985;090000;PS;3147;José Veiga Simão
+1985;090000;PS;141;Abílio Aleixo Curto
+1985;090000;CDS;3149;José Maria Andrade Pereira
+1985;100000;CDS;1698;José Miguel Nunes Anacoreta Correia
+1985;100000;PRD;3152;José Alberto Paiva Seabra Rosa
+1985;100000;PRD;3153;António Lopes Marques
+1985;100000;PS;3154;Carlos Montez Melancia
+1985;100000;PS;206;Rui Nascimento Rabaça Vieira
+1985;100000;APU;3156;Joaquim Gomes dos Santos
+1985;100000;PSD;3054;Mário Ferreira Bastos Raposo
+1985;100000;PSD;81;José Augusto Santos da Silva Marques
+1985;100000;PSD;95;Licínio Moreira da Silva
+1985;100000;PSD;3069;Reinaldo Alberto Ramos Gomes
+1985;100000;PSD;27;Belarmino Henriques Correia
+1985;110000;PSD;312;Anibal Antonio Cavaco Silva
+1985;110000;PSD;3158;Francisco José Pereira Pinto Balsemão
+1985;110000;PSD;134;Rui Manuel Parente Chancerelle de Machete
+1985;110000;PSD;48;Fernando Jose Russo Roque Correia Afonso
+1985;110000;PSD;316;Rui Manuel de Sousa Almeida Mendes
+1985;110000;PSD;315;Pedro Miguel Santana Lopes
+1985;110000;PSD;2906;Afonso de Sousa Freire de Moura Guedes
+1985;110000;PSD;26;Arménio dos Santos
+1985;110000;PSD;629;Pedro Augusto Cunha Pinto
+1985;110000;PSD;383;Jose Manuel Durao Barroso
+1985;110000;PSD;131;Rui Carlos Alvarez Carp
+1985;110000;PSD;1649;José Lúis Bonifacio Ramos
+1985;110000;PSD;3159;Rui Manuel de Oliveira Costa
+1985;110000;PSD;3160;António do Nascimento Machado Lourenço
+1985;110000;PSD;35;Carlos Miguel Maximiano Almeida Coelho
+1985;110000;PRD;2953;Carlos Jorge Mendes Corrêa Gago
+1985;110000;PRD;1467;Jose Manuel Medeiros Ferreira
+1985;110000;PRD;3165;José Carlos Torres Matos de Vasconcelos
+1985;110000;PRD;3080;Vasco da Gama Lopes Fernandes
+1985;110000;PRD;4788;Joaquim Jorge de Magalhães Saraiva da Mota
+1985;110000;PRD;2956;José Carlos Pereira Lilaia
+1985;110000;PRD;3166;Ivo Jorge de Almeida dos Santos Pinho
+1985;110000;PRD;3167;Vasco Pinto da Silva Marques
+1985;110000;PRD;3008;Jorge Pegado Liz
+1985;110000;PRD;3168;Manuel dos Santos Messias Silvestre
+1985;110000;PRD;3169;Maria Cristina Gomes da Silva Cardoso de Albuquerque
+1985;110000;PRD;2912;Alexandre Manuel da Fonseca Leite
+1985;110000;PRD;3170;Carlos Alberto da Silva Narciso Martins
+1985;110000;APU;2916;Álvaro Barreirinhas Cunhal
+1985;110000;APU;3175;José Manuel Marques do Carmo Mendes Tengarrinha
+1985;110000;APU;3064;Octávio Floriano Rodrigues Pato
+1985;110000;APU;2923;António Anselmo Aníbal
+1985;110000;APU;210;Jerónimo Carvalho de Sousa
+1985;110000;APU;3176;Maria Alda Barbosa Nogueira
+1985;110000;APU;236;Carlos Alberto Valle Gomes Carvalhas
+1985;110000;APU;211;João Antonio Gonçalves Amaral
+1985;110000;APU;212;João Cerveira Corregedor Fonseca
+1985;110000;APU;1627;Maria Amelia do Carmo Mota Santos
+1985;110000;APU;3071;Rogério Paulo Sardinha de Sousa Moreira
+1985;110000;APU;3007;Jorge Manuel Abreu de Lemos
+1985;110000;PS;3177;Mário Alberto Nobre Lopes Soares
+1985;110000;PS;3043;Manuel Alfredo Tito de Morais
+1985;110000;PS;173;Jaime José Matos da Gama
+1985;110000;PS;3179;Rui Fernando Pereira Mateus
+1985;110000;PS;3180;Joaquim Jorge de Pinho Campinos
+1985;110000;PS;3181;Teófilo Carvalho dos Santos
+1985;110000;PS;3182;Alfredo José Sómera Simões Barroso
+1985;110000;PS;3055;Mário Augusto Sottomayor Leal Cardia
+1985;110000;PS;3183;Walter Ruivo Pinto Gomes Rosa
+1985;110000;PS;505;Jose Manuel Torres Couto
+1985;110000;PS;318;Antonio Poppe Lopes Cardoso
+1985;110000;PS;3184;António Gonçalves Janeiro
+1985;110000;CDS;1429;Francisco Antonio Lucas Pires
+1985;110000;CDS;1217;Nuno Krus Abecasis
+1985;110000;CDS;229;Narana Sinai Coissoro
+1985;110000;CDS;589;Luís Filipe Paes Beiroco
+1985;120000;APU;3191;Joaquim António Miranda da Silva
+1985;120000;PS;193;Júlio Francisco Miranda Calha
+1985;120000;PSD;3193;João Luís Malato Correia
+1985;130000;CDS;223;Adriano Jose Alves Moreira
+1985;130000;CDS;337;Jose Vieira de Carvalho
+1985;130000;CDS;930;Joaquim Rocha dos Santos
+1985;130000;CDS;1285;Manuel Eugénio Pimentel Cavaleiro Brandão
+1985;130000;PS;2935;António Cândido Miranda de Macedo
+1985;130000;PS;3053;Mario Manuel Cal Brandão
+1985;130000;PS;147;Antonio Almeida Santos
+1985;130000;PS;3017;José Luís do Amaral Nunes
+1985;130000;PS;160;Carlos Cardoso Lage
+1985;130000;PS;3085;João Rosado Correia
+1985;130000;PS;1260;Fernando Manuel Santos Gomes
+1985;130000;PS;191;José Narciso Rodrigues de Miranda
+1985;130000;PS;3199;Gonçalo Pereira Ribeiro Telles
+1985;130000;PS;2958;Carlos Manuel Gonçalves Pereira Pinto
+1985;130000;APU;2954;Carlos Campos Rodrigues da Costa
+1985;130000;APU;3201;Ângelo Matos Mendes Veloso
+1985;130000;APU;807;António da Silva Mota
+1985;130000;APU;568;Raúl Fernandes de Morais e Castro
+1985;130000;APU;569;Maria Ilda da Costa Figueiredo
+1985;130000;PSD;313;Mário Júlio Montalvão Machado
+1985;130000;PSD;376;Luis Francisco Valente de Oliveira
+1985;130000;PSD;3203;José Augusto Baptista Lopes e Seabra
+1985;130000;PSD;3204;Amélia Cavaleiro Monteiro Andrade de Azevedo
+1985;130000;PSD;338;Alípio Barrosa Pereira Dias
+1985;130000;PSD;114;Maria Leonor Couceiro Pizarro Beleza de Mendonça Tavares
+1985;130000;PSD;3074;Rui Alberto Barradas do Amaral
+1985;130000;PSD;108;Manuel Maria Moreira
+1985;130000;PSD;270;Jose Albino da Silva Peneda
+1985;130000;PSD;2940;Antonio Manuel Lopes Tavares
+1985;130000;PSD;56;Guido Orlando Freitas Rodrigues
+1985;130000;PSD;3026;António Augusto Lacerda de Queiroz
+1985;130000;PRD;3208;Maria da Glória Moreira da Costa Padrão e Costa Carvalho
+1985;130000;PRD;3076;José da Silva Lopes
+1985;130000;PRD;2945;Bártolo de Paiva Campos
+1985;130000;PRD;3209;José Maria Vieira Dias Carvalho
+1985;130000;PRD;2944;Francisco Barbosa da Costa
+1985;130000;PRD;3210;José Rodrigo Carneiro da Costa Carvalho
+1985;130000;PRD;3211;Jaime Manuel Coutinho Gomes da Silva Ramos
+1985;130000;PRD;3212;António Eduardo Andrade de Sousa Pereira
+1985;140000;PSD;3215;António José Baptista Cardoso e Cunha
+1985;140000;PSD;50;Fernando dos Reis Condesso
+1985;140000;PSD;3216;Abílio Gaspar Rodrigues
+1985;140000;PSD;120;Mário Oliveira Mendes dos Santos
+1985;140000;PRD;2992;Hermínio Paiva Fernandes Martinho
+1985;140000;PRD;2984;Francisco Armando Fernandes
+1985;140000;PRD;3218;Paulo Manuel Quintão Guedes de Campos
+1985;140000;PS;3220;Pedro Amadeu de Albuquerque Santos Coelho
+1985;140000;PS;179;Jorge Lacão Costa
+1985;140000;APU;3222;António Dias Lourenço da Silva
+1985;140000;APU;2915;Alvaro Favas Brasileiro
+1985;140000;CDS;3223;Henrique Manuel Soares Cruz
+1985;150000;APU;555;Domingos Abrantes Ferreira
+1985;150000;APU;3025;José Rodrigues Vitoriano
+1985;150000;APU;213;José Manuel Maia Nunes de Almeida
+1985;150000;APU;219;Maria Odete Santos
+1985;150000;APU;217;Manuel Rogério de Sousa Brito
+1985;150000;APU;3224;Carlos Manafaia
+1985;150000;APU;3225;Jorge Manuel Lampreia Patrício
+1985;150000;PRD;148;António Alves Marques Júnior
+1985;150000;PRD;3227;Ana da Graça Carreira Gonçalves Crugeira Antunes
+1985;150000;PRD;3228;José Caeiro Passinhas
+1985;150000;PRD;3229;Carlos Joaquim de Carvalho Ganopa
+1985;150000;PS;164;Eduardo Ribeiro Pereira
+1985;150000;PS;3230;António Manuel Maldonado Gonelha
+1985;150000;PS;506;Manuel da Mata de Cáceres
+1985;150000;PSD;355;Carlos Alberto Martins Pimenta
+1985;150000;PSD;71;Joaquim Eduardo Gomes
+1985;150000;PSD;237;Fernando Manuel Alves Cardoso Ferreira
+1985;160000;PSD;334;João Deus Rogado Salvador Pinheiro
+1985;160000;PSD;3233;Henrique Rodrigues Mata
+1985;160000;PSD;3234;José da Silva Domingos
+1985;160000;PRD;3235;Agostinho Correia de Sousa
+1985;160000;PS;233;Alberto Marques de Oliveira e Silva
+1985;160000;CDS;3237;João Gomes Abreu Lima
+1985;170000;PSD;3239;Amândio Anes de Azevedo
+1985;170000;PSD;2967;Daniel Abílio Ferreira Bastos
+1985;170000;PSD;3002;João Maria Ferreira Teixeira
+1985;170000;PS;3240;António Antero Coimbra Martins
+1985;170000;PS;3241;Aloísio Fernando Macedo da Fonseca
+1985;170000;CDS;3243;Francisco António Oliveira Teixeira
+1985;180000;PSD;49;Fernando Monteiro do Amaral
+1985;180000;PSD;1441;Antonio Jorge de Figueiredo Lopes
+1985;180000;PSD;97;Luís António Martins
+1985;180000;PSD;3244;Álvaro Barros Marques Figueiredo
+1985;180000;PSD;77;José de Almeida Cesário
+1985;180000;PS;3245;Armando dos Santos Lopes
+1985;180000;PS;3068;Raúl Manuel Gouveia Bordalo Junqueiro
+1985;180000;CDS;3248;António José Tomás Gomes de Pinho
+1985;180000;CDS;3249;João da Silva Mendes Morgado
+1985;180000;PRD;3250;João Teixeira Leão de Meireles
+1985;400000;PSD;390;João Bosco Soares Mota Amaral
+1985;400000;PSD;3021;José Mendes Melo Alves
+1985;400000;PSD;3079;José de Vargas Bulcão
+1985;400000;PS;3253;António Carrilho Simas Santos
+1985;400000;PRD;3254;Roberto de Sousa Rocha Amaral
+1985;300000;PSD;397;Manuel Filipe Correia de Jesus
+1985;300000;PSD;1948;Virgílio Higino Gonçalves Pereira
+1985;300000;PSD;37;Cecília Pita Catarino
+1985;300000;PSD;2985;Francisco Jardim Ramos
+1985;300000;PS;1660;Jose Carlos Pinto Basto Mota Torres
+1985;800000;PSD;117;Maria Manuela Aguiar Dias Moreira
+1985;800000;PS;3259;Rodolfo Alexandrino Suzano Crespo
+1985;900000;PSD;100;Luís Manuel Costa Geraldes
+1985;900000;CDS;1341;José Augusto Gama
+1987;010000;PSD;79;José Ângelo Ferreira Correia
+1987;010000;PSD;92;Jose de Oliveira Costa
+1987;010000;PSD;1350;Gilberto Parca Madail
+1987;010000;PSD;2942;Arnaldo Ângelo de Brito Lhamas
+1987;010000;PSD;4;Adérito Manuel Soares Campos
+1987;010000;PSD;106;Manuel Joaquim Baptista Cardoso
+1987;010000;PSD;3078;Valdemar Cardoso Alves
+1987;010000;PSD;102;Manuel Albino Casimiro de Almeida
+1987;010000;PSD;2983;Flausino José Ferreira da Silva
+1987;010000;PSD;60;Jaime Gomes Milhomens
+1987;010000;PSD;3015;José Augusto Ferreira de Campos
+1987;010000;PS;234;Carlos Manuel Natividade da Costa Candal
+1987;010000;PS;175;Joao Eduardo Coelho Ferraz de Abreu
+1987;010000;PS;3003;Joaquim Renato Ferreira Araújo
+1987;010000;PS;184;José Barbosa Mota
+1987;020000;CDU;2946;Bernardina Lúcia Sebastião
+1987;020000;CDU;2963;Cláudio José dos Santos Percheiro
+1987;020000;CDU;3038;Manuel Anastácio Filipe
+1987;020000;PSD;9;Alvaro Roque Pinho Bissaia Barreto
+1987;020000;PS;172;Helena de Melo Torres Marques
+1987;030000;PSD;256;Eurico Silva Teixeira de Melo
+1987;030000;PSD;258;Antonio Joaquim Bastos Marques Mendes
+1987;030000;PSD;370;Luis Manuel Gonçalves Marques Mendes
+1987;030000;PSD;2976;Fernando Dias de Carvalho Conceição
+1987;030000;PSD;123;Miguel Bento Martins da Costa de Macedo e Silva
+1987;030000;PSD;2926;António Sérgio Barbosa de Azevedo
+1987;030000;PSD;138;Virgílio de Oliveira Carneiro
+1987;030000;PSD;259;Amandio Santa Cruz Domingues Basto Oliveira
+1987;030000;PSD;6;Alberto Cerqueira de Oliveira
+1987;030000;PSD;1582;António Fernandes Ribeiro
+1987;030000;PS;165;Elisa Maria Ramos Damião
+1987;030000;PS;142;Alberto Arons Braga Carvalho
+1987;030000;PS;418;António Magalhães da Silva
+1987;030000;PS;1568;Francisco Soares Mesquita Machado
+1987;030000;PS;417;Fernando Ribeiro Moniz
+1987;030000;CDS;226;José Luis Nogueira de Brito
+1987;030000;CDU;990;António Joaquim de Azevedo Ferreira Lopes
+1987;040000;PSD;270;Jose Albino da Silva Peneda
+1987;040000;PSD;40;Domingos Duarte Lima
+1987;040000;PSD;2910;António Abílio Costa
+1987;040000;PS;158;Armando António Martins Vara
+1987;050000;PSD;128;Pedro Manuel Cruz Roseta
+1987;050000;PSD;93;Jose Pereira Lopes
+1987;050000;PSD;273;Carlos Alberto Pinto
+1987;050000;PSD;54;Francisco Antunes da Silva
+1987;050000;PS;628;António Manuel de Oliveira Guterres
+1987;050000;PS;285;Jose Socrates Carvalho Pinto Sousa
+1987;060000;PSD;333;Joaquim Fernando Nogueira
+1987;060000;PSD;3054;Mário Ferreira Bastos Raposo
+1987;060000;PSD;3040;Manuel Pereira
+1987;060000;PSD;105;Manuel da Costa Andrade
+1987;060000;PSD;20;Antonio Paulo Martins Pereira Coelho
+1987;060000;PSD;99;Luís Filipe Garrido Pais de Sousa
+1987;060000;PS;235;Manuel Alegre Melo Duarte
+1987;060000;PS;177;Joao Rui Gaspar Almeida
+1987;060000;PS;150;António Carlos Ribeiro Campos
+1987;060000;PS;1347;Francisco Fernando Osório Gomes
+1987;060000;CDU;3014;José Eduardo Linhares de Castro
+1987;070000;CDU;215;Lino Antonio Marques Carvalho
+1987;070000;CDU;3082;António José Monteiro Vidigal Amaro
+1987;070000;PSD;288;Luís António Damásio Capoulas
+1987;070000;PSD;25;Armando de Carvalho Guerreiro da Cunha
+1987;080000;PSD;314;Antonio D'orey Capucho
+1987;080000;PSD;249;José Mendes Bota
+1987;080000;PSD;2965;Cristóvão Guerreiro Norte
+1987;080000;PSD;14;António Joaquim Correia Vairinhos
+1987;080000;PSD;53;Filipe Manuel da Silva Abreu
+1987;080000;PS;196;Luís Filipe Nascimento Madeira
+1987;080000;PS;2933;António José Sanches Esteves
+1987;080000;PS;183;José Apolinário Nunes Portada
+1987;080000;CDU;2948;Carlos Alfredo de Brito
+1987;090000;PSD;300;Manuel Joaquim Dias Loureiro
+1987;090000;PSD;118;Marília Dulce Coelho Pires Morgado Raimundo
+1987;090000;PSD;2943;José Assunção Marques
+1987;090000;PSD;2918;Álvaro José Rodrigues de Carvalho
+1987;090000;PS;141;Abílio Aleixo Curto
+1987;100000;PSD;140;Vítor Pereira Crespo
+1987;100000;PSD;81;José Augusto Santos da Silva Marques
+1987;100000;PSD;95;Licínio Moreira da Silva
+1987;100000;PSD;3069;Reinaldo Alberto Ramos Gomes
+1987;100000;PSD;27;Belarmino Henriques Correia
+1987;100000;PSD;62;João Álvaro Poças Santos
+1987;100000;PSD;3027;José Luís de Carvalho Lalanda Ribeiro
+1987;100000;PSD;115;Maria Luisa Lourenço Ferreira
+1987;100000;PSD;2974;Ercília Domingues Pinto Ribeiro da Silva
+1987;100000;PS;505;Jose Manuel Torres Couto
+1987;100000;PS;206;Rui Nascimento Rabaça Vieira
+1987;110000;PSD;312;Anibal Antonio Cavaco Silva
+1987;110000;PSD;134;Rui Manuel Parente Chancerelle de Machete
+1987;110000;PSD;48;Fernando Jose Russo Roque Correia Afonso
+1987;110000;PSD;94;Leonardo Eugenio Ribeiro de Almeida
+1987;110000;PSD;315;Pedro Miguel Santana Lopes
+1987;110000;PSD;131;Rui Carlos Alvarez Carp
+1987;110000;PSD;316;Rui Manuel de Sousa Almeida Mendes
+1987;110000;PSD;3042;Manuel José Dias Soares Costa
+1987;110000;PSD;2906;Afonso de Sousa Freire de Moura Guedes
+1987;110000;PSD;26;Arménio dos Santos
+1987;110000;PSD;35;Carlos Miguel Maximiano Almeida Coelho
+1987;110000;PSD;317;Maria Teresa Pinto Basto Gouveia
+1987;110000;PSD;3019;José Manuel Rodrigues Casqueiro
+1987;110000;PSD;78;José Álvaro Machado Pacheco Pereira
+1987;110000;PSD;629;Pedro Augusto Cunha Pinto
+1987;110000;PSD;18;António Maria Pereira
+1987;110000;PSD;111;Maria da Conceição Ulrich de Castro Pereira
+1987;110000;PSD;66;João José Pedreira de Matos
+1987;110000;PSD;1649;José Lúis Bonifacio Ramos
+1987;110000;PSD;130;Rui Alberto Limpo Salvada
+1987;110000;PSD;137;Vasco Francisco Aguiar Miguel
+1987;110000;PSD;127;Pedro Domingos de Souza e Holstein Campilho
+1987;110000;PSD;3046;Aurora Margarida de Carvalho Santos Borges de Carvalho
+1987;110000;PSD;16;Antonio José Caeiro da Motta Veiga
+1987;110000;PSD;320;Antonio Costa de Albuquerque de Sousa Lara
+1987;110000;PSD;63;Joao Domingos Fernandes Abreu Salgado
+1987;110000;PSD;133;Rui Manuel Lobo Gomes da Silva
+1987;110000;PSD;55;Francisco Joao Bernardino da Silva
+1987;110000;PS;3083;Vítor Manuel Ribeiro Constâncio
+1987;110000;PS;3043;Manuel Alfredo Tito de Morais
+1987;110000;PS;173;Jaime José Matos da Gama
+1987;110000;PS;615;Raul Assunçao Pimenta Rego
+1987;110000;PS;3055;Mário Augusto Sottomayor Leal Cardia
+1987;110000;PS;459;João Cardona Gomes Cravinho
+1987;110000;PS;3062;Nuno Manuel Brederode Rodrigues dos Santos
+1987;110000;PS;2927;António Miguel Morais Barreto
+1987;110000;PS;2919;Álvaro Jaime Neves da Silva
+1987;110000;PS;1814;João Barroso Soares
+1987;110000;PS;200;Maria Teresa Doria Santa Clara Gomes
+1987;110000;PS;174;João António Gomes Proença
+1987;110000;CDU;2916;Álvaro Barreirinhas Cunhal
+1987;110000;CDU;3064;Octávio Floriano Rodrigues Pato
+1987;110000;CDU;2991;Herculano da Silva Pombo Marques Sequeira
+1987;110000;CDU;2923;António Anselmo Aníbal
+1987;110000;CDU;210;Jerónimo Carvalho de Sousa
+1987;110000;CDU;212;João Cerveira Corregedor Fonseca
+1987;110000;CDU;3035;Maria Luísa Rodrigues Amorim Garcia da Rosa
+1987;110000;CDU;236;Carlos Alberto Valle Gomes Carvalhas
+1987;110000;CDU;211;João Antonio Gonçalves Amaral
+1987;110000;CDU;3071;Rogério Paulo Sardinha de Sousa Moreira
+1987;110000;PRD;3067;António dos Santos Ramalho Eanes
+1987;110000;PRD;2953;Carlos Jorge Mendes Corrêa Gago
+1987;110000;PRD;3060;Natália de Oliveira Correia
+1987;110000;PRD;3080;Vasco da Gama Lopes Fernandes
+1987;110000;CDS;223;Adriano Jose Alves Moreira
+1987;110000;CDS;1429;Francisco Antonio Lucas Pires
+1987;120000;PSD;67;Joao Jose Silva Maças
+1987;120000;PS;193;Júlio Francisco Miranda Calha
+1987;120000;CDU;2968;Diamantino José Dias
+1987;130000;PSD;313;Mário Júlio Montalvão Machado
+1987;130000;PSD;114;Maria Leonor Couceiro Pizarro Beleza de Mendonça Tavares
+1987;130000;PSD;334;João Deus Rogado Salvador Pinheiro
+1987;130000;PSD;338;Alípio Barrosa Pereira Dias
+1987;130000;PSD;117;Maria Manuela Aguiar Dias Moreira
+1987;130000;PSD;3074;Rui Alberto Barradas do Amaral
+1987;130000;PSD;335;Arlindo Marques da Cunha
+1987;130000;PSD;108;Manuel Maria Moreira
+1987;130000;PSD;2964;Manuel Coelho dos Santos
+1987;130000;PSD;2940;Antonio Manuel Lopes Tavares
+1987;130000;PSD;56;Guido Orlando Freitas Rodrigues
+1987;130000;PSD;4809;José Nuno Borregana Meireles
+1987;130000;PSD;336;Luis Filipe Menezes Lopes
+1987;130000;PSD;74;Joaquim Vilela de Araújo
+1987;130000;PSD;125;Nuno Francisco Fernandes Delerue Alvim de Matos
+1987;130000;PSD;3026;António Augusto Lacerda de Queiroz
+1987;130000;PSD;22;António da Silva Bacelar
+1987;130000;PSD;1695;Manuel Ferreira Martins
+1987;130000;PSD;2969;Domingos Silva e Sousa
+1987;130000;PSD;24;Arlindo da Silva Andre Moreira
+1987;130000;PSD;7;Alberto Monteiro de Araújo
+1987;130000;PSD;34;Carlos Manuel de Oliveira da Silva
+1987;130000;PS;2935;António Cândido Miranda de Macedo
+1987;130000;PS;3053;Mario Manuel Cal Brandão
+1987;130000;PS;147;Antonio Almeida Santos
+1987;130000;PS;3085;João Rosado Correia
+1987;130000;PS;3005;Jorge Luís da Costa Catarino
+1987;130000;PS;3017;José Luís do Amaral Nunes
+1987;130000;PS;198;Manuel Antonio dos Santos
+1987;130000;PS;191;José Narciso Rodrigues de Miranda
+1987;130000;PS;1154;Maria Helena do Rego da Costa Salema Roseta
+1987;130000;PS;462;Alberto de Sousa Martins
+1987;130000;PS;202;Raúl Fernando Sousela da Costa Brito
+1987;130000;CDU;2954;Carlos Campos Rodrigues da Costa
+1987;130000;CDU;568;Raúl Fernandes de Morais e Castro
+1987;130000;CDU;2971;Edgar Maciel Almeida Correia
+1987;130000;CDU;807;António da Silva Mota
+1987;130000;CDS;1740;Basílio Adolfo de Mendonça Horta da Franca
+1987;130000;PRD;3076;José da Silva Lopes
+1987;140000;PSD;348;Luis Fernando de Mira Amaral
+1987;140000;PSD;2957;Carlos Mattos Chaves de Macedo
+1987;140000;PSD;50;Fernando dos Reis Condesso
+1987;140000;PSD;120;Mário Oliveira Mendes dos Santos
+1987;140000;PSD;124;Miguel Fernando Cassola de Miranda Relvas
+1987;140000;PSD;620;José Guilherme Pereira Coelho dos Reis
+1987;140000;PSD;121;Mario Silva Coutinho Albuquerque
+1987;140000;PS;458;Jorge Fernando Branco de Sampaio
+1987;140000;PS;179;Jorge Lacão Costa
+1987;140000;PS;188;Jose Manuel Oliveira Gameiro dos Santos
+1987;140000;PRD;2992;Hermínio Paiva Fernandes Martinho
+1987;140000;CDU;3066;Raimundo do Céu Cabral
+1987;150000;CDU;555;Domingos Abrantes Ferreira
+1987;150000;CDU;1627;Maria Amelia do Carmo Mota Santos
+1987;150000;CDU;3025;José Rodrigues Vitoriano
+1987;150000;CDU;2959;Carlos Manuel Ferreira da Paz Ramildes
+1987;150000;CDU;213;José Manuel Maia Nunes de Almeida
+1987;150000;CDU;219;Maria Odete Santos
+1987;150000;CDU;217;Manuel Rogério de Sousa Brito
+1987;150000;PSD;355;Carlos Alberto Martins Pimenta
+1987;150000;PSD;356;António Fernando Couto dos Santos
+1987;150000;PSD;71;Joaquim Eduardo Gomes
+1987;150000;PSD;237;Fernando Manuel Alves Cardoso Ferreira
+1987;150000;PSD;359;Francisco Mendes da Costa
+1987;150000;PSD;3063;Nuno Miguel Salgueiro Ferreira Silvestre
+1987;150000;PS;164;Eduardo Ribeiro Pereira
+1987;150000;PS;318;Antonio Poppe Lopes Cardoso
+1987;150000;PS;186;Jose Ernesto Figueira Reis
+1987;150000;PRD;148;António Alves Marques Júnior
+1987;160000;PSD;69;João Maria Leitão de Oliveira Martins
+1987;160000;PSD;73;Joaquim Maria Fernandes Marques
+1987;160000;PSD;57;Hilário Torres Azevedo Marques
+1987;160000;PSD;21;Antonio Roleira Marinho
+1987;160000;PSD;371;Americo Sequeira
+1987;160000;PS;233;Alberto Marques de Oliveira e Silva
+1987;170000;PSD;376;Luis Francisco Valente de Oliveira
+1987;170000;PSD;2967;Daniel Abílio Ferreira Bastos
+1987;170000;PSD;3002;João Maria Ferreira Teixeira
+1987;170000;PSD;47;Fernando Jose Antunes Gomes Pereira
+1987;170000;PSD;2006;Maria da Assunção Andrade Esteves
+1987;170000;PS;160;Carlos Cardoso Lage
+1987;180000;PSD;49;Fernando Monteiro do Amaral
+1987;180000;PSD;383;Jose Manuel Durao Barroso
+1987;180000;PSD;2931;António José Coelho de Araújo
+1987;180000;PSD;97;Luís António Martins
+1987;180000;PSD;77;José de Almeida Cesário
+1987;180000;PSD;2936;António Maria Oliveira de Matos
+1987;180000;PSD;3039;Manuel João Vaz Freixo
+1987;180000;PSD;3000;João Soares Pinto Montenegro
+1987;180000;PS;3068;Raúl Manuel Gouveia Bordalo Junqueiro
+1987;180000;PS;2907;Afonso Sequeira Abrantes
+1987;400000;PSD;390;João Bosco Soares Mota Amaral
+1987;400000;PSD;3021;José Mendes Melo Alves
+1987;400000;PSD;3079;José de Vargas Bulcão
+1987;400000;PSD;119;Mário Jorge Belo Maciel
+1987;400000;PS;2952;Carlos Manuel Martins do Vale César
+1987;300000;PSD;396;Alberto Joao Cardoso Gonçalves Jardim
+1987;300000;PSD;397;Manuel Filipe Correia de Jesus
+1987;300000;PSD;31;Carlos Lélis da Câmara Gonçalves
+1987;300000;PSD;37;Cecília Pita Catarino
+1987;300000;PS;1660;Jose Carlos Pinto Basto Mota Torres
+1987;800000;PSD;3059;Henrique Alberto Freitas do Nascimento Rodrigues
+1987;800000;PS;207;Victor Manuel Caio Roque
+1987;900000;PSD;100;Luís Manuel Costa Geraldes
+1987;900000;PSD;3029;Luís Amadeu Barradas Amaral
+1991;010000;PSD;79;José Ângelo Ferreira Correia
+1991;010000;PSD;92;Jose de Oliveira Costa
+1991;010000;PSD;248;Jose Manuel Alves Elias da Costa
+1991;010000;PSD;117;Maria Manuela Aguiar Dias Moreira
+1991;010000;PSD;104;Manuel Castro Almeida
+1991;010000;PSD;106;Manuel Joaquim Baptista Cardoso
+1991;010000;PSD;60;Jaime Gomes Milhomens
+1991;010000;PSD;4;Adérito Manuel Soares Campos
+1991;010000;PSD;85;José Júlio Carvalho Ribeiro
+1991;010000;PS;175;Joao Eduardo Coelho Ferraz de Abreu
+1991;010000;PS;234;Carlos Manuel Natividade da Costa Candal
+1991;010000;PS;184;José Barbosa Mota
+1991;010000;PS;200;Maria Teresa Doria Santa Clara Gomes
+1991;010000;CDS;225;José Girão Pereira
+1991;020000;PSD;249;José Mendes Bota
+1991;020000;PS;172;Helena de Melo Torres Marques
+1991;020000;CDU;218;Maria de Lourdes Dias Fernandes Hespanhol
+1991;020000;CDU;221;Miguel Urbano Tavares Rodrigues
+1991;030000;PSD;256;Eurico Silva Teixeira de Melo
+1991;030000;PSD;257;Isabel Maria Lucena Vasconcelos Cruz de Almeida Mota
+1991;030000;PSD;123;Miguel Bento Martins da Costa de Macedo e Silva
+1991;030000;PSD;258;Antonio Joaquim Bastos Marques Mendes
+1991;030000;PSD;69;João Maria Leitão de Oliveira Martins
+1991;030000;PSD;259;Amandio Santa Cruz Domingues Basto Oliveira
+1991;030000;PSD;269;José Mário de Lemos Damião
+1991;030000;PSD;260;Fernando Ribeiro dos Reis
+1991;030000;PSD;138;Virgílio de Oliveira Carneiro
+1991;030000;PSD;29;Carlos Alberto Lopes Pereira
+1991;030000;PS;462;Alberto de Sousa Martins
+1991;030000;PS;142;Alberto Arons Braga Carvalho
+1991;030000;PS;417;Fernando Ribeiro Moniz
+1991;030000;PS;152;António Fernandes da Silva Braga
+1991;030000;PS;262;Laurentino José Monteiro Castro Dias
+1991;030000;CDS;226;José Luis Nogueira de Brito
+1991;040000;PSD;270;Jose Albino da Silva Peneda
+1991;040000;PSD;40;Domingos Duarte Lima
+1991;040000;PSD;136;Telmo Jose Moreno
+1991;040000;PS;158;Armando António Martins Vara
+1991;050000;PSD;273;Carlos Alberto Pinto
+1991;050000;PSD;274;Jose Manuel Nunes Liberato
+1991;050000;PSD;54;Francisco Antunes da Silva
+1991;050000;PS;628;António Manuel de Oliveira Guterres
+1991;050000;PS;285;Jose Socrates Carvalho Pinto Sousa
+1991;060000;PSD;19;Antonio Moreira Barbosa De Melo
+1991;060000;PSD;105;Manuel da Costa Andrade
+1991;060000;PSD;112;Maria Fernanda Cardoso Correia da Mota Pinto
+1991;060000;PSD;280;Carlos Manuel Sousa Encarnaçao
+1991;060000;PSD;281;Alvaro Santos Amaro
+1991;060000;PSD;99;Luís Filipe Garrido Pais de Sousa
+1991;060000;PS;235;Manuel Alegre Melo Duarte
+1991;060000;PS;177;Joao Rui Gaspar Almeida
+1991;060000;PS;192;Jose Rodrigues Pereira Penedos
+1991;060000;PS;150;António Carlos Ribeiro Campos
+1991;070000;PSD;287;Joaquim Martins Ferreira Amaral
+1991;070000;PSD;288;Luís António Damásio Capoulas
+1991;070000;CDU;215;Lino Antonio Marques Carvalho
+1991;070000;PS;197;Luís Manuel Capoulas Santos
+1991;080000;PSD;293;Fernando Manuel Barbosa Faria de Oliveira
+1991;080000;PSD;72;Joaquim Manuel Cabrita Neto
+1991;080000;PSD;88;José Macário Custódio Correia
+1991;080000;PSD;14;António Joaquim Correia Vairinhos
+1991;080000;PSD;53;Filipe Manuel da Silva Abreu
+1991;080000;PS;196;Luís Filipe Nascimento Madeira
+1991;080000;PS;178;Joaquim Américo Fialho Anastácio
+1991;080000;PS;183;José Apolinário Nunes Portada
+1991;090000;PSD;300;Manuel Joaquim Dias Loureiro
+1991;090000;PSD;118;Marília Dulce Coelho Pires Morgado Raimundo
+1991;090000;PSD;96;Luís António Carrilho da Cunha
+1991;090000;PS;141;Abílio Aleixo Curto
+1991;100000;PSD;140;Vítor Pereira Crespo
+1991;100000;PSD;81;José Augusto Santos da Silva Marques
+1991;100000;PSD;305;Arlindo Gomes de Carvalho
+1991;100000;PSD;306;Álvaro José Brilhante Laborinho Lúcio
+1991;100000;PSD;62;João Álvaro Poças Santos
+1991;100000;PSD;27;Belarmino Henriques Correia
+1991;100000;PSD;261;Fernando Jose da Costa
+1991;100000;PS;165;Elisa Maria Ramos Damião
+1991;100000;PS;206;Rui Nascimento Rabaça Vieira
+1991;100000;PS;194;Júlio da Piedade Nunes Henriques
+1991;110000;PSD;312;Anibal Antonio Cavaco Silva
+1991;110000;PSD;313;Mário Júlio Montalvão Machado
+1991;110000;PSD;134;Rui Manuel Parente Chancerelle de Machete
+1991;110000;PSD;314;Antonio D'orey Capucho
+1991;110000;PSD;128;Pedro Manuel Cruz Roseta
+1991;110000;PSD;315;Pedro Miguel Santana Lopes
+1991;110000;PSD;9;Alvaro Roque Pinho Bissaia Barreto
+1991;110000;PSD;114;Maria Leonor Couceiro Pizarro Beleza de Mendonça Tavares
+1991;110000;PSD;131;Rui Carlos Alvarez Carp
+1991;110000;PSD;26;Arménio dos Santos
+1991;110000;PSD;129;Pedro Manuel Mamede Passos Coelho
+1991;110000;PSD;48;Fernando Jose Russo Roque Correia Afonso
+1991;110000;PSD;317;Maria Teresa Pinto Basto Gouveia
+1991;110000;PSD;73;Joaquim Maria Fernandes Marques
+1991;110000;PSD;137;Vasco Francisco Aguiar Miguel
+1991;110000;PSD;16;Antonio José Caeiro da Motta Veiga
+1991;110000;PSD;629;Pedro Augusto Cunha Pinto
+1991;110000;PSD;127;Pedro Domingos de Souza e Holstein Campilho
+1991;110000;PSD;319;Maria Manuela Dias Ferreira Leite
+1991;110000;PSD;66;João José Pedreira de Matos
+1991;110000;PSD;320;Antonio Costa de Albuquerque de Sousa Lara
+1991;110000;PSD;75;Jorge Paulo de Seabra Roque da Cunha
+1991;110000;PSD;111;Maria da Conceição Ulrich de Castro Pereira
+1991;110000;PSD;130;Rui Alberto Limpo Salvada
+1991;110000;PSD;98;Luís Carlos David Nobre
+1991;110000;PS;458;Jorge Fernando Branco de Sampaio
+1991;110000;PS;173;Jaime José Matos da Gama
+1991;110000;PS;459;João Cardona Gomes Cravinho
+1991;110000;PS;318;Antonio Poppe Lopes Cardoso
+1991;110000;PS;615;Raul Assunçao Pimenta Rego
+1991;110000;PS;203;Rogério da Conceição Serafim Martins
+1991;110000;PS;163;Eduardo Luiz Barreto Ferro Rodrigues
+1991;110000;PS;156;António Luís Santos da Costa
+1991;110000;PS;195;Leonor Coutinho Pereira Santos
+1991;110000;PS;174;João António Gomes Proença
+1991;110000;PS;205;Rui Antonio Ferreira Cunha
+1991;110000;PS;144;Alberto Manuel Avelino
+1991;110000;PS;162;Edite de Fátima Santos Marreiros Estrela
+1991;110000;PS;189;José Manuel Santos de Magalhães
+1991;110000;PS;148;António Alves Marques Júnior
+1991;110000;PS;185;José Eduardo Vera Cruz Jardim
+1991;110000;CDU;236;Carlos Alberto Valle Gomes Carvalhas
+1991;110000;CDU;555;Domingos Abrantes Ferreira
+1991;110000;CDU;210;Jerónimo Carvalho de Sousa
+1991;110000;CDU;231;Isabel Maria Almeida Castro
+1991;110000;CDU;211;João Antonio Gonçalves Amaral
+1991;110000;CDU;220;Mário António Baptista Tomé
+1991;110000;CDS;588;Diogo Pinto de Freitas do Amaral
+1991;110000;CDS;223;Adriano Jose Alves Moreira
+1991;110000;PSN;232;Manuel Sergio Vieira Cunha
+1991;120000;PSD;67;Joao Jose Silva Maças
+1991;120000;PSD;110;Maria da Conceição Figueira Rodrigues
+1991;120000;PS;193;Júlio Francisco Miranda Calha
+1991;130000;PSD;333;Joaquim Fernando Nogueira
+1991;130000;PSD;82;José Bernardo Veloso Falcão e Cunha
+1991;130000;PSD;334;João Deus Rogado Salvador Pinheiro
+1991;130000;PSD;335;Arlindo Marques da Cunha
+1991;130000;PSD;336;Luis Filipe Menezes Lopes
+1991;130000;PSD;78;José Álvaro Machado Pacheco Pereira
+1991;130000;PSD;337;Jose Vieira de Carvalho
+1991;130000;PSD;338;Alípio Barrosa Pereira Dias
+1991;130000;PSD;339;Jorge Avelino Braga de Macedo
+1991;130000;PSD;108;Manuel Maria Moreira
+1991;130000;PSD;103;Manuel Antero da Cunha Pinto
+1991;130000;PSD;23;Aristides Alves do Nascimento Teixeira
+1991;130000;PSD;56;Guido Orlando Freitas Rodrigues
+1991;130000;PSD;32;Carlos Manuel Duarte Oliveira
+1991;130000;PSD;125;Nuno Francisco Fernandes Delerue Alvim de Matos
+1991;130000;PSD;132;Rui Fernando da Silva Rio
+1991;130000;PSD;89;José Manuel Borregana Meireles
+1991;130000;PSD;7;Alberto Monteiro de Araújo
+1991;130000;PSD;5;Adriano da Silva Pinto
+1991;130000;PSD;34;Carlos Manuel de Oliveira da Silva
+1991;130000;PSD;100;Luís Manuel Costa Geraldes
+1991;130000;PS;147;Antonio Almeida Santos
+1991;130000;PS;160;Carlos Cardoso Lage
+1991;130000;PS;198;Manuel Antonio dos Santos
+1991;130000;PS;191;José Narciso Rodrigues de Miranda
+1991;130000;PS;478;Joaquim Cavaqueiro Mestre
+1991;130000;PS;199;Maria Julieta Ferreira Baptista Sampaio
+1991;130000;PS;170;Guilherme Valdemar Pereira D'oliveira Martins
+1991;130000;PS;187;José Manuel Lello Ribeiro de Almeida
+1991;130000;PS;155;António José Martins Seguro
+1991;130000;PS;181;Jose Alberto Rebelo dos Reis Lamego
+1991;130000;PS;176;João Maria de Lemos de Menezes Ferreira
+1991;130000;PS;202;Raúl Fernando Sousela da Costa Brito
+1991;130000;PS;171;Gustavo Rodrigues Pimenta
+1991;130000;CDS;228;Manuel Tomas Cortez Rodrigues Queiro
+1991;130000;CDU;216;Luis Manuel Silva Viana Sá
+1991;130000;CDU;568;Raúl Fernandes de Morais e Castro
+1991;140000;PSD;348;Luis Fernando de Mira Amaral
+1991;140000;PSD;94;Leonardo Eugenio Ribeiro de Almeida
+1991;140000;PSD;35;Carlos Miguel Maximiano Almeida Coelho
+1991;140000;PSD;124;Miguel Fernando Cassola de Miranda Relvas
+1991;140000;PSD;43;Eduardo Alfredo de Carvalho Pereira da Silva
+1991;140000;PSD;50;Fernando dos Reis Condesso
+1991;140000;PS;179;Jorge Lacão Costa
+1991;140000;PS;143;Alberto Bernardes Costa
+1991;140000;PS;188;Jose Manuel Oliveira Gameiro dos Santos
+1991;140000;CDU;208;Agostinho Nuno de Azevedo Ferreira Lopes
+1991;150000;PSD;355;Carlos Alberto Martins Pimenta
+1991;150000;PSD;356;António Fernando Couto dos Santos
+1991;150000;PSD;521;Maria Margarida da Costa e Silva Pereira Taveira de Sousa
+1991;150000;PSD;71;Joaquim Eduardo Gomes
+1991;150000;PSD;237;Fernando Manuel Alves Cardoso Ferreira
+1991;150000;PSD;17;António Manuel Fernandes Alves
+1991;150000;PS;505;Jose Manuel Torres Couto
+1991;150000;PS;506;Manuel da Mata de Cáceres
+1991;150000;PS;164;Eduardo Ribeiro Pereira
+1991;150000;PS;146;Ana Maria Dias Bettencourt
+1991;150000;PS;507;Joel Eduardo Neves Hasse Ferreira
+1991;150000;CDU;222;Octávio Augusto Teixeira
+1991;150000;CDU;213;José Manuel Maia Nunes de Almeida
+1991;150000;CDU;230;André Valente Martins
+1991;150000;CDU;219;Maria Odete Santos
+1991;150000;CDU;217;Manuel Rogério de Sousa Brito
+1991;160000;PSD;370;Luis Manuel Gonçalves Marques Mendes
+1991;160000;PSD;21;Antonio Roleira Marinho
+1991;160000;PSD;107;Manuel de Lima Amorim
+1991;160000;PSD;238;Antonio Carvalho Martins
+1991;160000;PS;233;Alberto Marques de Oliveira e Silva
+1991;160000;PS;169;Fernando Manuel Lucio Marques da Costa
+1991;170000;PSD;376;Luis Francisco Valente de Oliveira
+1991;170000;PSD;377;Nuno Manuel Franco Ribeiro da Silva
+1991;170000;PSD;83;José Fortunato Freitas Costa Leite
+1991;170000;PSD;47;Fernando Jose Antunes Gomes Pereira
+1991;170000;PS;166;Eurico Jose Palheiros de Carvalho Figueiredo
+1991;170000;PS;149;Antonio Alves Martinho
+1991;180000;PSD;383;Jose Manuel Durao Barroso
+1991;180000;PSD;49;Fernando Monteiro do Amaral
+1991;180000;PSD;384;Jose Luis Campos Vieira Castro
+1991;180000;PSD;97;Luís António Martins
+1991;180000;PSD;46;Fernando Carlos Branco Marques de Andrade
+1991;180000;PSD;77;José de Almeida Cesário
+1991;180000;PSD;122;Melchior Ribeiro Pereira Moreira
+1991;180000;PS;153;António Fernando Correia de Campos
+1991;180000;PS;201;Mário Manuel Videira Lopes
+1991;400000;PSD;390;João Bosco Soares Mota Amaral
+1991;400000;PSD;84;Jose Guilherme Reis Leite
+1991;400000;PSD;119;Mário Jorge Belo Maciel
+1991;400000;PSD;109;Manuel da Silva Azevedo
+1991;400000;PS;182;Jose Antonio Martins Goulart
+1991;300000;PSD;396;Alberto Joao Cardoso Gonçalves Jardim
+1991;300000;PSD;397;Manuel Filipe Correia de Jesus
+1991;300000;PSD;618;Guilherme Henrique Valente Rodrigues da Silva
+1991;300000;PSD;31;Carlos Lélis da Câmara Gonçalves
+1991;300000;PS;619;Emanuel Vasconcelos Jardim Fernandes
+1991;800000;PSD;93;Jose Pereira Lopes
+1991;800000;PS;207;Victor Manuel Caio Roque
+1991;900000;PSD;20;Antonio Paulo Martins Pereira Coelho
+1991;900000;PSD;36;Carlos Miguel de Valleré Pinheiro de Oliveira

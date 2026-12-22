@@ -8,6 +8,10 @@ pressupõem eleição) a começar nos dias à volta do início da legislatura. O
 e substitutos temporários ficam de fora. Em cada círculo corta-se pelo número oficial
 de mandatos dos resultados da SGMAI (nas legislaturas antigas o Parlamento regista
 como "Efetivo" também quem entrou logo a seguir).
+
+De 1975 a 1991 os registos do Parlamento têm círculos trocados e nomes em falta: a lista de
+eleitos vem da relação oficial da CNE (scripts/eleitos_cne.txt) e o Parlamento só dá o nome
+parlamentar, o grupo e o estado do mandato no início (3 = sem registo de ter ocupado o lugar).
 """
 import datetime as dt
 import glob, json, os, re, unicodedata
@@ -29,6 +33,9 @@ CIRC = {
     "ACORES": "400000", "ANGRA DO HEROISMO": "400000", "HORTA": "400000", "PONTA DELGADA": "400000",
     "EMIGRACAO": "600000", "EUROPA": "800000", "FORA DA EUROPA": "900000",
 }
+
+
+CIRC_NAME = {"600000": "Emigração", "700000": "Macau", "710000": "Moçambique"}
 
 
 def norm(s: str) -> str:
@@ -53,7 +60,76 @@ def seats_by_circle(e: dict) -> dict:
     return out
 
 
+# partidos que concorreram em cada coligação (para mostrar o partido de cada deputado)
+COALITION = {"AD": {"PSD", "CDS", "PPM", "DR"}, "FRS": {"PS", "UEDS", "ASDI"}, "APU": {"PCP", "MDP/CDE", "PEV"}, "CDU": {"PCP", "PEV", "ID", "MDP/CDE", "Indep"}}
+LIST_NAME = {"MDP": "MDP/CDE"}
+# nome por que são conhecidos os eleitos sem registo no Parlamento
+SHORT = {"Jorge de Carvalho Sá Borges": "Jorge Sá Borges", "José Maria Barbosa de Magalhães Godinho": "José Magalhães Godinho",
+         "Francisco José Cruz Pereira de Moura": "Francisco Pereira de Moura", "João Carneiro de Moura Pulido Valente": "João Pulido Valente",
+         "António Fernandes Areias": "António Areias", "Vasco Navarro da Graça Moura": "Vasco Graça Moura", "Pedro dos Santos Soares": "Pedro Soares"}
+
+
+def load_official() -> dict:
+    out = {}
+    with open(os.path.join(ROOT, "scripts", "eleitos_cne.txt"), encoding="utf8") as fh:
+        for line in fh:
+            if line.strip() and not line.startswith("#"):
+                y, c, g, i, n = line.rstrip("\n").split(";")
+                out.setdefault("AR-" + y, []).append((c, g, int(i), n))
+    return out
+
+
+def from_official(e: dict, rows: list, leg: dict, legs: list, report: list) -> list:
+    """Lista final de uma eleição a partir da relação oficial; falha se não bater com os mandatos."""
+    official, got = {}, {}
+    names = e["parties"]
+    for src in ("distrito", "mundo"):
+        for code, r in (e.get(src) or {}).items():
+            if code == "600000" and "800000" in (e.get("mundo") or {}):
+                continue
+            for p, n in r.get("m") or []:
+                g = {"PPD/PSD": "PSD", "P.S.": "PS", "PCP-PEV": "CDU"}.get(names[p], names[p])
+                if n:
+                    official[code, g] = n
+    for c, g, _, _ in rows:
+        got[c, g] = got.get((c, g), 0) + 1
+    if official != got:
+        raise ValueError(f"{e['id']}: relação de eleitos diferente dos mandatos: {set(official.items()) ^ set(got.items())}")
+    ini, year = leg["ini"], int(e["date"][:4])
+    # em 1983 a UEDS e a ASDI concorreram nas listas do PS
+    accept = {**COALITION, **({"PS": {"PS", "UEDS", "ASDI"}} if year == 1983 else {})}
+    people = {}
+    for l in legs:
+        for dep in l["j"]["Deputados"]:
+            people.setdefault(int(dep["DepCadId"]), []).append((l, dep))
+    deps = []
+    for k, (c, g, i, full) in enumerate(rows):
+        recs = people.get(i, [])
+        best = None
+        for l, dep in recs:
+            for s in (dep.get("DepSituacao") or []) if l is leg else []:
+                st, start = ELECTED.get(s.get("sioDes")), d(s.get("sioDtInicio"))
+                if st is not None and start and -15 <= (start - ini).days <= 30 and (best is None or (start, st) < best):
+                    best = (start, st)
+        # grupo parlamentar mais próximo do início da legislatura, desde que seja da lista por que foi eleito
+        gps = []
+        for l, dep in recs:
+            for x in dep.get("DepGP") or []:
+                a, b, p = d(x.get("gpDtInicio")), d(x.get("gpDtFim")), x.get("gpSigla") or ""
+                p = "PSD" if p == "PPD" and year >= 1979 else p
+                if a and p in accept.get(g, ()):
+                    gps.append((0 if a <= ini + dt.timedelta(days=3) and (not b or b >= ini) else min(abs((a - ini).days), abs(((b or a) - ini).days)), p))
+        gp = min(gps)[1] if gps else LIST_NAME.get(g, g)
+        if g in COALITION and not gps:
+            report.append(f"    {e['id']} {c} {full}: sem partido conhecido, fica {g}")
+        near = min(recs, key=lambda r: abs((r[0]["ini"] - ini).days))[1] if recs else None
+        name = (near.get("DepNomeParlamentar") or full) if near else SHORT.get(full, full)
+        deps.append({"id": i or -(k + 1), "n": name, "f": full, "c": c, "g": gp, "s": best[1] if best else 3})
+    return deps
+
+
 def main():
+    official = load_official()
     os.makedirs(OUT, exist_ok=True)
     legs = []
     for f in glob.glob(os.path.join(RAW, "InformacaoBase*_json.txt")):
@@ -117,11 +193,13 @@ def main():
             if n and len(lst) != n:
                 notes.append(f"{code} {len(lst)}/{n}")
             deps += lst
+        if e["id"] in official:
+            deps, notes = from_official(e, official[e["id"]], leg, legs, report), []
         total = sum(cap.values()) if cap else None
         report.append(f"{e['id']} -> {leg['antiga']}: {len(deps)} deputados (oficial {total}) {' '.join(notes)}")
         circs = {}
         for c in deps:
-            circs.setdefault(c["c"], c["cn"])
+            circs.setdefault(c["c"], c.get("cn") or CIRC_NAME.get(c["c"], ""))
         out = {
             "election": e["id"], "leg": leg["sigla"], "legAntiga": leg["antiga"], "inicio": ini.isoformat(),
             "circulos": circs,

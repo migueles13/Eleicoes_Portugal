@@ -7,9 +7,9 @@ type Dep = [number, string, string, string, string, number];
 type DepFile = { election: string; leg: string; legAntiga: string; inicio: string; circulos: Record<string, string>; deps: Dep[]; kind?: "PE" };
 
 const LEG_NAME = (f: DepFile) => (f.kind === "PE" ? f.leg : f.leg === "Cons" ? "Assembleia Constituinte" : `${f.leg} Legislatura`);
-const CIRC_EXTRA: Record<string, string> = { "800000": "Europa", "900000": "Fora da Europa", "600000": "Emigração", "700000": "Outros círculos" };
+const CIRC_EXTRA: Record<string, string> = { "800000": "Europa", "900000": "Fora da Europa", "600000": "Emigração", "700000": "Macau", "710000": "Moçambique" };
 const circName = (f: DepFile, c: string) => DISTRICTS[c] || CIRC_EXTRA[c] || f.circulos[c] || c;
-const STATUS: Record<number, string> = { 1: "Mandato suspenso no início (ex.: membro do Governo)", 2: "Renunciou ou desistiu no início" };
+const STATUS: Record<number, string> = { 1: "Mandato suspenso no início (ex.: membro do Governo)", 2: "Renunciou ou desistiu no início", 3: "Sem registo de ter ocupado o lugar no início" };
 // nomes dos grupos parlamentares mais comuns
 const GP_NAME: Record<string, string> = { PCP: "PCP (CDU)", PEV: "PEV (CDU)", "CDS-PP": "CDS-PP", L: "Livre", CH: "Chega", "PPD/PSD.CDS-PP": "Força Portugal (PSD/CDS)", AD: "AD (PSD/CDS)" };
 
@@ -46,7 +46,7 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
   }, [inCircle, party, q, parties]);
   const pe = data?.kind === "PE";
   const photoUrl = (id: number) => (pe ? `https://www.europarl.europa.eu/mepphoto/${id}.jpg` : fotos.has(id) ? `${import.meta.env.BASE_URL}img/dep/${id}.webp` : null);
-  const profileUrl = (id: number) => (pe ? `https://www.europarl.europa.eu/meps/pt/${id}` : `https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=${id}`);
+  const profileUrl = (id: number) => (id < 0 ? undefined : pe ? `https://www.europarl.europa.eu/meps/pt/${id}` : `https://www.parlamento.pt/DeputadoGP/Paginas/Biografia.aspx?BID=${id}`);
   const circles = useMemo(() => (data ? Object.keys(data.circulos).sort((a, b) => circName(data, a).localeCompare(circName(data, b), "pt")) : []), [data]);
 
   return (
@@ -93,7 +93,7 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
 
             <div className="deps-grid">
               {shown.map((d) => (
-                <a key={d[0]} className="dep-card glass" href={profileUrl(d[0])} target="_blank" rel="noreferrer" title={pe ? "Perfil no site do Parlamento Europeu" : "Biografia no site do Parlamento"} style={{ ["--c" as any]: partyColor(d[4]) }}>
+                <a key={d[0]} className="dep-card glass" href={profileUrl(d[0])} target="_blank" rel="noreferrer" title={d[0] < 0 ? "Sem biografia no site do Parlamento" : pe ? "Perfil no site do Parlamento Europeu" : "Biografia no site do Parlamento"} style={{ ["--c" as any]: partyColor(d[4]) }}>
                   <div className="dep-photo">
                     {photoUrl(d[0]) ? (
                       <img src={photoUrl(d[0])!} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = "none")} />
@@ -123,8 +123,9 @@ export default function DeputadosPage({ el, circle, onCircle, onClose }: Props) 
             ) : (
             <div className="muted small deps-note">
               Fonte: Assembleia da República — dados abertos ("Informação base" de cada legislatura); fotografias do site do Parlamento.
-              Mostram-se os deputados eleitos no início da legislatura (não os substitutos que entraram depois). Nas legislaturas
-              anteriores a 1983 e em 1991 a lista pode ter alguns nomes em falta, porque os registos dessa época são incompletos.
+              Mostram-se os deputados eleitos no início da legislatura (não os substitutos que entraram depois).
+              {el.year <= 1991 && <> De 1975 a 1991, a lista de eleitos é a relação oficial da Comissão Nacional de Eleições, publicada
+              no jornal oficial; alguns eleitos, muitos deles membros do Governo, não chegaram a ocupar o lugar no início.</>}
             </div>
             )}
           </>

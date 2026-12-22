@@ -59,6 +59,7 @@ nova e atualizar no fim de cada tarefa que mude o estado.
   estrangeiro AR 1975–1991 da CNE (`parse_cne`, `CNE_1975`; ficheiros em `data-raw/cne/`); códigos de freguesia com letras (ex.: `0302FA`) são válidos.
 - Geometria: `npm run geo` (CAOP 2012/2024/2025 da DGT; CAOP 2025 do GeoPackage, via `gpkg2geojson.py`).
 - Deputados AR: `fetch_parlamento.py`, `build_deputados.py`, `fetch_fotos_deputados.py` → `public/data/deputados/AR-*.json`.
+  De 1975 a 1991 os eleitos vêm de `scripts/eleitos_cne.txt` (relação oficial da CNE), não dos dados do Parlamento.
 - Eurodeputados: `build_eurodeputados.py`. Presidentes de câmara: `build_presidentes_camara.py` + `fetch_fotos_autarcas.py`.
 - Fotos dos candidatos presidenciais: `fetch_photos_pr.py`.
 

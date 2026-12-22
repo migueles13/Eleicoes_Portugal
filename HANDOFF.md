@@ -4,7 +4,7 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Onde está o projeto
 - Site publicado e a funcionar: https://migueles13.github.io/Eleicoes_Portugal/
-- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Emigração nas Legislativas de 1975 a 1991".
+- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Deputados de 1975 a 1991 pela relação oficial de eleitos".
 - Cada push para `main` publica sozinho; os últimos deploys nas Actions passaram todos.
 
 ## O que já existe
@@ -16,7 +16,15 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - Presidente da câmara eleito nas autárquicas 2013–2025.
 - Versão para telemóvel (folhas que sobem de baixo).
 
-## Últimas alterações (sessão de 20–21 de dezembro)
+## Últimas alterações (sessão de 20–22 de dezembro)
+- Deputados de 1975 a 1991: a lista passou a ser a relação oficial de eleitos (Diário da República, `scripts/eleitos_cne.txt`,
+  1993 nomes) e não a dos dados do Parlamento, que trocavam círculos, omitiam eleitos (ex.: Mário Soares em 1979) e
+  incluíam substitutos. O Parlamento continua a dar nome parlamentar, partido, estado e fotografia. `build_deputados.py`
+  recusa a relação se não bater com os mandatos por círculo e partido.
+  - Os PDF são digitalizados: lidos com o OCR do Windows (1975 transcrito à mão) e cruzados com os nomes do Parlamento.
+  - Estado 3 = "Sem registo de ter ocupado o lugar no início" (sobretudo membros do Governo). 7 eleitos de 1975 não existem
+    nos dados do Parlamento: ids negativos, sem ligação nem fotografia.
+  - Gralha do Diário em 1991 (Braga, PS): "Fernando Ribeiro Martins" é Fernando Ribeiro Moniz.
 - Legislativas de 1975 a 1991 com os círculos do estrangeiro: o país mostra 250/263/250/230 deputados. Fonte: Comissão
   Nacional de Eleições (`data-raw/cne/`, lido por `parse_cne`). 1975 só existe em PDF digitalizado e foi transcrito à mão
   (`CNE_1975`: Emigração, Macau e Moçambique). Todas as linhas somam os votantes (o leitor recusa as que não somem) e os
@@ -50,10 +58,7 @@ Atualizado a 21 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - `0f97e3d` `CLAUDE.md` criado.
 
 ## Lacunas conhecidas (por ordem de impacto; nenhuma foi pedida ainda: o utilizador decide)
-1. **Lista de deputados de 1975 a 1991 incompleta em alguns anos** (dados do Parlamento): 249 em 1975, 261 em 1976, 244 em
-   1979, 247 em 1980 e 229 em 1991, em vez de 250/263/250/250/230. Em 1975, a deputada do PS que aparece em
-   "Outros círculos" deve ser a de Moçambique. O mapa oficial da CNE (`resultados_ar_<ano>.pdf`) traz a relação dos eleitos.
-2. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
+1. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral; regionais anteriores a 2007
    (o separador Regionais foi retirado).
 
 ## Como verificar rapidamente que nada se estragou

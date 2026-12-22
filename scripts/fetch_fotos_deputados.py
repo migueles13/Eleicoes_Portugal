@@ -22,7 +22,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     ids = set()
     for f in glob.glob(os.path.join(DEPS, "AR-*.json")):
-        ids |= {d[0] for d in json.load(open(f, encoding="utf8"))["deps"]}
+        ids |= {d[0] for d in json.load(open(f, encoding="utf8"))["deps"] if d[0] > 0}
     missing = set(open(MISS).read().split()) if os.path.exists(MISS) else set()
     todo = sorted(i for i in ids if not os.path.exists(os.path.join(OUT, f"{i}.webp")) and str(i) not in missing)
     print(len(ids), "deputados;", len(todo), "por descarregar", flush=True)
