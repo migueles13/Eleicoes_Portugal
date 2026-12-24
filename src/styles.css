@@ -83,6 +83,7 @@ a { color: var(--acc); text-decoration: none; }
 .search:focus-within { border-color: rgba(94, 234, 212, 0.5); box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.1); }
 .search input { flex: 1; background: none; border: 0; outline: 0; color: var(--txt); font-size: 14px; }
 .clear { color: var(--muted); font-size: 18px; }
+.inset-label { fill: rgba(255, 255, 255, 0.5); font-size: calc(11px / var(--k, 1)); letter-spacing: 0.02em; }
 .levels { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 10px; }
 .chip { padding: 5px 10px; border-radius: 999px; font-size: 12.5px; border: 1px solid var(--line); color: #c3cbd8; }
 .chip:hover { border-color: var(--line2); color: #fff; }
@@ -176,6 +177,7 @@ a { color: var(--acc); text-decoration: none; }
 .seg button { padding: 6px 12px; border-radius: 8px; font-size: 13px; color: #b8c1d1; white-space: nowrap; }
 .seg button.on { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .seg.small button { font-size: 12px; padding: 5px 10px; }
+.region-seg button { min-width: 96px; font-weight: 600; }
 .legend { position: absolute; z-index: 10; left: 370px; bottom: 132px; padding: 10px 12px; max-width: 300px; }
 .legend-h { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
 .legend-items { display: flex; flex-direction: column; gap: 2px; }

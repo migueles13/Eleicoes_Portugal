@@ -141,6 +141,9 @@ const PRETTY: Record<string, string> = {
   "PAF.PPD/PSD.CDS-PP": "Portugal à Frente (PSD/CDS)", // Legislativas de 2015
   "AP.PPD/PSD.CDS-PP": "Aliança Portugal (PSD/CDS)", // Europeias de 2014
   "MP.PPD/PSD.CDS-PP": "Madeira Primeiro (PSD/CDS)", // Legislativas de 2022, só na Madeira
+  "SM.PPD/PSD.CDS-PP": "Somos Madeira (PSD/CDS)", // Regionais da Madeira de 2023
+  "RA.PPD/PSD.CDS-PP.PPM": "PSD/CDS/PPM", // Regionais dos Açores de 2024
+  "PS-PTP-PAN-MPT": "Mudança (PS/PTP/PAN/MPT)", // Regionais da Madeira de 2015
   "PPD/PSD.CDS-PP.PPM": "AD (PSD/CDS/PPM)",
   "PPD/PSD.CDS.PPM": "AD (PSD/CDS/PPM)",
   "PPD/PSD": "PSD",
@@ -171,6 +174,7 @@ const GROUP_NAMES: Record<string, string> = {
   "PAF.PPD/PSD.CDS-PP": "Portugal à Frente",
   "AP.PPD/PSD.CDS-PP": "Aliança Portugal",
   "MP.PPD/PSD.CDS-PP": "Madeira Primeiro",
+  "SM.PPD/PSD.CDS-PP": "Somos Madeira",
 };
 export function groupLabel(g: string): string {
   return GROUP_NAMES[g] || partyLabel(g);

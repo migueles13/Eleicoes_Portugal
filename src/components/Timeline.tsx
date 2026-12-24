@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import type { ElectionMeta } from "../lib/data";
+import { REGIONS, type ElectionMeta, type RegionType } from "../lib/data";
 import { partyColor, partyLabel, family, FAMILY_NAMES } from "../lib/parties";
 import type { Tab } from "../App";
 
-type Props = { list: ElectionMeta[]; current?: ElectionMeta; onPick: (id: string) => void; tab: Tab };
+type Props = { list: ElectionMeta[]; current?: ElectionMeta; onPick: (id: string) => void; tab: Tab; onRegion: (r: RegionType) => void };
 
 const BODIES = [
   { id: "CM", label: "Câmara Municipal" },
@@ -16,6 +16,8 @@ function shortLead(l: string) {
   if (l.startsWith("FP.")) return "FP";
   if (l.startsWith("AP.")) return "AP";
   if (l.startsWith("MP.")) return "MP";
+  if (l.startsWith("SM.")) return "Somos M.";
+  if (l.startsWith("RA.")) return "PSD/CDS";
   const f = family(l);
   if (f === "PSD") return /CDS|^AD$/.test(l) ? "AD" : "PSD";
   if (FAMILY_NAMES[f] && f !== "OTHER" && f !== "IND" && f.length <= 6) return f === "CDU" && /APU|FEPU/.test(l) ? l : f;
@@ -23,7 +25,7 @@ function shortLead(l: string) {
   return lab.split(" ").slice(-1)[0];
 }
 
-export default function Timeline({ list, current, onPick, tab }: Props) {
+export default function Timeline({ list, current, onPick, tab, onRegion }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const body = current?.body;
   let items = list;
@@ -55,6 +57,13 @@ export default function Timeline({ list, current, onPick, tab }: Props) {
             >
               {b.label}
             </button>
+          ))}
+        </div>
+      )}
+      {tab === "RG" && (
+        <div className="seg small region-seg" role="group" aria-label="Região">
+          {(Object.keys(REGIONS) as RegionType[]).map((r) => (
+            <button key={r} className={current?.type === r ? "on" : ""} aria-pressed={current?.type === r} onClick={() => onRegion(r)}>{REGIONS[r].name}</button>
           ))}
         </div>
       )}

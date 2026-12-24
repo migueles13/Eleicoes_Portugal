@@ -1,16 +1,19 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { geoPath, geoNaturalEarth1, geoCentroid, type GeoProjection } from "d3-geo";
+import { geoPath, geoNaturalEarth1, geoCentroid, type GeoPermissibleObjects } from "d3-geo";
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior } from "d3-zoom";
 import { select } from "d3-selection";
 import "d3-transition";
 // @ts-ignore - sem tipos para a projeção composta
 import { geoConicConformalPortugal } from "d3-composite-projections";
 import type { Geo } from "../lib/data";
+import { regionProjection, mainPart } from "../lib/regionProjection";
 
 type Props = {
   features: Geo | null;
   /** geometria leve usada para enquadrar o mapa (todos os níveis ficam com a mesma projeção) */
   fitTo?: Geo | null;
+  /** regionais: mostra só a Madeira ("3") ou os Açores ("4"), com projeção própria */
+  region?: "3" | "4";
   overlay?: Geo | null; // fronteiras sobrepostas (ex.: concelhos sobre freguesias)
   fills: Map<string, string>;
   world?: boolean;
@@ -28,7 +31,7 @@ type Props = {
 };
 export type Insets = { t: number; r: number; b: number; l: number };
 
-export default function MapView({ features, fitTo, overlay, fills, world, selected, focus, onHover, onClick, insets, viewInsets, showZoom = true, compact = false }: Props) {
+export default function MapView({ features, fitTo, region, overlay, fills, world, selected, focus, onHover, onClick, insets, viewInsets, showZoom = true, compact = false }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const gRef = useRef<SVGGElement>(null);
@@ -58,22 +61,24 @@ export default function MapView({ features, fitTo, overlay, fills, world, select
     return () => ro.disconnect();
   }, []);
 
-  const projection: GeoProjection | null = useMemo(() => {
+  // projeção (nacional composta, mundo ou de uma região) e as caixas de ilhas deslocadas que ela tiver
+  const view = useMemo(() => {
     if (!features) return null;
     const { w, h } = size;
     // deixa espaço para os painéis flutuantes
     const { l: padL, r: padR, t: padT, b: padB } = insets;
     const box: [[number, number], [number, number]] = [[padL, padT], [Math.max(padL + 200, w - padR), Math.max(padT + 200, h - padB)]];
-    if (world) {
-      return geoNaturalEarth1().fitExtent(box, { type: "Sphere" } as any);
-    }
+    if (world) return { projection: geoNaturalEarth1().fitExtent(box, { type: "Sphere" } as any), boxes: [] };
+    if (region) return regionProjection(region, box);
     // enquadra sempre pelo mesmo contorno leve (distritos): igual em todos os níveis e muito mais rápido
     const base = fitTo || features;
     const p = geoConicConformalPortugal();
     const fit = compact ? { type: "FeatureCollection", features: base.features.filter((f) => geoCentroid(f as any)[0] > -20) } : base;
     p.fitExtent(box, fit as any);
-    return p;
-  }, [world ? features : fitTo || features, !features, size, world, compact, insets.t, insets.r, insets.b, insets.l]);
+    return { projection: p, boxes: [] };
+  }, [world ? features : fitTo || features, !features, size, world, region, compact, insets.t, insets.r, insets.b, insets.l]);
+
+  const projection = view?.projection || null;
 
   // 1 casa decimal chega (píxeis): caminhos ~3x mais curtos para o browser
   const pathGen = useMemo(() => (projection ? geoPath(projection).digits(1) : null), [projection]);
@@ -110,6 +115,7 @@ export default function MapView({ features, fitTo, overlay, fills, world, select
         const { k, x, y } = ev.transform;
         if (!isFinite(k) || !isFinite(x) || !isFinite(y)) return;
         gRef.current?.setAttribute("transform", ev.transform.toString());
+        gRef.current?.style.setProperty("--k", String(k)); // letras do mapa com tamanho constante
         const b = ev.transform.k > 6;
         if (b !== bigRef.current) {
           bigRef.current = b;
@@ -136,14 +142,14 @@ export default function MapView({ features, fitTo, overlay, fills, world, select
     }
     const f = features.features.find((x) => x.properties.id === focus) || overlay?.features.find((x) => x.properties.id === focus);
     if (!f) return;
-    const [[x0, y0], [x1, y1]] = pathGen.bounds(f as any);
+    const [[x0, y0], [x1, y1]] = pathGen.bounds((region ? mainPart(f) : f) as GeoPermissibleObjects);
     if (![x0, y0, x1, y1].every(isFinite)) return;
     const { w, h } = size;
     const v = viewInsets || insets;
     const vw = Math.max(120, w - v.l - v.r), vh = Math.max(120, h - v.t - v.b);
     const cx = v.l + vw / 2, cy = v.t + vh / 2;
     // mesmo enquadramento de antes no desktop, mas sem sair da área visível (telemóvel)
-    const s = Math.min(world ? 8 : 9, 0.45 / Math.max((x1 - x0) / w, (y1 - y0) / h), 0.7 / Math.max((x1 - x0) / vw, (y1 - y0) / vh));
+    const s = Math.min(world ? 8 : region ? 20 : 9, 0.45 / Math.max((x1 - x0) / w, (y1 - y0) / h), 0.7 / Math.max((x1 - x0) / vw, (y1 - y0) / vh));
     const t = zoomIdentity.translate(cx, cy).scale(Math.max(1, s)).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
     svg.transition().duration(900).call(zoomRef.current.transform as any, t);
   }, [focus, features, overlay, pathGen, size, world, viewInsets?.t, viewInsets?.b]);
@@ -182,6 +188,12 @@ export default function MapView({ features, fitTo, overlay, fills, world, select
               ))}
             </g>
           )}
+          {view?.boxes.map((b) => (
+            <g key={b.label} pointerEvents="none">
+              <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={4} className="inset-border" strokeWidth={sw * 1.5} />
+              <text x={b.x} y={b.y} dy="-0.5em" className="inset-label">{b.label}</text>
+            </g>
+          ))}
           {insetBorders && <path d={insetBorders} className="inset-border" strokeWidth={sw * 1.5} />}
         </g>
       </svg>

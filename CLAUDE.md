@@ -30,13 +30,17 @@ nova e atualizar no fim de cada tarefa que mude o estado.
   (fotos oficiais do Parlamento e do Parlamento Europeu).
 
 ## Estrutura
-- `src/App.tsx` — estado global, separadores (AR, PR, AL, PE, HIST, NEXT), hash `#/<eleição>/<nível>/<nível>:<código>[/deputados]`.
+- `src/App.tsx` — estado global, separadores (AR, PR, AL, PE, RG, HIST, NEXT), hash `#/<eleição>/<nível>/<nível>:<código>[/deputados]`.
   O hash é lido no `hashchange` (`apply`) e escrito com `history.replaceState`.
-  Vista por omissão: AL → concelho; AR/PR/PE → distrito (`defaultLevel`). Telemóvel ≤ 1100 px (folhas em baixo);
+  Vista por omissão: AL → concelho; AR/PR/PE → distrito; regionais → ilha (Açores) ou concelho (Madeira) (`defaultLevel`).
+  Regionais (`RG`): a região vem do tipo da eleição (`ALRAA`/`ALRAM`, `REGIONS` em `data.ts`); `cut` deixa no mapa só os
+  territórios dela e `keepSel`/`hasLevel` limpam seleções e níveis que não existem na eleição. Telemóvel ≤ 1100 px (folhas em baixo);
   o painel do browser costuma ficar abaixo disso, por isso os resultados abrem no botão de baixo.
 - `src/components/MapView.tsx` — D3 + SVG; camada `Regions` memorizada (não redesenhar a cada rato/zoom),
   projeção enquadrada pelos distritos (`fitTo`), caminhos em cache por geometria. Com o mapa escondido (página dos
   deputados) mantém o último tamanho válido: com 0×0 o zoom do d3 dava `translate(NaN,NaN)`.
+- `src/lib/regionProjection.ts` — mapa isolado de uma região: aproxima as ilhas afastadas (Grupos Ocidental e Oriental,
+  Selvagens) à mesma escala, dentro de caixas tracejadas.
 - `src/components/ResultsPanel.tsx` — hemiciclo e botão dos deputados (ambos dependem de `rec.m`), cartão do
   presidente da câmara (AL 2013+), evolução (`history.json` e `hist_freg/<concelho>.json`).
   No país usa `total` (com estrangeiro) se existir, senão `nacional`.
@@ -51,7 +55,8 @@ nova e atualizar no fim de cada tarefa que mude o estado.
   `extra={"rename": {...}}` troca siglas numa eleição (Força Portugal em PE-2004, Portugal à Frente em AR-2015).
   Registo: `{n,i,v,b,u,r:[[partido,votos]],m:[[partido,mandatos]],p}`; freguesias em `<id>.freg.json`.
   Níveis: `total` (com estrangeiro), `nacional`, `mundo` (`600000` estrangeiro, `800000` Europa, `900000` Fora da
-  Europa; em 1975 `700000` Macau e `710000` Moçambique), `pais`, `distrito`, `concelho`.
+  Europa; em 1975 `700000` Macau e `710000` Moçambique), `pais`, `distrito`, `concelho`;
+  nas regionais `nacional` é a região e, nos Açores, `ilha` (`410000`–`490000`) são os círculos de ilha.
 - `parse_sheet` lê dois formatos: com colunas `Sigla N`/`Votos N`/`Mand N` (ou siglas sem cabeçalho antes de
   `votos`) e "largo" (um partido por coluna, mandatos em `mandatos…` ou `mand` logo a seguir).
   Formatos especiais: PE 1987–1994 em `.txt` (`parse_pe_txt`), PE 1999 em largura fixa (`parse_fixed_820`),
@@ -64,6 +69,6 @@ nova e atualizar no fim de cada tarefa que mude o estado.
 - Fotos dos candidatos presidenciais: `fetch_photos_pr.py`.
 
 ## Decisões do utilizador
-- Regionais (Açores/Madeira) foram retiradas da interface.
+- Regionais (Açores/Madeira): separador próprio com escolha da região e mapa isolado (pedido a 24/12/2026; antes tinham sido retiradas).
 - Presidente da junta de freguesia: não fazer.
 - Resultados em tempo real na noite eleitoral: desejado um dia, mas sem prioridade (próximas eleições ~2028/2029).

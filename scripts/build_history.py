@@ -26,8 +26,8 @@ def main():
         out["elections"].append(e["id"])
         nat = el.get("total") or el.get("nacional")
         cells = {"PT": win(nat, el["parties"])}
-        for lvl in ("distrito", "concelho"):
-            for c, r in el[lvl].items():
+        for lvl in ("distrito", "ilha", "concelho"):  # "ilha" só existe nas regionais dos Açores
+            for c, r in el.get(lvl, {}).items():
                 cells[c] = win(r, el["parties"])
         for c, w in cells.items():
             if w:

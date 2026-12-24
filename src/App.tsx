@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import MapView, { type Insets } from "./components/MapView";
 import Navigator from "./components/Navigator";
 import ResultsPanel from "./components/ResultsPanel";
@@ -9,12 +9,12 @@ import Legend from "./components/Legend";
 import DeputadosPage from "./components/DeputadosPage";
 import {
   loadIndex, loadElection, loadFreg, loadBaseGeo, loadFregGeo, loadWorld, fregGeoFor, sumRecs, winner, turnout,
-  DISTRICTS, type BaseGeo, type Election, type ElectionMeta, type Geo, type Level, type Rec, fmtPct,
+  DISTRICTS, ISLANDS, regionOf, type RegionType, type BaseGeo, type Election, type ElectionMeta, type Geo, type Level, type Rec, fmtPct,
 } from "./lib/data";
 import { partyColor, partyLabel, shade } from "./lib/parties";
 import { countryIso } from "./lib/countries";
 
-export type Tab = "AR" | "PR" | "AL" | "PE" | "HIST" | "NEXT";
+export type Tab = "AR" | "PR" | "AL" | "PE" | "RG" | "HIST" | "NEXT";
 export type Mode = "winner" | "party" | "turnout";
 export type Sel = { level: Level; code: string } | null;
 
@@ -23,16 +23,18 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "PR", label: "Presidenciais" },
   { id: "AL", label: "Autárquicas" },
   { id: "PE", label: "Europeias" },
+  { id: "RG", label: "Regionais" },
   { id: "HIST", label: "Antes de 1974" },
   { id: "NEXT", label: "Próximas eleições" },
 ];
 
-const tabOf = (m: ElectionMeta): Tab => m.type as Tab;
-// as regionais (Madeira/Açores) não são mostradas
-const SHOWN = new Set(["AR", "PR", "AL", "PE"]);
+const tabOf = (m: ElectionMeta): Tab => (regionOf(m.type) ? "RG" : (m.type as Tab));
 
-export function parentOf(level: Level, code: string): { level: Level; code: string } | null {
+/** território acima; nas regionais a raiz é a região (nos Açores há ainda a ilha) */
+export function parentOf(level: Level, code: string, type?: string): { level: Level; code: string } | null {
   if (level === "freguesia") return { level: "concelho", code: code.slice(0, 4) + "00" };
+  const region = regionOf(type);
+  if (level === "concelho" && region) return region.levels.includes("ilha") ? { level: "ilha", code: code.slice(0, 2) + "0000" } : null;
   if (level === "concelho") return { level: "distrito", code: code[0] === "3" ? "300000" : code[0] === "4" ? "400000" : code.slice(0, 2) + "0000" };
   return null;
 }
@@ -49,8 +51,24 @@ function useViewport() {
 }
 export const MOBILE_MAX = 1100;
 
-/** vista inicial de cada separador: autárquicas por concelho, as restantes por distrito */
-const defaultLevel = (t: Tab): Level => (t === "AL" ? "concelho" : "distrito");
+/** vista inicial: autárquicas por concelho, regionais pelo nível mais alto da região, as restantes por distrito */
+const defaultLevel = (m: ElectionMeta): Level => regionOf(m.type)?.levels[0] || (m.type === "AL" ? "concelho" : "distrito");
+/** o nível existe nesta eleição? (ilhas só nas regionais dos Açores; distritos, NUTS e mundo só nas nacionais) */
+const hasLevel = (m: ElectionMeta, l: Level) => { const r = regionOf(m.type); return r ? r.levels.includes(l) : l !== "ilha"; };
+/** a seleção faz sentido nesta eleição? */
+const keepSel = (m: ElectionMeta, s: Sel): Sel => {
+  const r = regionOf(m.type);
+  return s && hasLevel(m, s.level) && (!r || s.code[0] === r.prefix) ? s : null;
+};
+
+/** só os territórios da região (códigos começados por `prefix`); guarda o resultado para reaproveitar os caminhos do mapa */
+const CUTS = new WeakMap<Geo, Record<string, Geo>>();
+function cut(g: Geo | null | undefined, prefix?: string): Geo | null {
+  if (!g || !prefix) return g || null;
+  let byP = CUTS.get(g);
+  if (!byP) CUTS.set(g, (byP = {}));
+  return (byP[prefix] ||= { ...g, features: g.features.filter((f) => f.properties.id?.[0] === prefix) });
+}
 
 function readHash() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
@@ -84,8 +102,7 @@ export default function App() {
 
   // arranque
   useEffect(() => {
-    Promise.all([loadIndex(), loadBaseGeo()]).then(([all, g]) => {
-      const idx = all.filter((x) => SHOWN.has(x.type));
+    Promise.all([loadIndex(), loadBaseGeo()]).then(([idx, g]) => {
       setIndex(idx);
       setBaseGeo(g);
       const apply = () => {
@@ -94,9 +111,10 @@ export default function App() {
         if (m) {
           setTab(tabOf(m));
           setEid(m.id);
-          setLevel(h.level || defaultLevel(tabOf(m)));
-          setSel(h.sel);
-          setFocus(h.sel ? h.sel.code : null);
+          setLevel(h.level && hasLevel(m, h.level) ? h.level : defaultLevel(m));
+          const s = keepSel(m, h.sel);
+          setSel(s);
+          setFocus(s ? s.code : null);
           setDeps(h.deps && (m.type === "AR" || m.type === "PE") ? { circle: h.sel?.level === "distrito" ? h.sel.code : null } : null);
         } else if (!h.id) {
           const last = [...idx].reverse().find((x) => x.type === "AR");
@@ -121,6 +139,11 @@ export default function App() {
 
   // nível freguesia: dados + geometria
   const meta = index.find((x) => x.id === eid);
+  // regionais: o mapa mostra só a região da eleição escolhida
+  const region = regionOf(meta?.type);
+  const prefix = region?.prefix;
+  const lastRegion = useRef<RegionType>("ALRAM");
+  if (region) lastRegion.current = meta!.type as RegionType;
   useEffect(() => {
     if (!el || level !== "freguesia" || !el.hasFreg) return;
     const id = el.id;
@@ -142,6 +165,13 @@ export default function App() {
   useEffect(() => {
     if (level === "mundo" && !world) loadWorld().then(setWorld);
   }, [level, world]);
+
+  // telemóvel: a barra de separadores não cabe toda, desliza até ao ativo
+  const tabsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = tabsRef.current, a = nav?.querySelector<HTMLElement>(".tab.active");
+    if (nav && a) nav.scrollTo({ left: a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+  }, [tab, mobile]);
 
   // hash para partilhar
   useEffect(() => {
@@ -188,6 +218,7 @@ export default function App() {
     (lvl: Level): Record<string, Rec> => {
       if (!el) return {};
       if (lvl === "distrito") return el.distrito;
+      if (lvl === "ilha") return el.ilha || {};
       if (lvl === "concelho") return el.concelho;
       if (lvl === "freguesia") return freg || {};
       if (lvl === "nuts3") return nutsRecs.nuts3;
@@ -199,17 +230,20 @@ export default function App() {
 
   const recs = recsFor(level);
 
+  // nas regionais, só os territórios da região
+  const concelhos = useMemo(() => cut(baseGeo?.concelhos, prefix), [baseGeo, prefix]);
   const features: Geo | null = useMemo(() => {
     if (!baseGeo) return null;
-    if (level === "distrito") return baseGeo.distritos;
-    if (level === "concelho") return baseGeo.concelhos;
+    if (level === "distrito") return cut(baseGeo.distritos, prefix);
+    if (level === "ilha") return baseGeo.ilhas;
+    if (level === "concelho") return concelhos;
     if (level === "nuts3") return baseGeo.nuts3;
     if (level === "nuts2") return baseGeo.nuts2;
-    if (level === "freguesia") return fregGeo;
+    if (level === "freguesia") return cut(fregGeo, prefix);
     return world;
-  }, [baseGeo, level, fregGeo, world]);
+  }, [baseGeo, level, fregGeo, world, concelhos, prefix]);
 
-  const overlay = level === "freguesia" ? baseGeo?.concelhos : level === "concelho" ? baseGeo?.distritos : null;
+  const overlay = level === "freguesia" ? concelhos : level !== "concelho" ? null : !region ? baseGeo?.distritos : region.levels.includes("ilha") ? baseGeo?.ilhas : null;
 
   // cores
   const fills = useMemo(() => {
@@ -243,17 +277,23 @@ export default function App() {
   }, [recs, el, mode, focusParty]);
 
   // lista de eleições do separador
-  const tabElections = useMemo(() => index.filter((m) => tabOf(m) === tab), [index, tab]);
+  const tabElections = useMemo(() => index.filter((m) => tabOf(m) === tab && (tab !== "RG" || m.type === meta?.type)), [index, tab, meta?.type]);
 
   const changeTab = (t: Tab) => {
     setTab(t);
     setDeps(null);
     if (t === "HIST" || t === "NEXT") return;
-    setLevel(defaultLevel(t));
-    const list = index.filter((m) => tabOf(m) === t);
-    // mantém o mesmo órgão autárquico, senão a mais recente
-    const pick = [...list].reverse().find((m) => (t === "AL" ? m.body === "CM" : true));
-    if (pick) setEid(pick.id);
+    // a mais recente (nas autárquicas, da câmara municipal; nas regionais, da última região vista)
+    openLast((m) => tabOf(m) === t && (t === "AL" ? m.body === "CM" : t === "RG" ? m.type === lastRegion.current : true));
+  };
+  const openLast = (test: (m: ElectionMeta) => boolean) => {
+    const pick = [...index].reverse().find(test);
+    if (!pick) return;
+    setEid(pick.id);
+    const s = keepSel(pick, sel);
+    setLevel(s && regionOf(pick.type) ? s.level : defaultLevel(pick));
+    setSel(s);
+    setFocus(s ? s.code : null);
   };
 
   const selectTerritory = (s: Sel, zoom = true) => {
@@ -268,6 +308,7 @@ export default function App() {
   const nameOf = useCallback(
     (lvl: Level, code: string): string => {
       if (lvl === "distrito") return DISTRICTS[code] || el?.distrito[code]?.n || code;
+      if (lvl === "ilha") return ISLANDS[code] || code;
       if (lvl === "concelho") return concMeta.get(code)?.name || el?.concelho[code]?.n || code;
       if (lvl === "freguesia") {
         const g = fregGeo?.features.find((f) => f.properties.id === code);
@@ -307,10 +348,10 @@ export default function App() {
 
   // áreas ocupadas por painéis, para o mapa se enquadrar no espaço livre
   const insets: Insets = mobile
-    ? { t: 168, r: 8, b: tab === "AL" ? 190 : 150, l: 8 }
-    : vp.w > 1100 ? { t: 90, r: 420, b: 110, l: 380 } : { t: 90, r: 20, b: 110, l: 20 };
+    ? { t: 168, r: 8, b: tab === "AL" || tab === "RG" ? 190 : 150, l: 8 }
+    : vp.w > 1100 ? { t: 90, r: 420, b: tab === "RG" ? 150 : 110, l: 380 } : { t: 90, r: 20, b: 110, l: 20 };
   const viewInsets: Insets | undefined = mobile && sheet ? { ...insets, t: 112, b: Math.round(vp.h * 0.56) } : undefined;
-  const selName = sel ? nameOf(sel.level, sel.code) : "Portugal";
+  const selName = sel ? nameOf(sel.level, sel.code) : region ? region.name : "Portugal";
 
   return (
     <div className={"app" + (mobile && sheet ? " sheet-open" : "") + (deps && (el?.type === "AR" || el?.type === "PE") ? " deps-open" : "")}>
@@ -324,6 +365,7 @@ export default function App() {
           selected={sel ? sel.code : null}
           focus={focus}
           fitTo={baseGeo?.distritos}
+          region={prefix}
           onHover={(id, x, y) => setHover(id ? { id, x, y } : null)}
           onClick={(id) => selectTerritory({ level, code: id })}
           insets={insets}
@@ -341,7 +383,7 @@ export default function App() {
             <div className="brand-sub">Portugal</div>
           </div>
         </div>
-        <nav className="tabs">
+        <nav className="tabs" ref={tabsRef}>
           {TABS.map((t) => (
             <button key={t.id} className={"tab" + (tab === t.id ? " active" : "") + (t.id === "NEXT" ? " tab-next" : "")} onClick={() => changeTab(t.id)}>
               {t.label}
@@ -418,6 +460,7 @@ export default function App() {
             current={meta}
             onPick={setEid}
             tab={tab}
+            onRegion={(r) => { if (r !== meta?.type) openLast((m) => m.type === r); }}
           />
           {loading && <div className="loading glass">A carregar…</div>}
           {level === "freguesia" && el && !el.hasFreg && <div className="notice glass">Esta eleição não tem resultados por freguesia na fonte oficial.</div>}

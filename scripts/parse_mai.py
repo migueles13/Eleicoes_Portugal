@@ -75,14 +75,18 @@ REG = [
     ("PE-2019", "PE", "2019-05-26", ["PE2019_Globais.xlsx"], {}),
     ("PE-2024", "PE", "2024-06-09", ["PE2024_Globais.xlsx"], {}),
 
-    ("ALRAM-2007", "ALRAM", "2007-05-06", ["RAM2007_ALegRegMadeira2007.xls"], {}),
+    ("ALRAM-2007", "ALRAM", "2007-05-06", ["RAM2007_ALegRegMadeira2007.xls"], {
+        "seats": {"PPD/PSD": 33, "PS": 7, "PCP-PEV": 2, "CDS/PP": 2, "B.E.": 1, "MPT": 1, "PND": 1}}),
     ("ALRAM-2011", "ALRAM", "2011-10-09", ["Resultados__ALRAM2011.xls"], {}),
     ("ALRAM-2015", "ALRAM", "2015-03-29", ["Resultados__ALRAM2015.xls"], {}),
     ("ALRAM-2019", "ALRAM", "2019-09-22", ["Resultados__ALRAM2019.xlsx"], {}),
-    ("ALRAM-2023", "ALRAM", "2023-09-24", ["Resultados__ALRAM2023.xlsx"], {}),
+    ("ALRAM-2023", "ALRAM", "2023-09-24", ["Resultados__ALRAM2023.xlsx"], {
+        "rename": {"PPD/PSD.CDS-PP": "SM.PPD/PSD.CDS-PP"}}),
     ("ALRAM-2024", "ALRAM", "2024-05-26", ["Resultados__ALRAM2024.xlsx"], {}),
     ("ALRAM-2025", "ALRAM", "2025-03-23", ["Resultados__ALRAM2025.xlsx"], {}),
-    ("ALRAA-2024", "ALRAA", "2024-02-04", ["Resultados_ALRAA2024.xlsx"], {}),
+    ("ALRAA-2024", "ALRAA", "2024-02-04", ["Resultados_ALRAA2024.xlsx"], {
+        "rename": {"PPD/PSD.CDS-PP.PPM": "RA.PPD/PSD.CDS-PP.PPM"},  # nas regionais a coligação não se chamou AD
+        "note": "O total da região inclui os 5 deputados do círculo regional de compensação."}),
 ]
 AL_DATES = {1976: "1976-12-12", 1979: "1979-12-16", 1982: "1982-12-12", 1985: "1985-12-15",
             1989: "1989-12-17", 1993: "1993-12-12", 1997: "1997-12-14", 2001: "2001-12-16",
@@ -639,6 +643,17 @@ def build(eid, tipo, date, files, extra):
             groups.setdefault(d, []).append(r)
         for d, rs in groups.items():
             levels["distrito"][d] = sum_recs(rs, d)
+    # regionais: a região é o "nacional"; nos Açores cada ilha é um círculo, com nível próprio
+    levels["ilha"] = {}
+    if tipo in ("ALRAM", "ALRAA"):
+        reg = "300000" if tipo == "ALRAM" else "400000"
+        levels["ilha"] = {c: r for c, r in levels["distrito"].items() if c != reg}
+        r = levels["total"].get("total") or levels["distrito"][reg]
+        if extra.get("seats"):
+            r["m"] = dict(extra["seats"])
+        levels["total"] = {}
+        levels["nacional"] = {"nacional": r}
+        levels["distrito"] = {reg: r}
     parties = {}
     for lvl in levels.values():
         for r in lvl.values():
@@ -667,6 +682,8 @@ def build(eid, tipo, date, files, extra):
             out[k] = pack(v, pidx)
     for lvl in ("mundo", "pais", "distrito", "concelho"):
         out[lvl] = {c: pack(r, pidx) for c, r in sorted(levels[lvl].items())}
+    if levels["ilha"]:
+        out["ilha"] = {c: pack(r, pidx) for c, r in sorted(levels["ilha"].items())}
     freg = {c: pack(r, pidx) for c, r in sorted(levels["freguesia"].items())}
     out["hasFreg"] = len(freg) > 0
     os.makedirs(OUT, exist_ok=True)

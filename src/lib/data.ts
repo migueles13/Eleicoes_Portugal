@@ -1,4 +1,4 @@
-import { feature } from "topojson-client";
+import { feature, merge } from "topojson-client";
 import type { FeatureCollection, Geometry } from "geojson";
 
 export type Rec = {
@@ -37,13 +37,16 @@ export type Election = ElectionMeta & {
   mundo: Record<string, Rec>;
   pais: Record<string, Rec>;
   distrito: Record<string, Rec>;
+  /** círculos de ilha (só nas regionais dos Açores) */
+  ilha?: Record<string, Rec>;
   concelho: Record<string, Rec>;
 };
 
-export type Level = "distrito" | "concelho" | "freguesia" | "nuts2" | "nuts3" | "mundo";
+export type Level = "distrito" | "ilha" | "concelho" | "freguesia" | "nuts2" | "nuts3" | "mundo";
 
 export const LEVEL_NAMES: Record<Level, string> = {
   distrito: "Distritos",
+  ilha: "Ilhas",
   concelho: "Concelhos",
   freguesia: "Freguesias",
   nuts3: "NUTS III",
@@ -57,6 +60,20 @@ export const DISTRICTS: Record<string, string> = {
   "110000": "Lisboa", "120000": "Portalegre", "130000": "Porto", "140000": "Santarém", "150000": "Setúbal",
   "160000": "Viana do Castelo", "170000": "Vila Real", "180000": "Viseu", "300000": "Madeira", "400000": "Açores",
 };
+
+/** ilhas dos Açores: os dois primeiros algarismos dos códigos dos seus concelhos */
+export const ISLANDS: Record<string, string> = {
+  "410000": "Santa Maria", "420000": "São Miguel", "430000": "Terceira", "440000": "Graciosa", "450000": "São Jorge",
+  "460000": "Pico", "470000": "Faial", "480000": "Flores", "490000": "Corvo",
+};
+
+/** eleições regionais: região de cada tipo e o primeiro algarismo dos seus códigos */
+export type RegionType = "ALRAM" | "ALRAA";
+export const REGIONS: Record<RegionType, { name: string; full: string; prefix: "3" | "4"; levels: Level[] }> = {
+  ALRAA: { name: "Açores", full: "Região Autónoma dos Açores", prefix: "4", levels: ["ilha", "concelho", "freguesia"] },
+  ALRAM: { name: "Madeira", full: "Região Autónoma da Madeira", prefix: "3", levels: ["concelho", "freguesia"] },
+};
+export const regionOf = (type?: string) => (type === "ALRAM" || type === "ALRAA" ? REGIONS[type] : null);
 
 const base = (p: string) => `${import.meta.env.BASE_URL}data/${p}`;
 const jsonCache = new Map<string, Promise<any>>();
@@ -87,7 +104,7 @@ export const loadFreg = (id: string) => loadJSON<Record<string, Rec>>(`elections
 export type GeoProps = { id: string; name: string; d?: string; n3?: string; n2?: string };
 export type Geo = FeatureCollection<Geometry, GeoProps>;
 
-export type BaseGeo = { concelhos: Geo; distritos: Geo; nuts3: Geo; nuts2: Geo };
+export type BaseGeo = { concelhos: Geo; distritos: Geo; ilhas: Geo; nuts3: Geo; nuts2: Geo };
 
 export async function loadBaseGeo(): Promise<BaseGeo> {
   const t = await loadJSON<any>("geo/base.topo.json");
@@ -101,7 +118,17 @@ export async function loadBaseGeo(): Promise<BaseGeo> {
   nuts3.features.forEach((f) => { f.properties.id = (f.properties as any).n3; f.properties.name = f.properties.id; });
   const nuts2 = fc("nuts2");
   nuts2.features.forEach((f) => { f.properties.id = (f.properties as any).n2; f.properties.name = f.properties.id; });
-  return { concelhos: fc("concelhos"), distritos, nuts3, nuts2 };
+  // ilhas dos Açores: união dos concelhos de cada uma
+  const concs = t.objects.concelhos.geometries as any[];
+  const ilhas: Geo = {
+    type: "FeatureCollection",
+    features: Object.entries(ISLANDS).map(([id, name]) => ({
+      type: "Feature",
+      properties: { id, name },
+      geometry: merge(t, concs.filter((g) => g.properties.id.startsWith(id.slice(0, 2)))) as Geometry,
+    })),
+  };
+  return { concelhos: fc("concelhos"), distritos, ilhas, nuts3, nuts2 };
 }
 
 export function fregGeoFor(date: string): string {

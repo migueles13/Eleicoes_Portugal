@@ -1621,7 +1621,23 @@
    "concelho": 11,
    "pais": 0,
    "freguesia": 54
-  }
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    90339
+   ],
+   [
+    "PS",
+    21699
+   ],
+   [
+    "PCP-PEV",
+    7659
+   ]
+  ],
+  "votantes": 140721,
+  "inscritos": 232502
  },
  {
   "id": "PE-2009",
@@ -2444,7 +2460,7 @@
   },
   "top": [
    [
-    "PPD/PSD.CDS-PP",
+    "SM.PPD/PSD.CDS-PP",
     58399
    ],
    [
@@ -2465,29 +2481,30 @@
   "date": "2024-02-04",
   "year": 2024,
   "name": "Regionais dos Açores 2024",
+  "note": "O total da região inclui os 5 deputados do círculo regional de compensação.",
   "hasFreg": true,
   "counts": {
-   "distrito": 10,
+   "distrito": 1,
    "concelho": 19,
    "pais": 0,
    "freguesia": 156
   },
   "top": [
    [
-    "PPD/PSD.CDS-PP.PPM",
-    97336
+    "RA.PPD/PSD.CDS-PP.PPM",
+    48668
    ],
    [
     "PS",
-    83076
+    41538
    ],
    [
     "CH",
-    21252
+    10626
    ]
   ],
-  "votantes": 231324,
-  "inscritos": 459660
+  "votantes": 115662,
+  "inscritos": 229830
  },
  {
   "id": "AR-2024",

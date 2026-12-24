@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DISTRICTS, fmtDate, fmtInt, fmtPct, loadJSON, loadPhotosPR, photoKey, type Photo, turnout, validVotes, type Election, type ElectionMeta, type Level, type Rec } from "../lib/data";
+import { DISTRICTS, regionOf, fmtDate, fmtInt, fmtPct, loadJSON, loadPhotosPR, photoKey, type Photo, turnout, validVotes, type Election, type ElectionMeta, type Level, type Rec } from "../lib/data";
 import { partyColor, partyLabel, partyGroup, groupLabel, family, FAMILY_NAMES, COLORS } from "../lib/parties";
 import { Avatar, Bars, Hemicycle } from "./Bits";
 import { parentOf, type Sel } from "../App";
@@ -25,10 +25,11 @@ type Props = {
 
 type Hist = { elections: string[]; t: Record<string, Record<string, [string, number, number | null]>> };
 
-const LEVEL_LABEL: Record<string, string> = { distrito: "Distrito", concelho: "Concelho", freguesia: "Freguesia", nuts3: "NUTS III", nuts2: "NUTS II", mundo: "País" };
+const LEVEL_LABEL: Record<string, string> = { distrito: "Distrito", ilha: "Ilha", concelho: "Concelho", freguesia: "Freguesia", nuts3: "NUTS III", nuts2: "NUTS II", mundo: "País" };
 
 export default function ResultsPanel(p: Props) {
   const { el, sel, nameOf } = p;
+  const region = regionOf(el.type);
   const [hist, setHist] = useState<Hist | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [photos, setPhotos] = useState<Record<string, Photo> | null>(null);
@@ -57,15 +58,15 @@ export default function ResultsPanel(p: Props) {
   useEffect(() => setShowAll(false), [sel, el.id]);
 
   const rec = sel ? p.rec : p.nationalRec;
-  const title = sel ? nameOf(sel.level, sel.code) : el.total ? "Portugal (total, incl. estrangeiro)" : "Portugal";
+  const title = sel ? nameOf(sel.level, sel.code) : region ? region.full : el.total ? "Portugal (total, incl. estrangeiro)" : "Portugal";
 
   // breadcrumb
   const crumbs: { level: Level; code: string; name: string }[] = [];
   if (sel) {
-    let c: { level: Level; code: string } | null = parentOf(sel.level, sel.code);
+    let c: { level: Level; code: string } | null = parentOf(sel.level, sel.code, el.type);
     while (c) {
       crumbs.unshift({ ...c, name: c.level === "distrito" ? DISTRICTS[c.code] || c.code : nameOf(c.level, c.code) });
-      c = parentOf(c.level, c.code);
+      c = parentOf(c.level, c.code, el.type);
     }
   }
 
@@ -95,7 +96,7 @@ export default function ResultsPanel(p: Props) {
   const showHemi = seats && (el.type !== "AL" || el.body !== "AF" || !sel);
 
   // evolução (mesmo tipo e órgão)
-  const histKey = !sel ? "PT" : sel.level === "distrito" || sel.level === "concelho" || sel.level === "freguesia" ? sel.code : null;
+  const histKey = !sel ? "PT" : sel.level === "distrito" || sel.level === "ilha" || sel.level === "concelho" || sel.level === "freguesia" ? sel.code : null;
   const histT = sel?.level === "freguesia" ? (fregHist?.conc === fregConc ? fregHist.t : null) : hist?.t;
   const sameKind = p.index.filter((m) => m.type === el.type && (m.body || "") === (el.body || "") && (!m.round || m.round === 1 || el.type !== "PR" || true));
   const evo = hist && histT && histKey && histT[histKey]
@@ -112,7 +113,7 @@ export default function ResultsPanel(p: Props) {
       {p.open && (
         <div className="res-inner">
           <div className="crumbs">
-            <button className="link" onClick={() => p.onSelect(null)}>Portugal</button>
+            <button className="link" onClick={() => p.onSelect(null)}>{region ? region.name : "Portugal"}</button>
             {crumbs.map((c) => (
               <span key={c.code}>
                 <span className="sep">›</span>
@@ -126,7 +127,7 @@ export default function ResultsPanel(p: Props) {
             <div className="res-sub">
               {el.name}{el.bodyName ? ` · ${el.bodyName}` : ""} · {fmtDate(el.date)}
             </div>
-            {el.note && <div className="res-note">{el.note}</div>}
+            {el.note && !(region && sel) && <div className="res-note">{el.note}</div>}
           </div>
 
           {rec ? (
@@ -187,9 +188,9 @@ export default function ResultsPanel(p: Props) {
                 )}
               </div>
 
-              {sel && (sel.level === "distrito" || sel.level === "concelho") && (
+              {sel && (sel.level === "distrito" || sel.level === "ilha" || sel.level === "concelho") && (
                 <div className="drill">
-                  {sel.level === "distrito" && p.level !== "concelho" && <button className="btn" onClick={() => p.setLevel("concelho")}>Ver concelhos</button>}
+                  {(sel.level === "distrito" || sel.level === "ilha") && p.level !== "concelho" && <button className="btn" onClick={() => p.setLevel("concelho")}>Ver concelhos</button>}
                   {sel.level === "concelho" && el.hasFreg && <button className="btn" onClick={() => p.setLevel("freguesia")}>Ver freguesias deste concelho</button>}
                 </div>
               )}
