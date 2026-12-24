@@ -104,6 +104,7 @@ export function family(label: string): string {
   if (/GRUPO|CIDADA|INDEPEND|MOVIMENTO/.test(s)) return "IND";
   // grupos parlamentares históricos
   if (/^(PEV|MDP)/.test(t)) return "CDU";
+  if (t === "AD-A") return "CDS"; // Aliança Democrática-Açores (1992): CDS e PPM, sem o PSD
   if (t === "UEDS" || t === "ASDI") return "PS";
   if (has("PPD") || has("PSD") || t === "AD" || t.startsWith("AD") && t.length <= 4) return "PSD";
   if (t === "APU" || t === "FEPU" || t === "CDU" || has("PCP") || t.startsWith("PCP")) return "CDU";
@@ -116,7 +117,7 @@ export function family(label: string): string {
   if (t === "PAN" || has("PAN")) return "PAN";
   if (t === "JPP" || has("JPP")) return "JPP";
   if (t === "PRD") return "PRD";
-  if (t === "PPM") return "PPM";
+  if (t === "PPM" || t === "PPM/PDA" || t === "PPM-PND") return "PPM";
   if (t.startsWith("UDP")) return "UDP";
   if (t.includes("MRPP") || t === "PCTP") return "MRPP";
   if (t === "ADN") return "ADN";
@@ -144,6 +145,10 @@ const PRETTY: Record<string, string> = {
   "SM.PPD/PSD.CDS-PP": "Somos Madeira (PSD/CDS)", // Regionais da Madeira de 2023
   "RA.PPD/PSD.CDS-PP.PPM": "PSD/CDS/PPM", // Regionais dos Açores de 2024
   "PS-PTP-PAN-MPT": "Mudança (PS/PTP/PAN/MPT)", // Regionais da Madeira de 2015
+  "CA.PPD/PSD.CDS-PP": "Coligação Açores (PSD/CDS)", // Regionais dos Açores de 2004
+  "AD-A": "AD-Açores (CDS/PPM)", // Regionais dos Açores de 1992
+  "PPM.CDS-PP": "PPM/CDS", // Regionais dos Açores de 2020, só no Corvo
+  "UDA/PDA": "PDA",
   "PPD/PSD.CDS-PP.PPM": "AD (PSD/CDS/PPM)",
   "PPD/PSD.CDS.PPM": "AD (PSD/CDS/PPM)",
   "PPD/PSD": "PSD",
@@ -175,6 +180,7 @@ const GROUP_NAMES: Record<string, string> = {
   "AP.PPD/PSD.CDS-PP": "Aliança Portugal",
   "MP.PPD/PSD.CDS-PP": "Madeira Primeiro",
   "SM.PPD/PSD.CDS-PP": "Somos Madeira",
+  "CA.PPD/PSD.CDS-PP": "Coligação Açores",
 };
 export function groupLabel(g: string): string {
   return GROUP_NAMES[g] || partyLabel(g);

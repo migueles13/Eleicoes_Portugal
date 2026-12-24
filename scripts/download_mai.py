@@ -9,6 +9,8 @@ for u in open(os.path.join(ROOT, "scripts", "mai_urls.txt"), encoding="utf-8").r
     name = urllib.parse.unquote(u.rsplit("/", 1)[-1]).replace(" ", "_")
     cne = "cne.pt" in u
     folder = os.path.join(ROOT, "data-raw", "cne") if cne else out
+    if cne and "alra" in name:  # mapas das regionais (já transcritos em regionais_cne.txt)
+        folder = os.path.join(folder, "regionais")
     os.makedirs(folder, exist_ok=True)
     dest = os.path.join(folder, name)
     if os.path.exists(dest) and os.path.getsize(dest) > 0:

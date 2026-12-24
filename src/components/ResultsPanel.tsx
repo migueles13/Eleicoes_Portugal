@@ -190,7 +190,7 @@ export default function ResultsPanel(p: Props) {
 
               {sel && (sel.level === "distrito" || sel.level === "ilha" || sel.level === "concelho") && (
                 <div className="drill">
-                  {(sel.level === "distrito" || sel.level === "ilha") && p.level !== "concelho" && <button className="btn" onClick={() => p.setLevel("concelho")}>Ver concelhos</button>}
+                  {(sel.level === "distrito" || (sel.level === "ilha" && Object.keys(el.concelho).length > 0)) && p.level !== "concelho" && <button className="btn" onClick={() => p.setLevel("concelho")}>Ver concelhos</button>}
                   {sel.level === "concelho" && el.hasFreg && <button className="btn" onClick={() => p.setLevel("freguesia")}>Ver freguesias deste concelho</button>}
                 </div>
               )}
@@ -234,7 +234,7 @@ export default function ResultsPanel(p: Props) {
           )}
 
           <div className="source muted small">
-            Fonte: SGMAI — Administração Eleitoral (resultados oficiais).{el.type === "AR" && el.year <= 1991 && " Emigração: Comissão Nacional de Eleições (mapa oficial)."} Geometrias: DGT — CAOP.
+            Fonte: {region && !el.hasFreg ? "Comissão Nacional de Eleições (mapa oficial, Diário da República)." : "SGMAI — Administração Eleitoral (resultados oficiais)."}{el.type === "AR" && el.year <= 1991 && " Emigração: Comissão Nacional de Eleições (mapa oficial)."} Geometrias: DGT — CAOP.
             {prPhotos && (
               <details className="credits">
                 <summary>Fotos: Wikimedia Commons (créditos)</summary>

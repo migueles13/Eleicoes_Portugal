@@ -73,6 +73,9 @@ export const REGIONS: Record<RegionType, { name: string; full: string; prefix: "
   ALRAA: { name: "Açores", full: "Região Autónoma dos Açores", prefix: "4", levels: ["ilha", "concelho", "freguesia"] },
   ALRAM: { name: "Madeira", full: "Região Autónoma da Madeira", prefix: "3", levels: ["concelho", "freguesia"] },
 };
+/** níveis com dados numa eleição regional (antes de 2007 na Madeira e de 2024 nos Açores só há os círculos) */
+export const regionLevels = (type: RegionType, concelhos: number, hasFreg: boolean): Level[] =>
+  REGIONS[type].levels.filter((l) => (l === "freguesia" ? hasFreg : l === "concelho" ? concelhos > 0 : true));
 export const regionOf = (type?: string) => (type === "ALRAM" || type === "ALRAA" ? REGIONS[type] : null);
 
 const base = (p: string) => `${import.meta.env.BASE_URL}data/${p}`;

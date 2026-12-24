@@ -4,12 +4,12 @@ Atualizado a 24 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Onde está o projeto
 - Site publicado e a funcionar: https://migueles13.github.io/Eleicoes_Portugal/
-- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Separador das Regionais dos Açores e da Madeira".
+- Ramo `main` limpo e igual ao GitHub. Último commit de código: "Regionais de 1976 em diante pelos mapas da CNE".
 - Cada push para `main` publica sozinho; os últimos deploys nas Actions passaram todos.
 
 ## O que já existe
 - Legislativas (1975–2025), presidenciais, autárquicas (câmara, assembleia municipal, assembleia de freguesia),
-  europeias (1987–2024), regionais da Madeira (2007–2025) e dos Açores (só 2024), eleições antes de 1974 e calendário das próximas eleições.
+  europeias (1987–2024), regionais dos Açores e da Madeira (1976 até hoje), eleições antes de 1974 e calendário das próximas eleições.
 - Mapa por distrito, concelho, freguesia, NUTS II/III e mundo; modos vencedor, força de um partido e participação.
 - Painel com participação, votos, hemiciclo, evolução do vencedor (também por freguesia) e participação ao longo do tempo.
 - Deputados eleitos em todas as legislativas e eurodeputados em todas as europeias, com fotografia e filtros.
@@ -17,6 +17,15 @@ Atualizado a 24 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 - Versão para telemóvel (folhas que sobem de baixo).
 
 ## Últimas alterações (sessão de 20–24 de dezembro)
+- Regionais completas: mais 20 eleições (Açores 1976–2020, Madeira 1976–2004), transcritas dos mapas oficiais da CNE para
+  `scripts/regionais_cne.txt`. 1976–1992 são digitalizações lidas à vista. Conferido: cada linha soma os votantes, as colunas
+  somam os totais e os mandatos de cada círculo são os do método de Hondt.
+  - Os mapas só têm os círculos: ilhas nos Açores, concelhos na Madeira. O mapa, a lista e a pesquisa mostram só esses níveis;
+    ao mudar de eleição, um território sem dados sobe para o de cima (Ribeira Grande → São Miguel).
+  - Gralhas do Diário corrigidas: estão no cabeçalho do ficheiro. Em 1976 os brancos e nulos vêm juntos (contam como nulos).
+  - Desde 2008 os Açores têm 5 deputados do círculo de compensação: só entram no total da região.
+  - Coligações: "Coligação Açores" (PSD/CDS, 2004), "AD-Açores" (1992, CDS/PPM; a composição vem da Wikipédia, o mapa não a diz)
+    e PPM/CDS no Corvo (2020).
 - Separador "Regionais": escolha Açores/Madeira por cima da linha do tempo e mapa só com a região. Nos Açores há o nível
   Ilhas (círculos, com mandatos); as ilhas afastadas aparecem aproximadas, em caixas (`regionProjection.ts`).
   - Corrigido nos dados: o total dos Açores de 2024 contava os votos a dobrar (região + ilhas) e a Madeira de 2007 não
@@ -64,13 +73,11 @@ Atualizado a 24 de dezembro de 2026, em Claude Opus 5.6. As regras de trabalho e
 
 ## Lacunas conhecidas (por ordem de impacto; nenhuma foi pedida ainda: o utilizador decide)
 1. Ideias já faladas mas sem prioridade: resultados em tempo real na noite eleitoral.
-2. Regionais em falta: Açores 1976–2020 e Madeira 1976–2004. A SGMAI não tem as folhas. A CNE tem os mapas oficiais em PDF
-   (https://www.cne.pt/content/eleicoes-referendos-resultados-oficiais, ficheiros `resultados_alraa_*.pdf`,
-   `resultados_alram_*.pdf`, `resultados_alras_1976/1992.pdf`), ainda por descarregar e abrir; não se espera que tragam
-   freguesias. O portal https://resultadoseleitorais.azores.gov.pt/ tem verificação anti-robô (não contornar).
+2. Regionais dos Açores antes de 2024 por concelho e freguesia: a CNE só publica por ilha. O portal
+   https://resultadoseleitorais.azores.gov.pt/ tem verificação anti-robô (não contornar).
 
 ## Como verificar rapidamente que nada se estragou
 - `npx tsc -p .` e `npm run build` sem erros.
 - No browser: `#/AR-2025/distrito`, `#/AR-1975/distrito` (hemiciclo com 250), `#/AR-1995/distrito` e `#/AR-2002/distrito` (230), `#/AL-2025-CM/concelho`,
   `#/PE-2024/distrito`, `#/PE-2009/distrito` (22 eurodeputados), `#/AR-2025/mundo`,
-  `#/ALRAA-2024/ilha` (57 deputados), `#/ALRAM-2025/concelho` (47). Abrir "Ver deputados eleitos" e voltar ao mapa: a consola fica sem erros.
+  `#/ALRAA-2024/ilha` (57 deputados), `#/ALRAA-1976/ilha` (43), `#/ALRAM-1980/concelho` (44), `#/ALRAM-2025/concelho` (47). Abrir "Ver deputados eleitos" e voltar ao mapa: a consola fica sem erros.

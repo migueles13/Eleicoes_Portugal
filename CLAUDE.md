@@ -57,6 +57,9 @@ nova e atualizar no fim de cada tarefa que mude o estado.
   Níveis: `total` (com estrangeiro), `nacional`, `mundo` (`600000` estrangeiro, `800000` Europa, `900000` Fora da
   Europa; em 1975 `700000` Macau e `710000` Moçambique), `pais`, `distrito`, `concelho`;
   nas regionais `nacional` é a região e, nos Açores, `ilha` (`410000`–`490000`) são os círculos de ilha.
+- Regionais Açores 1976–2020 e Madeira 1976–2004: `scripts/regionais_cne.txt` (transcrição dos mapas da CNE, com as gralhas
+  corrigidas no cabeçalho), lido por `regionais_cne()` (opção `regional_cne`), que recusa linhas, colunas ou mandatos que não
+  batam. Não têm freguesias e, nos Açores, nem concelhos: a app só mostra os níveis com dados (`regionLevels` em `data.ts`).
 - `parse_sheet` lê dois formatos: com colunas `Sigla N`/`Votos N`/`Mand N` (ou siglas sem cabeçalho antes de
   `votos`) e "largo" (um partido por coluna, mandatos em `mandatos…` ou `mand` logo a seguir).
   Formatos especiais: PE 1987–1994 em `.txt` (`parse_pe_txt`), PE 1999 em largura fixa (`parse_fixed_820`),

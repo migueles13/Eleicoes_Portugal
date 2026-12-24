@@ -61,6 +61,68 @@
   "inscritos": 6477602
  },
  {
+  "id": "ALRAA-1976",
+  "type": "ALRAA",
+  "date": "1976-06-27",
+  "year": 1976,
+  "name": "Regionais dos Açores 1976",
+  "note": "Os votos brancos e nulos foram publicados juntos: contam aqui como nulos.",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD",
+    59114
+   ],
+   [
+    "PS",
+    36049
+   ],
+   [
+    "CDS",
+    8291
+   ]
+  ],
+  "votantes": 109826,
+  "inscritos": 162677
+ },
+ {
+  "id": "ALRAM-1976",
+  "type": "ALRAM",
+  "date": "1976-06-27",
+  "year": 1976,
+  "name": "Regionais da Madeira 1976",
+  "note": "Os votos brancos e nulos foram publicados juntos: contam aqui como nulos.",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD",
+    63963
+   ],
+   [
+    "PS",
+    23968
+   ],
+   [
+    "CDS",
+    10185
+   ]
+  ],
+  "votantes": 107265,
+  "inscritos": 143403
+ },
+ {
   "id": "PR-1976",
   "type": "PR",
   "date": "1976-06-27",
@@ -313,6 +375,66 @@
   "inscritos": 6761751
  },
  {
+  "id": "ALRAA-1980",
+  "type": "ALRAA",
+  "date": "1980-10-05",
+  "year": 1980,
+  "name": "Regionais dos Açores 1980",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    68960
+   ],
+   [
+    "PS",
+    32790
+   ],
+   [
+    "CDS",
+    5379
+   ]
+  ],
+  "votantes": 120248,
+  "inscritos": 156128
+ },
+ {
+  "id": "ALRAM-1980",
+  "type": "ALRAM",
+  "date": "1980-10-05",
+  "year": 1980,
+  "name": "Regionais da Madeira 1980",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    81051
+   ],
+   [
+    "PS",
+    18606
+   ],
+   [
+    "CDS",
+    8016
+   ]
+  ],
+  "votantes": 124062,
+  "inscritos": 153439
+ },
+ {
   "id": "AR-1980",
   "type": "AR",
   "date": "1980-10-05",
@@ -497,6 +619,66 @@
   ],
   "votantes": 5629996,
   "inscritos": 7159349
+ },
+ {
+  "id": "ALRAA-1984",
+  "type": "ALRAA",
+  "date": "1984-10-14",
+  "year": 1984,
+  "name": "Regionais dos Açores 1984",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    60162
+   ],
+   [
+    "PS",
+    25835
+   ],
+   [
+    "CDS",
+    8442
+   ]
+  ],
+  "votantes": 106638,
+  "inscritos": 171027
+ },
+ {
+  "id": "ALRAM-1984",
+  "type": "ALRAM",
+  "date": "1984-10-14",
+  "year": 1984,
+  "name": "Regionais da Madeira 1984",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    81872
+   ],
+   [
+    "PS",
+    18553
+   ],
+   [
+    "CDS",
+    7420
+   ]
+  ],
+  "votantes": 121024,
+  "inscritos": 169419
  },
  {
   "id": "AR-1985",
@@ -743,6 +925,66 @@
   "inscritos": 7741223
  },
  {
+  "id": "ALRAA-1988",
+  "type": "ALRAA",
+  "date": "1988-10-09",
+  "year": 1988,
+  "name": "Regionais dos Açores 1988",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    51503
+   ],
+   [
+    "PS",
+    37625
+   ],
+   [
+    "CDS",
+    7472
+   ]
+  ],
+  "votantes": 106049,
+  "inscritos": 180214
+ },
+ {
+  "id": "ALRAM-1988",
+  "type": "ALRAM",
+  "date": "1988-10-09",
+  "year": 1988,
+  "name": "Regionais da Madeira 1988",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    78185
+   ],
+   [
+    "PS",
+    21058
+   ],
+   [
+    "CDS",
+    10263
+   ]
+  ],
+  "votantes": 125383,
+  "inscritos": 185340
+ },
+ {
   "id": "PE-1989",
   "type": "PE",
   "date": "1989-06-18",
@@ -929,6 +1171,66 @@
   "inscritos": 8322481
  },
  {
+  "id": "ALRAA-1992",
+  "type": "ALRAA",
+  "date": "1992-10-11",
+  "year": 1992,
+  "name": "Regionais dos Açores 1992",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    61110
+   ],
+   [
+    "PS",
+    41519
+   ],
+   [
+    "AD-A",
+    5217
+   ]
+  ],
+  "votantes": 114023,
+  "inscritos": 183477
+ },
+ {
+  "id": "ALRAM-1992",
+  "type": "ALRAM",
+  "date": "1992-10-11",
+  "year": 1992,
+  "name": "Regionais da Madeira 1992",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    74369
+   ],
+   [
+    "PS",
+    29443
+   ],
+   [
+    "CDS",
+    10582
+   ]
+  ],
+  "votantes": 130799,
+  "inscritos": 196598
+ },
+ {
   "id": "AL-1993-AF",
   "type": "AL",
   "date": "1993-12-12",
@@ -1111,6 +1413,66 @@
   "inscritos": 8707886
  },
  {
+  "id": "ALRAA-1996",
+  "type": "ALRAA",
+  "date": "1996-10-13",
+  "year": 1996,
+  "name": "Regionais dos Açores 1996",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PS",
+    51906
+   ],
+   [
+    "PPD/PSD",
+    46449
+   ],
+   [
+    "CDS-PP",
+    8346
+   ]
+  ],
+  "votantes": 113293,
+  "inscritos": 191477
+ },
+ {
+  "id": "ALRAM-1996",
+  "type": "ALRAM",
+  "date": "1996-10-13",
+  "year": 1996,
+  "name": "Regionais da Madeira 1996",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    77365
+   ],
+   [
+    "PS",
+    33790
+   ],
+   [
+    "CDS-PP",
+    9950
+   ]
+  ],
+  "votantes": 136050,
+  "inscritos": 208486
+ },
+ {
   "id": "AL-1997-AF",
   "type": "AL",
   "date": "1997-12-14",
@@ -1265,6 +1627,66 @@
   ],
   "votantes": 5363906,
   "inscritos": 8673822
+ },
+ {
+  "id": "ALRAA-2000",
+  "type": "ALRAA",
+  "date": "2000-10-15",
+  "year": 2000,
+  "name": "Regionais dos Açores 2000",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PS",
+    49438
+   ],
+   [
+    "PPD/PSD",
+    32642
+   ],
+   [
+    "CDS-PP",
+    9605
+   ]
+  ],
+  "votantes": 100484,
+  "inscritos": 188543
+ },
+ {
+  "id": "ALRAM-2000",
+  "type": "ALRAM",
+  "date": "2000-10-15",
+  "year": 2000,
+  "name": "Regionais da Madeira 2000",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    72588
+   ],
+   [
+    "PS",
+    27290
+   ],
+   [
+    "CDS-PP",
+    12612
+   ]
+  ],
+  "votantes": 129734,
+  "inscritos": 209541
  },
  {
   "id": "PR-2001",
@@ -1454,6 +1876,66 @@
   "inscritos": 8748600
  },
  {
+  "id": "ALRAA-2004",
+  "type": "ALRAA",
+  "date": "2004-10-17",
+  "year": 2004,
+  "name": "Regionais dos Açores 2004",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PS",
+    60140
+   ],
+   [
+    "CA.PPD/PSD.CDS-PP",
+    38883
+   ],
+   [
+    "PCP-PEV",
+    2942
+   ]
+  ],
+  "votantes": 105556,
+  "inscritos": 191127
+ },
+ {
+  "id": "ALRAM-2004",
+  "type": "ALRAM",
+  "date": "2004-10-17",
+  "year": 2004,
+  "name": "Regionais da Madeira 2004",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 11,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PPD/PSD",
+    73973
+   ],
+   [
+    "PS",
+    37751
+   ],
+   [
+    "CDS-PP",
+    9691
+   ]
+  ],
+  "votantes": 137734,
+  "inscritos": 227774
+ },
+ {
   "id": "AR-2005",
   "type": "AR",
   "date": "2005-02-20",
@@ -1638,6 +2120,37 @@
   ],
   "votantes": 140721,
   "inscritos": 232502
+ },
+ {
+  "id": "ALRAA-2008",
+  "type": "ALRAA",
+  "date": "2008-10-19",
+  "year": 2008,
+  "name": "Regionais dos Açores 2008",
+  "note": "O total da região inclui os 5 deputados do círculo regional de compensação.",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PS",
+    44940
+   ],
+   [
+    "PPD/PSD",
+    27254
+   ],
+   [
+    "CDS-PP",
+    7857
+   ]
+  ],
+  "votantes": 90030,
+  "inscritos": 192943
  },
  {
   "id": "PE-2009",
@@ -1887,6 +2400,37 @@
   "inscritos": 256483
  },
  {
+  "id": "ALRAA-2012",
+  "type": "ALRAA",
+  "date": "2012-10-14",
+  "year": 2012,
+  "name": "Regionais dos Açores 2012",
+  "note": "O total da região inclui os 5 deputados do círculo regional de compensação.",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PS",
+    52827
+   ],
+   [
+    "PPD/PSD",
+    35572
+   ],
+   [
+    "CDS-PP",
+    6110
+   ]
+  ],
+  "votantes": 107756,
+  "inscritos": 225127
+ },
+ {
   "id": "AL-2013-AF",
   "type": "AL",
   "date": "2013-09-29",
@@ -2103,6 +2647,37 @@
   "inscritos": 9439914
  },
  {
+  "id": "ALRAA-2016",
+  "type": "ALRAA",
+  "date": "2016-10-16",
+  "year": 2016,
+  "name": "Regionais dos Açores 2016",
+  "note": "O total da região inclui os 5 deputados do círculo regional de compensação.",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PS",
+    43274
+   ],
+   [
+    "PPD/PSD",
+    28793
+   ],
+   [
+    "CDS-PP",
+    6674
+   ]
+  ],
+  "votantes": 93194,
+  "inscritos": 228162
+ },
+ {
   "id": "AL-2017-AF",
   "type": "AL",
   "date": "2017-10-01",
@@ -2287,6 +2862,37 @@
   ],
   "votantes": 5092812,
   "inscritos": 9343920
+ },
+ {
+  "id": "ALRAA-2020",
+  "type": "ALRAA",
+  "date": "2020-10-25",
+  "year": 2020,
+  "name": "Regionais dos Açores 2020",
+  "note": "O total da região inclui os 5 deputados do círculo regional de compensação.",
+  "hasFreg": false,
+  "counts": {
+   "distrito": 1,
+   "concelho": 0,
+   "pais": 0,
+   "freguesia": 0
+  },
+  "top": [
+   [
+    "PS",
+    40703
+   ],
+   [
+    "PPD/PSD",
+    35094
+   ],
+   [
+    "CDS-PP",
+    5739
+   ]
+  ],
+  "votantes": 103998,
+  "inscritos": 229002
  },
  {
   "id": "PR-2021",

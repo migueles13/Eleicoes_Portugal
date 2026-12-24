@@ -21,6 +21,7 @@ OUT = os.path.join(ROOT, "public", "data", "elections")
 # ---------------------------------------------------------------------------
 # os ficheiros da SGMAI destas eleições dizem "Escrutínio provisório"
 PROVISORIO = "Votos do escrutínio provisório: podem diferir ligeiramente dos definitivos."
+COMPENSACAO = "O total da região inclui os 5 deputados do círculo regional de compensação."
 
 REG = [
     ("AR-1975", "AR", "1975-04-25", ["AC1975.xls"], {
@@ -75,6 +76,28 @@ REG = [
     ("PE-2019", "PE", "2019-05-26", ["PE2019_Globais.xlsx"], {}),
     ("PE-2024", "PE", "2024-06-09", ["PE2024_Globais.xlsx"], {}),
 
+    # mapas oficiais da CNE (regionais_cne.txt): sem freguesias; nos Açores só por ilha
+    ("ALRAA-1976", "ALRAA", "1976-06-27", [], {"regional_cne": True, "note": "Os votos brancos e nulos foram publicados juntos: contam aqui como nulos."}),
+    ("ALRAM-1976", "ALRAM", "1976-06-27", [], {"regional_cne": True, "note": "Os votos brancos e nulos foram publicados juntos: contam aqui como nulos."}),
+    ("ALRAA-1980", "ALRAA", "1980-10-05", [], {"regional_cne": True}),
+    ("ALRAM-1980", "ALRAM", "1980-10-05", [], {"regional_cne": True}),
+    ("ALRAA-1984", "ALRAA", "1984-10-14", [], {"regional_cne": True}),
+    ("ALRAM-1984", "ALRAM", "1984-10-14", [], {"regional_cne": True}),
+    ("ALRAA-1988", "ALRAA", "1988-10-09", [], {"regional_cne": True}),
+    ("ALRAM-1988", "ALRAM", "1988-10-09", [], {"regional_cne": True}),
+    ("ALRAA-1992", "ALRAA", "1992-10-11", [], {"regional_cne": True}),
+    ("ALRAM-1992", "ALRAM", "1992-10-11", [], {"regional_cne": True}),
+    ("ALRAA-1996", "ALRAA", "1996-10-13", [], {"regional_cne": True}),
+    ("ALRAM-1996", "ALRAM", "1996-10-13", [], {"regional_cne": True}),
+    ("ALRAA-2000", "ALRAA", "2000-10-15", [], {"regional_cne": True}),
+    ("ALRAM-2000", "ALRAM", "2000-10-15", [], {"regional_cne": True}),
+    ("ALRAA-2004", "ALRAA", "2004-10-17", [], {"regional_cne": True}),
+    ("ALRAM-2004", "ALRAM", "2004-10-17", [], {"regional_cne": True}),
+    ("ALRAA-2008", "ALRAA", "2008-10-19", [], {"regional_cne": True, "note": COMPENSACAO}),
+    ("ALRAA-2012", "ALRAA", "2012-10-14", [], {"regional_cne": True, "note": COMPENSACAO}),
+    ("ALRAA-2016", "ALRAA", "2016-10-16", [], {"regional_cne": True, "note": COMPENSACAO}),
+    ("ALRAA-2020", "ALRAA", "2020-10-25", [], {"regional_cne": True, "note": COMPENSACAO}),
+
     ("ALRAM-2007", "ALRAM", "2007-05-06", ["RAM2007_ALegRegMadeira2007.xls"], {
         "seats": {"PPD/PSD": 33, "PS": 7, "PCP-PEV": 2, "CDS/PP": 2, "B.E.": 1, "MPT": 1, "PND": 1}}),
     ("ALRAM-2011", "ALRAM", "2011-10-09", ["Resultados__ALRAM2011.xls"], {}),
@@ -86,7 +109,7 @@ REG = [
     ("ALRAM-2025", "ALRAM", "2025-03-23", ["Resultados__ALRAM2025.xlsx"], {}),
     ("ALRAA-2024", "ALRAA", "2024-02-04", ["Resultados_ALRAA2024.xlsx"], {
         "rename": {"PPD/PSD.CDS-PP.PPM": "RA.PPD/PSD.CDS-PP.PPM"},  # nas regionais a coligação não se chamou AD
-        "note": "O total da região inclui os 5 deputados do círculo regional de compensação."}),
+        "note": COMPENSACAO}),
 ]
 AL_DATES = {1976: "1976-12-12", 1979: "1979-12-16", 1982: "1982-12-12", 1985: "1985-12-15",
             1989: "1989-12-17", 1993: "1993-12-12", 1997: "1997-12-14", 2001: "2001-12-16",
@@ -567,6 +590,50 @@ def titlecase(s):
     return " ".join(out)
 
 
+REGIONAIS = {}
+CIRCULOS = {
+    "ALRAA": dict(zip(["Santa Maria", "São Miguel", "Terceira", "Graciosa", "São Jorge", "Pico", "Faial", "Flores", "Corvo"],
+                      [f"4{k}0000" for k in range(1, 10)])),
+    "ALRAM": {"Calheta": "310100", "Câmara de Lobos": "310200", "Funchal": "310300", "Machico": "310400",
+              "Ponta do Sol": "310500", "Porto Moniz": "310600", "Ribeira Brava": "310700", "Santa Cruz": "310800",
+              "Santana": "310900", "São Vicente": "311000", "Porto Santo": "320100"},
+}
+
+
+def regionais_cne(eid):
+    """Regionais transcritas dos mapas da CNE (formato no próprio ficheiro). Confere linhas, colunas e mandatos."""
+    if not REGIONAIS:
+        for l in open(os.path.join(ROOT, "scripts", "regionais_cne.txt"), encoding="utf-8"):
+            l = l.split("#")[0].strip()
+            if l.startswith("@"):
+                h, p = l[1:].split("|")
+                parties, recs = p.split(), []
+                REGIONAIS[h.split()[0]] = recs
+            elif l:
+                f = l.split()
+                assert len(f) == 5 + len(parties), l
+                i, v, b, u = map(int, f[1:5])
+                r = {"code": "", "n": f[0].replace("_", " "), "i": i, "v": v, "b": b, "u": u, "r": {}, "m": {}, "p": {}}
+                for p, c in zip(parties, f[5:]):
+                    if c != "-":
+                        n, _, m = c.partition("/")
+                        r["r"][p] = int(n)
+                        if m:
+                            r["m"][p] = int(m)
+                recs.append(r)
+    *circ, total = REGIONAIS[eid]
+    soma = sum_recs(circ, "Total")
+    for k in ("i", "v", "b", "u", "m"):
+        assert soma[k] == total[k], (eid, k, soma[k], total[k])
+    assert all(soma["r"].get(p, 0) == n for p, n in total["r"].items()), (eid, soma["r"], total["r"])
+    for r in circ:
+        dif = r["v"] - r["b"] - r["u"] - sum(r["r"].values())
+        assert dif == 0 or (eid, r["n"], dif) == ("ALRAA-2008", "São Miguel", -1), (eid, r["n"], dif)
+    tipo = eid[:5]
+    out = [{**total, "code": "300000" if tipo == "ALRAM" else "400000", "n": TYPE_NAMES[tipo]}]
+    return out + [{**r, "code": CIRCULOS[tipo][r["n"]]} for r in circ if r["n"] != "Compensação"]
+
+
 def pack(rec, pidx):
     o = {"n": titlecase(rec["n"]), "i": rec["i"]}
     for k in ("v", "b", "u", "mt"):
@@ -603,6 +670,8 @@ def build(eid, tipo, date, files, extra):
         if not os.path.exists(os.path.join(folder, f)):
             print("  FALTA", f); return None
         recs += load_file(f)
+    if extra.get("regional_cne"):
+        recs = regionais_cne(eid)
     if extra.get("extra_recs"):
         recs += [dict(r) for r in globals()[extra["extra_recs"]]]
     # troca de siglas mantendo a ordem das colunas: é ela que desempata partidos com os mesmos votos

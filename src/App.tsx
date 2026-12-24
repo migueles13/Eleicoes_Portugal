@@ -9,7 +9,7 @@ import Legend from "./components/Legend";
 import DeputadosPage from "./components/DeputadosPage";
 import {
   loadIndex, loadElection, loadFreg, loadBaseGeo, loadFregGeo, loadWorld, fregGeoFor, sumRecs, winner, turnout,
-  DISTRICTS, ISLANDS, regionOf, type RegionType, type BaseGeo, type Election, type ElectionMeta, type Geo, type Level, type Rec, fmtPct,
+  DISTRICTS, ISLANDS, regionOf, regionLevels, type RegionType, type BaseGeo, type Election, type ElectionMeta, type Geo, type Level, type Rec, fmtPct,
 } from "./lib/data";
 import { partyColor, partyLabel, shade } from "./lib/parties";
 import { countryIso } from "./lib/countries";
@@ -54,11 +54,13 @@ export const MOBILE_MAX = 1100;
 /** vista inicial: autárquicas por concelho, regionais pelo nível mais alto da região, as restantes por distrito */
 const defaultLevel = (m: ElectionMeta): Level => regionOf(m.type)?.levels[0] || (m.type === "AL" ? "concelho" : "distrito");
 /** o nível existe nesta eleição? (ilhas só nas regionais dos Açores; distritos, NUTS e mundo só nas nacionais) */
-const hasLevel = (m: ElectionMeta, l: Level) => { const r = regionOf(m.type); return r ? r.levels.includes(l) : l !== "ilha"; };
-/** a seleção faz sentido nesta eleição? */
+const hasLevel = (m: ElectionMeta, l: Level) => regionOf(m.type) ? regionLevels(m.type as RegionType, m.counts.concelho, m.hasFreg).includes(l) : l !== "ilha";
+/** a seleção, se fizer sentido nesta eleição; sem dados a esse nível sobe para o território acima (ex.: concelho → ilha) */
 const keepSel = (m: ElectionMeta, s: Sel): Sel => {
   const r = regionOf(m.type);
-  return s && hasLevel(m, s.level) && (!r || s.code[0] === r.prefix) ? s : null;
+  if (s && r && s.code[0] !== r.prefix) return null;
+  while (s && !hasLevel(m, s.level)) s = parentOf(s.level, s.code, m.type);
+  return s;
 };
 
 /** só os territórios da região (códigos começados por `prefix`); guarda o resultado para reaproveitar os caminhos do mapa */
@@ -323,6 +325,16 @@ export default function App() {
   const selRec: Rec | undefined = sel ? recsFor(sel.level)[sel.code] : undefined;
   const nationalRec = el ? el.total || el.nacional : undefined;
 
+  // outra eleição do mesmo separador: mantém nível e território, se existirem nela
+  const pickElection = (id: string) => {
+    const m = index.find((x) => x.id === id);
+    if (!m) return;
+    setEid(id);
+    if (!hasLevel(m, level)) setLevel(defaultLevel(m));
+    const s = keepSel(m, sel);
+    if (s !== sel) { setSel(s); setFocus(s && focus ? s.code : null); }
+  };
+
   // teclado: setas mudam de eleição
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -331,10 +343,10 @@ export default function App() {
       const sameBody = (m: ElectionMeta) => !meta?.body || m.body === meta.body;
       if (e.key === "ArrowRight") {
         const n = tabElections.slice(i + 1).find(sameBody);
-        if (n) setEid(n.id);
+        if (n) pickElection(n.id);
       } else if (e.key === "ArrowLeft") {
         const n = [...tabElections.slice(0, i)].reverse().find(sameBody);
-        if (n) setEid(n.id);
+        if (n) pickElection(n.id);
       } else if (e.key === "Escape") { if (deps) setDeps(null); else selectTerritory(null); }
     };
     window.addEventListener("keydown", h);
@@ -422,7 +434,7 @@ export default function App() {
             onSelect={selectTerritory}
             onParty={(p) => { setFocusParty(p); setMode("party"); }}
             index={index}
-            onElection={setEid}
+            onElection={pickElection}
             level={level}
             setLevel={setLevel}
             onDeputados={(circle) => { setDeps({ circle }); setSheet(null); }}
@@ -458,7 +470,7 @@ export default function App() {
           <Timeline
             list={tabElections}
             current={meta}
-            onPick={setEid}
+            onPick={pickElection}
             tab={tab}
             onRegion={(r) => { if (r !== meta?.type) openLast((m) => m.type === r); }}
           />

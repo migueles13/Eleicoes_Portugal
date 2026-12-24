@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DISTRICTS, ISLANDS, regionOf, LEVEL_NAMES, fmtPct, loadFregGeo, fregGeoFor, norm, winner, type Election, type Geo, type Level, type Rec } from "../lib/data";
+import { DISTRICTS, ISLANDS, regionOf, regionLevels, type RegionType, LEVEL_NAMES, fmtPct, loadFregGeo, fregGeoFor, norm, winner, type Election, type Geo, type Level, type Rec } from "../lib/data";
 import { groupLabel, partyColor } from "../lib/parties";
 import { countryIso } from "../lib/countries";
 import type { Sel } from "../App";
@@ -28,7 +28,7 @@ type Hit = { level: Level; code: string; name: string; ctx: string };
 export default function Navigator(p: Props) {
   const { el, level, recs, nameOf, sel, onSelect, concMeta } = p;
   const region = regionOf(el.type);
-  const levels = region ? region.levels : LEVELS;
+  const levels = useMemo(() => (regionOf(el.type) ? regionLevels(el.type as RegionType, Object.keys(el.concelho).length, el.hasFreg) : LEVELS), [el]);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<"name" | "share" | "votes">("votes");
   const rowsRef = useRef<HTMLDivElement>(null);
@@ -59,11 +59,11 @@ export default function Navigator(p: Props) {
     }
     if (!region) for (const [c, n] of Object.entries(DISTRICTS)) if (norm(n).includes(nq)) out.push({ level: "distrito", code: c, name: n, ctx: "Distrito / Região" });
     concMeta.forEach((m, c) => {
-      if (inRegion(c) && norm(m.name).includes(nq)) out.push({ level: "concelho", code: c, name: m.name, ctx: "Concelho · " + (DISTRICTS[m.d] || "") });
+      if (inRegion(c) && levels.includes("concelho") && norm(m.name).includes(nq)) out.push({ level: "concelho", code: c, name: m.name, ctx: "Concelho · " + (DISTRICTS[m.d] || "") });
     });
     const fg = searchFreg || p.fregGeo;
     fg?.features.forEach((f) => {
-      if (inRegion(f.properties.id || "") && norm(f.properties.name || "").includes(nq))
+      if (inRegion(f.properties.id || "") && levels.includes("freguesia") && norm(f.properties.name || "").includes(nq))
         out.push({ level: "freguesia", code: f.properties.id, name: f.properties.name, ctx: "Freguesia · " + (concMeta.get(f.properties.id.slice(0, 4) + "00")?.name || "") });
     });
     for (const [c, r] of Object.entries(el.pais)) {
@@ -73,7 +73,7 @@ export default function Navigator(p: Props) {
     }
     const starts = (h: Hit) => (norm(h.name).startsWith(nq) ? 0 : 1);
     return out.sort((a, b) => starts(a) - starts(b) || a.name.length - b.name.length).slice(0, 30);
-  }, [q, concMeta, searchFreg, p.fregGeo, el.pais, region]);
+  }, [q, concMeta, searchFreg, p.fregGeo, el.pais, region, levels]);
 
   // filtro pelo "pai" selecionado
   const parentFilter = useMemo(() => {
@@ -116,7 +116,7 @@ export default function Navigator(p: Props) {
         <>
           <div className="search">
             <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={region ? region.levels.includes("ilha") ? "Ilha, concelho, freguesia…" : "Pesquisar concelho, freguesia…" : "Pesquisar concelho, freguesia, país…"} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={region ? (levels.length > 2 ? "" : "Pesquisar ") + levels.join(", ").replace(/^./, (c) => (levels.length > 2 ? c.toUpperCase() : c)) + "…" : "Pesquisar concelho, freguesia, país…"} />
             {q && <button className="clear" onClick={() => setQ("")}>×</button>}
           </div>
           {hits.length > 0 ? (
